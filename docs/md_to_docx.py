@@ -198,6 +198,8 @@ def main() -> int:
         (docs / "HR-TEST-SW-v0.2.md", docs / "HR-TEST-SW-v0.2.docx"),
         (docs / "HR-SAFE-v0.2.md", docs / "HR-SAFE-v0.2.docx"),
         (docs / "HR-SIM-SETUP-v0.1.md", docs / "HR-SIM-SETUP-v0.1.docx"),
+        (docs / "HR-SAD-v1.0.md", docs / "HR-SAD-v1.0.docx"),
+        (docs / "HR-SRS-SW-v1.0.md", docs / "HR-SRS-SW-v1.0.docx"),
     ]
     for md, docx in pairs:
         if not md.exists():

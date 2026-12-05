@@ -1,16 +1,20 @@
 # hr-robot
 
-Humanoid Robot (HR) software workspace — ROS 2 **Humble**, Jetson / real-time MCU / drives control stack.
+Humanoid Robot (HR) software workspace — ROS 2 **Humble** on the Jetson Orin Nano Super for Phase 1 (head and neck).
 
-Engineering docs (current **v0.2**, baselined to HR-SRS-SYS):
+Current engineering set, aligned to Build Plan v5, BOM Rev 1, and the Phase 1 wiring diagram. Older Teensy and full-body drafts stay in `docs/` as history.
 
 | Doc | Markdown | Word |
 | --- | --- | --- |
-| Software requirements | [`docs/HR-SRS-SW-v0.2.md`](docs/HR-SRS-SW-v0.2.md) | [`docs/HR-SRS-SW-v0.2.docx`](docs/HR-SRS-SW-v0.2.docx) |
-| Architecture | [`docs/HR-SAD-v0.2.md`](docs/HR-SAD-v0.2.md) | [`docs/HR-SAD-v0.2.docx`](docs/HR-SAD-v0.2.docx) |
-| Interfaces | [`docs/HR-ICD-v0.2.md`](docs/HR-ICD-v0.2.md) | [`docs/HR-ICD-v0.2.docx`](docs/HR-ICD-v0.2.docx) |
-| Test plan | [`docs/HR-TEST-SW-v0.2.md`](docs/HR-TEST-SW-v0.2.md) | [`docs/HR-TEST-SW-v0.2.docx`](docs/HR-TEST-SW-v0.2.docx) |
-| Safety | [`docs/HR-SAFE-v0.2.md`](docs/HR-SAFE-v0.2.md) | [`docs/HR-SAFE-v0.2.docx`](docs/HR-SAFE-v0.2.docx) |
+| System requirements | [`docs/HR-SRS-SYS-v1.0.md`](docs/HR-SRS-SYS-v1.0.md) | [`docs/HR-SRS-SYS-v1.0.docx`](docs/HR-SRS-SYS-v1.0.docx) |
+| Software requirements | [`docs/HR-SRS-SW-v2.0.md`](docs/HR-SRS-SW-v2.0.md) | [`docs/HR-SRS-SW-v2.0.docx`](docs/HR-SRS-SW-v2.0.docx) |
+| Architecture | [`docs/HR-SAD-v2.0.md`](docs/HR-SAD-v2.0.md) | [`docs/HR-SAD-v2.0.docx`](docs/HR-SAD-v2.0.docx) |
+| Software design | [`docs/HR-SDD-v1.0.md`](docs/HR-SDD-v1.0.md) | [`docs/HR-SDD-v1.0.docx`](docs/HR-SDD-v1.0.docx) |
+| Interfaces | [`docs/HR-ICD-v2.0.md`](docs/HR-ICD-v2.0.md) | [`docs/HR-ICD-v2.0.docx`](docs/HR-ICD-v2.0.docx) |
+| Test plan | [`docs/HR-TEST-SW-v2.0.md`](docs/HR-TEST-SW-v2.0.md) | [`docs/HR-TEST-SW-v2.0.docx`](docs/HR-TEST-SW-v2.0.docx) |
+| Safety | [`docs/HR-SAFE-v2.0.md`](docs/HR-SAFE-v2.0.md) | [`docs/HR-SAFE-v2.0.docx`](docs/HR-SAFE-v2.0.docx) |
+| Bill of materials | [`docs/HR-BOM-v1.0.md`](docs/HR-BOM-v1.0.md) | [`docs/HR-BOM-v1.0.docx`](docs/HR-BOM-v1.0.docx) |
+| Supplier register | [`docs/HR-SUP-v1.0.md`](docs/HR-SUP-v1.0.md) | [`docs/HR-SUP-v1.0.docx`](docs/HR-SUP-v1.0.docx) |
 
 ## What you get
 
