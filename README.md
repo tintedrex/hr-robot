@@ -1,20 +1,20 @@
 # hr-robot
 
-Humanoid Robot (HR) software workspace — ROS 2 **Humble**. Phase 1 is the head, two RobStride 01 neck motors, and two OpenArm 2.0 arms with their hands, on a Jetson Orin Nano Super. Phase 2 is the lower body, on a Jetson AGX Thor.
+Humanoid Robot (HR) software workspace — ROS 2 **Humble**. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body on that same Thor.
 
 Current engineering set follows that head sheet. The earlier Rev 1 purchase list stays in the BOM as the previous quote.
 
 | Doc | Markdown |
 | --- | --- |
-| System requirements | [`docs/HR-SRS-SYS-v0.5.md`](docs/HR-SRS-SYS-v0.5.md) |
-| Software requirements | [`docs/HR-SRS-SW-v0.7.md`](docs/HR-SRS-SW-v0.7.md) |
-| Architecture | [`docs/HR-SAD-v0.7.md`](docs/HR-SAD-v0.7.md) |
-| Software design | [`docs/HR-SDD-v0.4.md`](docs/HR-SDD-v0.4.md) |
-| Interfaces | [`docs/HR-ICD-v0.6.md`](docs/HR-ICD-v0.6.md) |
-| Test plan | [`docs/HR-TEST-SW-v0.6.md`](docs/HR-TEST-SW-v0.6.md) |
-| Safety | [`docs/HR-SAFE-v0.6.md`](docs/HR-SAFE-v0.6.md) |
-| Bill of materials | [`docs/HR-BOM-v0.4.md`](docs/HR-BOM-v0.4.md) |
-| Supplier register | [`docs/HR-SUP-v0.4.md`](docs/HR-SUP-v0.4.md) |
+| System requirements | [`docs/HR-SRS-SYS-v0.6.md`](docs/HR-SRS-SYS-v0.6.md) |
+| Software requirements | [`docs/HR-SRS-SW-v0.8.md`](docs/HR-SRS-SW-v0.8.md) |
+| Architecture | [`docs/HR-SAD-v0.8.md`](docs/HR-SAD-v0.8.md) |
+| Software design | [`docs/HR-SDD-v0.5.md`](docs/HR-SDD-v0.5.md) |
+| Interfaces | [`docs/HR-ICD-v0.7.md`](docs/HR-ICD-v0.7.md) |
+| Test plan | [`docs/HR-TEST-SW-v0.7.md`](docs/HR-TEST-SW-v0.7.md) |
+| Safety | [`docs/HR-SAFE-v0.7.md`](docs/HR-SAFE-v0.7.md) |
+| Bill of materials | [`docs/HR-BOM-v0.5.md`](docs/HR-BOM-v0.5.md) |
+| Supplier register | [`docs/HR-SUP-v0.5.md`](docs/HR-SUP-v0.5.md) |
 
 ## Other documents
 
@@ -77,15 +77,15 @@ hr-robot/
     Dockerfile
     docker-compose.yml
   docs/
-    HR-SRS-SYS-v0.5.md
-    HR-SRS-SW-v0.7.md
-    HR-SAD-v0.7.md
-    HR-SDD-v0.4.md
-    HR-ICD-v0.6.md
-    HR-TEST-SW-v0.6.md
-    HR-SAFE-v0.6.md
-    HR-BOM-v0.4.md
-    HR-SUP-v0.4.md
+    HR-SRS-SYS-v0.6.md
+    HR-SRS-SW-v0.8.md
+    HR-SAD-v0.8.md
+    HR-SDD-v0.5.md
+    HR-ICD-v0.7.md
+    HR-TEST-SW-v0.7.md
+    HR-SAFE-v0.7.md
+    HR-BOM-v0.5.md
+    HR-SUP-v0.5.md
     BRANCH_RULES.md
     HR-SIM-SETUP-v0.1.md       # other: simulation guide
     HR-COMPONENT-SOURCES.md    # other: vendor links, CAD, URDF
@@ -102,11 +102,11 @@ hr-robot/
 
 | Package | Control level | Notes |
 | --- | --- | --- |
-| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v0.7 |
+| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v0.8 |
 | `hr_bringup` | System | Launch entrypoint |
 | `hr_balance_jetson` | Jetson | Earlier balance stub. Not part of the Phase 1 head launch |
 
-Phase 1 runs on the Jetson Orin Nano Super. Phase 2, the lower body, runs on the AGX Thor. The neck is two RobStride 01 motors on the CAN interface in HR-ICD v0.6. OpenArm 2.0 uses CAN-FD.
+The head runs on the Jetson Orin Nano Super. The OpenArm arms run on the AGX Thor in Phase 1. Phase 2, the lower body, stays on that Thor. The neck is two RobStride 01 motors on the CAN interface in HR-ICD v0.7. OpenArm 2.0 uses CAN-FD.
 
 ## Create / connect GitHub remote
 

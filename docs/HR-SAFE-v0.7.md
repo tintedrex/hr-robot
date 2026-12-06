@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SAFE |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Final |
 | Date | 2026-12-06 |
 | Standards | ISO 13482 and ISO 10218 are used as engineering guidance. This file is not a certification, not a conformity assessment, and not a performance-level calculation |
-| Parent | HR-SRS-SYS v0.5 |
-| Related | HR-SRS-SW v0.7, HR-ICD v0.6, HR-TEST-SW v0.6 |
+| Parent | HR-SRS-SYS v0.6 |
+| Related | HR-SRS-SW v0.8, HR-ICD v0.7, HR-TEST-SW v0.7 |
 | Google Doc | https://docs.google.com/document/d/1XlJmceu1TX94vy3Gg1vuONQEk5ou3MHaYhsmn0wl0OA/edit |
 | Classification | Internal engineering baseline |
 
@@ -143,3 +143,4 @@ Not accepted, and therefore not allowed by this revision: walking, a person unde
 | 0.4 | 2026-12-06 | Head build sheet. Actuator voltage follows the brand. Lidar is a separate 9–27 V rail. Torque cap 1.0 N·m |
 | 0.5 | 2026-12-06 | OpenArm motors are a 24 V bus. The head-test e-stop is still the Nano bench chain |
 | 0.6 | 2026-12-06 | Neck is two RobStride 01 motors. Walking safety moves to Phase 2 |
+| 0.7 | 2026-12-06 | The Thor is powered in Phase 1 because it runs the arms. The neck e-stop remains the Nano bench chain |

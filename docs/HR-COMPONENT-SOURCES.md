@@ -4,10 +4,10 @@
 | --- | --- |
 | Document ID | HR-COMPONENT-SOURCES |
 | Date | 2026-12-06 |
-| Parent | HR-SRS-SYS v0.5, HR-BOM v0.4 |
+| Parent | HR-SRS-SYS v0.6, HR-BOM v0.5 |
 | Purpose | Official docs, GitHub repos, CAD, and URDF for the parts the project has selected |
 
-This file is a map to vendor material. It does not replace the requirements. Phase 1 is the head, two RobStride 01 neck motors, and two OpenArm 2.0 arms with their hands, on a Jetson Orin Nano Super. Phase 2 is the lower body and the torso, on a Jetson AGX Thor. Damiao motors appear only inside the OpenArm arms. They are not the neck.
+This file is a map to vendor material. It does not replace the requirements. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body and the torso on that same Thor. Damiao motors appear only inside the OpenArm arms. They are not the neck.
 
 Clone ROS packages into the `src` folder of a ROS 2 Humble workspace, then `colcon build`. Several upstream READMEs show a Jazzy command. The package may still build on Humble. Read that repo’s README before assuming the distro.
 
@@ -252,11 +252,11 @@ No URDF. These are the hosts.
 
 | Computer | Role | Link |
 | --- | --- | --- |
-| Jetson Orin Nano Super Developer Kit, 945-13766-0000-000 | Head test only | https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit |
-| Jetson AGX Thor, T5000 module | Finished humanoid, after the head demo | https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/ |
+| Jetson Orin Nano Super Developer Kit, 945-13766-0000-000 | Phase 1 head and neck | https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit |
+| Jetson AGX Thor, T5000 module | Phase 1 OpenArm arms and hands. Phase 2 lower body on the same board | https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/ |
 | Thor developer kit listing | Purchase reference, 5,499 USD list | https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-thor-developer-kit/ |
 
-The head graph is written so the same topic names start on the Nano and later on the Thor. OpenArm’s CAN-FD arms attach on the Thor. They are not part of the head demo.
+The head graph starts on the Nano. The OpenArm CAN-FD arms start on the Thor in Phase 1. In Phase 2 the head topics move onto that Thor and the legs are added. The Nano can still launch the head alone.
 
 ---
 

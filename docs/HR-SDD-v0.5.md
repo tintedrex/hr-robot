@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SDD |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Final |
 | Date | 2026-12-06 |
 | Standard | IEEE 1016 |
-| Parent | HR-SAD v0.7, HR-SRS-SW v0.7 |
+| Parent | HR-SAD v0.8, HR-SRS-SW v0.8 |
 | Implements | Phase 1 head and neck. Later phases have no design elements yet |
 | Google Doc | https://docs.google.com/document/d/1ahlLeIDijWOBI50csKtT4w68Tu0lALYfS4IA5Zu410w/edit |
 | Classification | Internal engineering baseline |
@@ -283,3 +283,4 @@ DE-AUDIO reads both capture devices, applies the 0.40 peak limiter on playback, 
 | 0.2 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360, 15° plate, G1+ stops |
 | 0.3 | 2026-12-06 | Head parameters run on the Orin Nano Super. OpenArm 2.0 is the arm and hand |
 | 0.4 | 2026-12-06 | Neck parameter is RobStride 01 only. OpenArm bring-up is Phase 1 |
+| 0.5 | 2026-12-06 | OpenArm bring-up is specified on the Thor. Head parameters stay on the Nano |

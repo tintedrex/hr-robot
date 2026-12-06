@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SRS-SW |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Final |
 | Date | 2026-12-06 |
 | Standard | ISO/IEC/IEEE 29148 |
-| Parent | HR-SRS-SYS v0.5 |
-| Related | HR-SAD v0.7, HR-SDD v0.4, HR-ICD v0.6, HR-TEST-SW v0.6, HR-SAFE v0.6 |
+| Parent | HR-SRS-SYS v0.6 |
+| Related | HR-SAD v0.8, HR-SDD v0.5, HR-ICD v0.7, HR-TEST-SW v0.7, HR-SAFE v0.7 |
 | Google Doc | https://docs.google.com/document/d/1VDBB-N281YLjP3jAktAHLgQmf9X7H4A2MYTDn3syy3U/edit |
 | Classification | Internal engineering baseline |
 
@@ -22,9 +22,9 @@ Counts: **33 Must**, **7 Should**, 40 requirements.
 
 Define the software that makes the Phase 1 head pass SYS-HD-006, on the computer and wiring in HR-SRS-SYS, and state what software shall not pretend to do yet.
 
-**In:** Jetson Orin Nano Super, ROS 2 Humble, Gemini 336, Mid-360, two ear microphones, the CANable, two RobStride 01 neck motors, two OpenArm 2.0 arms, and the OpenArm hands.
+**In:** Jetson Orin Nano Super for the head and the two RobStride 01 neck motors. Jetson AGX Thor, in the same phase, for the two OpenArm 2.0 arms and hands. ROS 2 Humble, Gemini 336, Mid-360, two ear microphones, and the CANable.
 
-**Also in, but not on the Nano:** the Jetson AGX Thor and the lower body, which are Phase 2.
+**Phase 2, on the same Thor:** the lower body. The Nano is not the walking computer.
 
 **Out:** Walking, Nav2, a Teensy, the 40-pin header, a slip ring, a Damiao neck motor, and any claim that software is the bench e-stop.
 
@@ -36,7 +36,7 @@ Define the software that makes the Phase 1 head pass SYS-HD-006, on the computer
 
 | ID | Priority | Statement | Test |
 | --- | --- | --- | --- |
-| SW-PLT-001 | Must | The Phase 1 host shall be the Jetson Orin Nano Super, part 945-13766-0000-000, running Ubuntu 22.04 and ROS 2 Humble. | `lsb_release` shows 22.04. `ros2` is Humble. The kit part number is in the log. |
+| SW-PLT-001 | Must | The head host shall be the Jetson Orin Nano Super, part 945-13766-0000-000, running Ubuntu 22.04 and ROS 2 Humble. The arm host shall be the Jetson AGX Thor, also on Ubuntu 22.04 and ROS 2 Humble, in Phase 1. | Both boards report 22.04 and Humble. The Nano log names part 945-13766-0000-000. The Thor log names the T5000 module. |
 | SW-PLT-002 | Must | One launch, `head_bringup`, shall start the camera, the lidar, the ear microphones, `neck_controller`, `safety_supervisor`, `person_tracker`, and `audio_dialog`. | `ros2 node list` shows those nodes after one launch. |
 | SW-PLT-003 | Must | The Nano power mode used for the demo shall be the 25 W Super mode, and it shall be written in the test log. | The log names the mode before T-DEMO. |
 | SW-PLT-004 | Must | The computer running the head shall be the clock for lidar and camera stamps. Software shall attach the yaw and pitch encoder angles to each lidar packet and each depth frame before any mapping step. | One moving-head capture shows both stamps and both angles, and the cloud is already in the base frame. |
@@ -126,9 +126,9 @@ Temperature, mode, and the fault bits inside the type 2 id are decoded as in HR-
 
 | ID | Priority | Phase | Statement | Test |
 | --- | --- | --- | --- | --- |
-| SW-ARM-001 | Must | 1 | Each OpenArm 2.0 shall be driven through ros2_control on its Damiao CAN-FD bus. The node shall load the OpenArm 2.0 URDF, 7 arm joints plus the one gripper joint. It shall not invent a second motor protocol. The neck stays on the RobStride 01 bus and is not on this CAN-FD socket. | A joint on the left arm and the gripper move. The capture is Damiao frames. Neck frames stay on `can0`. |
+| SW-ARM-001 | Must | 1 | On the Thor, each OpenArm 2.0 shall be driven through ros2_control on its Damiao CAN-FD bus. The node shall load the OpenArm 2.0 URDF, 7 arm joints plus the one gripper joint. It shall not invent a second motor protocol. The neck stays on the Nano’s RobStride 01 bus and is not on this CAN-FD socket. | A joint on the left arm and the gripper move on the Thor. The capture is Damiao frames. Neck frames stay on the Nano `can0`. |
 | SW-ARM-002 | Must | 1 | MoveIt 2, when the OpenArm URDF is loaded, shall command trajectories through ros2_control. It shall not open CAN sockets. Each Arducam B0495 shall be a UVC camera. | Inspection of the arm package. `v4l2` shows one B0495 for each connected arm. |
-| SW-P2-001 | Should | 2 | When the Thor is the host, the Phase 1 launch shall start under the same topic names it used on the Nano. | Topic list on the Thor matches the Phase 1 topics. |
+| SW-P2-001 | Should | 2 | When the lower body is added, the head topics shall keep the names used on the Nano, and the arm topics shall keep the names used on the Thor. | The Phase 2 topic list contains both sets. |
 | SW-LID-001 | Must | 1 | The Mid-360 driver shall publish a point cloud from the head plate. The node shall transform each cloud by the yaw and pitch measured at the packet time before any mapping consumer sees it. | A cloud topic is present. A yaw step moves the cloud in the torso frame within one packet period. |
 | SW-LID-002 | Should | 1 | Nav2 shall not be launched in Phase 1. | The Phase 1 launch contains no Nav2 node. |
 | SW-P2-002 | Should | 2 | Balance and walking software shall be specified in a new SRS revision when the leg interface exists. The numbers in the retired v0.3 file are not requirements. | This document’s Phase 1 tests do not demand a 60 s stance. |
@@ -162,3 +162,4 @@ Temperature, mode, and the fault bits inside the type 2 id are decoded as in HR-
 | 0.5 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360, G1+ stops, Damiao or RobStride 01, ear microphones |
 | 0.6 | 2026-12-06 | Head test host is the Orin Nano Super. Whole-robot host is the AGX Thor. Arms and hands are OpenArm 2.0 |
 | 0.7 | 2026-12-06 | Arms and hands move into Phase 1. Phase 2 is the lower body. Neck is two RobStride 01 motors |
+| 0.8 | 2026-12-06 | The Thor is the Phase 1 computer for the OpenArm arms and hands. The Nano stays the head bench |

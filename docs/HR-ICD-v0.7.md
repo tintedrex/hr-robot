@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-ICD |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Final |
 | Date | 2026-12-06 |
-| Parent | HR-SRS-SYS v0.5 |
-| Related | HR-SAD v0.7, HR-SDD v0.4, HR-BOM v0.4 |
+| Parent | HR-SRS-SYS v0.6 |
+| Related | HR-SAD v0.8, HR-SDD v0.5, HR-BOM v0.5 |
 | Google Doc | https://docs.google.com/document/d/1-ebccTA3ErIerhoI9qA0i0ZkHVCAOYju8nQHdDmVHtU/edit |
 | Classification | Internal engineering baseline |
 
@@ -25,7 +25,7 @@ The neck codec is the RobStride 01 CAN 2.0 manual. The RobStride 00 byte tables 
 | IF-ETH-LID | Nano Ethernet during the head test | Mid-360 | Ethernet, PTP. Power is 9–27 V, not the motor bus |
 | IF-AUD | Torso audio input | Two ear capsules | Short leads. Two shell holes stay empty |
 | IF-USB-CAN | Nano root USB during the head test | CANable | USB, gs_usb |
-| IF-ARM | Nano in Phase 1, Thor in Phase 2 | Two OpenArm 2.0 arms and their grippers | CAN-FD, Damiao protocol, 24 V. Separate from the neck `can0`. In-hand camera is USB UVC, Arducam B0495 |
+| IF-ARM | Thor, Phase 1 | Two OpenArm 2.0 arms and their grippers | CAN-FD, Damiao protocol, 24 V. Separate from the Nano neck `can0`. In-hand camera is USB UVC, Arducam B0495 |
 | IF-CAN | CANable | Yaw id 1, then pitch id 2 | CAN 2.0, 1 Mbps, twisted pair, cable loop not a slip ring |
 | IF-PWR-MOT | Motor supply via K1 | Two RobStride 01 neck motors | 24–50 V. The 48 V bench supply is allowed |
 | IF-PWR-JET | Kit adapter | Jetson barrel | 19 V, 5.5×2.5 |
@@ -221,7 +221,7 @@ Normative topic names, types, and owners are HR-SAD section 4.3. Message fields 
 | When | Interface | Rule already fixed |
 | --- | --- | --- |
 | Phase 1 | Two OpenArm 2.0 arms and hands | CAN-FD, Damiao, 24 V. Not on the neck `can0` |
-| Phase 2 | Thor, torso, legs | Same ROS topic names. Nano remains able to launch Phase 1. A new ICD revision covers the leg bus and the walking e-stop |
+| Phase 2 | Same Thor, plus torso and legs | Head topics move onto the Thor. Nano remains able to launch the head. A new ICD revision covers the leg bus and the walking e-stop |
 
 ---
 
@@ -235,3 +235,4 @@ Normative topic names, types, and owners are HR-SAD section 4.3. Message fields 
 | 0.4 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360 Ethernet, actuator codec not locked to the RobStride 00 |
 | 0.5 | 2026-12-06 | Head test host is the Orin Nano Super. Whole-robot host is the Thor. OpenArm 2.0 CAN-FD added |
 | 0.6 | 2026-12-06 | OpenArm is Phase 1. Phase 2 is the lower body. Neck codec is RobStride 01 only |
+| 0.7 | 2026-12-06 | The arm CAN-FD interface is on the Thor in Phase 1. The neck stays on the Nano |

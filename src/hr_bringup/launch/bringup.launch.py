@@ -7,6 +7,6 @@ from launch.actions import LogInfo
 def generate_launch_description() -> LaunchDescription:
     return LaunchDescription(
         [
-            LogInfo(msg="HR bringup scaffold — add Jetson nodes here (see docs/HR-SRS-SW-v0.7.md)."),
+            LogInfo(msg="HR bringup scaffold — add Jetson nodes here (see docs/HR-SRS-SW-v0.8.md)."),
         ]
     )
