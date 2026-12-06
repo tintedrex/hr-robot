@@ -15,6 +15,7 @@ Current engineering set follows that head sheet. The earlier Rev 1 purchase list
 | Safety | [`docs/HR-SAFE-v0.5.md`](docs/HR-SAFE-v0.5.md) |
 | Bill of materials | [`docs/HR-BOM-v0.3.md`](docs/HR-BOM-v0.3.md) |
 | Supplier register | [`docs/HR-SUP-v0.3.md`](docs/HR-SUP-v0.3.md) |
+| Component sources | [`docs/HR-COMPONENT-SOURCES.md`](docs/HR-COMPONENT-SOURCES.md) |
 
 ## What you get
 
