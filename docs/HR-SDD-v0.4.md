@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SDD |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Final |
 | Date | 2026-12-06 |
 | Standard | IEEE 1016 |
-| Parent | HR-SAD v0.6, HR-SRS-SW v0.6 |
+| Parent | HR-SAD v0.7, HR-SRS-SW v0.7 |
 | Implements | Phase 1 head and neck. Later phases have no design elements yet |
 | Google Doc | https://docs.google.com/document/d/1ahlLeIDijWOBI50csKtT4w68Tu0lALYfS4IA5Zu410w/edit |
 | Classification | Internal engineering baseline |
@@ -193,8 +193,8 @@ Types 6 and 7 are not implemented in DE-CODEC’s public functions. A unit test 
 | pitch_max_rad | 0.628 |
 | plate_nose_down_rad | 0.262 |
 | torque_cap_nm | 1.0 |
-| torque_peak_nm | 12.5 for Damiao, 17 for RobStride 01 |
-| actuator | damiao or robstride01 |
+| torque_peak_nm | 17 |
+| actuator | robstride01 |
 | kp | 20.0 |
 | kd | 0.5 |
 | color_fps | 30 |
@@ -281,4 +281,5 @@ DE-AUDIO reads both capture devices, applies the 0.40 peak limiter on playback, 
 | --- | --- | --- |
 | 0.1 | 2026-12-05 | First design. Orin Nano, RobStride 00, Gemini 336L |
 | 0.2 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360, 15° plate, G1+ stops |
-| 0.3 | 2026-12-06 | Head parameters run on the Orin Nano Super. OpenArm 2.0 is the arm and hand on the Thor |
+| 0.3 | 2026-12-06 | Head parameters run on the Orin Nano Super. OpenArm 2.0 is the arm and hand |
+| 0.4 | 2026-12-06 | Neck parameter is RobStride 01 only. OpenArm bring-up is Phase 1 |

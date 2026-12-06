@@ -4,10 +4,10 @@
 | --- | --- |
 | Document ID | HR-COMPONENT-SOURCES |
 | Date | 2026-12-06 |
-| Parent | HR-SRS-SYS v0.4, HR-BOM v0.3 |
+| Parent | HR-SRS-SYS v0.5, HR-BOM v0.4 |
 | Purpose | Official docs, GitHub repos, CAD, and URDF for the parts the project has selected |
 
-This file is a map to vendor material. It does not replace the requirements. The head is tested on a Jetson Orin Nano Super. The finished humanoid runs on a Jetson AGX Thor. The arms and hands are OpenArm 2.0. The neck actuator brand is still open: Damiao DM-J4310-2EC or RobStride 01, one brand for both axes.
+This file is a map to vendor material. It does not replace the requirements. Phase 1 is the head, two RobStride 01 neck motors, and two OpenArm 2.0 arms with their hands, on a Jetson Orin Nano Super. Phase 2 is the lower body and the torso, on a Jetson AGX Thor. Damiao motors appear only inside the OpenArm arms. They are not the neck.
 
 Clone ROS packages into the `src` folder of a ROS 2 Humble workspace, then `colcon build`. Several upstream READMEs show a Jazzy command. The package may still build on Humble. Read that repo’s README before assuming the distro.
 
@@ -112,7 +112,7 @@ openarm-can-configure-socketcan can0
 openarm-can-cli -i can0 can_configure -d 1000000 --no-fd
 ```
 
-Damiao manuals and the debug tool are in section 4. The neck may use a DM-J4310 as well, but that choice is separate from these arm joints.
+Damiao manuals and the debug tool are in section 4. Those motors are the joints inside OpenArm. The neck does not use them.
 
 ### 1.6 Hand
 
@@ -208,13 +208,13 @@ Firmware listed on the downloads page at the time of writing: `LIVOX_MID360_FW_v
 
 ---
 
-## 4. Neck actuators
+## 4. Actuators
 
-One brand for both neck axes. Not chosen yet.
+The neck is two RobStride 01 motors. Damiao motors are only the ones OpenArm builds into the arm and the gripper.
 
-### 4.1 Damiao DM-J4310-2EC
+### 4.1 Damiao motors inside OpenArm
 
-OpenArm’s wrist and gripper use the V1.1 of this motor at 3 N·m rated and 7 N·m peak. The head sheet allows this family for the neck. Confirm V1.1 versus V1.2 on the nameplate before applying the neck torque numbers. Damiao control is classic CAN at 1 Mbps, plus UART at 921600 bit/s for setup.
+OpenArm’s wrist and gripper use the DM-J4310-2EC V1.1 at 3 N·m rated and 7 N·m peak. The shoulder and elbow use the 8009P and 4340 parts in section 1.5. Damiao control is classic CAN, and OpenArm runs it as CAN-FD. Setup UART is 921600 bit/s. Do not fit a Damiao motor on the neck.
 
 | Item | Link |
 | --- | --- |
@@ -224,11 +224,11 @@ OpenArm’s wrist and gripper use the V1.1 of this motor at 3 N·m rated and 7 N
 | Platform examples, including an Orin carrier CAN example | https://github.com/dmBots/motor-control-routine |
 | OpenArm motor page, which uses this part on J5–J7 and the gripper | https://docs.openarm.dev/hardware/openarm-2.0/motor/ |
 
-There is no Damiao neck URDF. A third-party ROS 2 Control example exists at https://github.com/Yerik15/damiao_ros2. It speaks to Damiao’s own USB-CAN serial adapter, not to a CANable. Treat it as an example, not as the project driver. The OpenArm CAN library in section 1 is the maintained Damiao stack.
+OpenArm does not publish a separate Damiao-only URDF. The arm URDF in section 1 already includes those motors. A third-party ROS 2 Control example exists at https://github.com/Yerik15/damiao_ros2. It speaks to Damiao’s own USB-CAN serial adapter, not to a CANable. Treat it as an example. The OpenArm CAN library in section 1 is the stack this project uses for the arms.
 
-### 4.2 RobStride 01
+### 4.2 RobStride 01, both neck axes
 
-Rated 6 N·m on the specified heat sink, peak 17 N·m, about 380 g, one 14-bit encoder, 24–50 V. CAN is the vendor private protocol on 29-bit extended frames. Host id in that protocol is `0xFD`. RobStride’s ROS sample is for an RS02, not an RS01 URDF.
+Selected. Two motors: yaw and pitch. Rated 6 N·m on the specified heat sink, peak 17 N·m, about 380 g, one 14-bit encoder, 24–50 V. CAN is the vendor private protocol on 29-bit extended frames. Host id in that protocol is `0xFD`. RobStride’s ROS sample is for an RS02, not an RS01 URDF.
 
 | Item | Link |
 | --- | --- |

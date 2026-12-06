@@ -3,18 +3,18 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SRS-SW |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Final |
 | Date | 2026-12-06 |
 | Standard | ISO/IEC/IEEE 29148 |
-| Parent | HR-SRS-SYS v0.4 |
-| Related | HR-SAD v0.6, HR-SDD v0.3, HR-ICD v0.5, HR-TEST-SW v0.5, HR-SAFE v0.5 |
+| Parent | HR-SRS-SYS v0.5 |
+| Related | HR-SAD v0.7, HR-SDD v0.4, HR-ICD v0.6, HR-TEST-SW v0.6, HR-SAFE v0.6 |
 | Google Doc | https://docs.google.com/document/d/1VDBB-N281YLjP3jAktAHLgQmf9X7H4A2MYTDn3syy3U/edit |
 | Classification | Internal engineering baseline |
 
 Version 0.3 (29 Nov 2026) specified a full-body controller with a Teensy on USB and a 1 kHz balance loop. That design is not the approved Phase 1 build. This document supersedes it. Phase 1 requirements are Must. Later-phase requirements are Should until that phase is approved.
 
-Counts: **31 Must**, **9 Should**, 40 requirements.
+Counts: **33 Must**, **7 Should**, 40 requirements.
 
 ---
 
@@ -22,9 +22,11 @@ Counts: **31 Must**, **9 Should**, 40 requirements.
 
 Define the software that makes the Phase 1 head pass SYS-HD-006, on the computer and wiring in HR-SRS-SYS, and state what software shall not pretend to do yet.
 
-**In:** Jetson Orin Nano Super for the head test, ROS 2 Humble, Gemini 336, Mid-360, two ear microphones, the CANable, and two neck actuators (Damiao DM-J4310-2EC or RobStride 01). The AGX Thor and the OpenArm 2.0 arms are the whole-robot computer and the arms. They are not required to pass the head demo.
+**In:** Jetson Orin Nano Super, ROS 2 Humble, Gemini 336, Mid-360, two ear microphones, the CANable, two RobStride 01 neck motors, two OpenArm 2.0 arms, and the OpenArm hands.
 
-**Out:** Walking, MoveIt, Nav2, a Teensy, the 40-pin header, a slip ring, and any claim that software is the bench e-stop.
+**Also in, but not on the Nano:** the Jetson AGX Thor and the lower body, which are Phase 2.
+
+**Out:** Walking, Nav2, a Teensy, the 40-pin header, a slip ring, a Damiao neck motor, and any claim that software is the bench e-stop.
 
 ![Phase 1 software context](images/phase1-architecture.png)
 
@@ -83,11 +85,11 @@ Runtime bus: SocketCAN `can0`, 1 Mbps, CAN FD off, CANable gs_usb. Yaw id 1. Pit
 
 | ID | Priority | Statement | Test |
 | --- | --- | --- | --- |
-| SW-NCK-001 | Must | `neck_controller` shall be the only node that sends CAN frames. | A second socket open on `can0` for transmit is absent from the launch. |
+| SW-NCK-001 | Must | `neck_controller` shall be the only node that transmits on the neck bus `can0`. OpenArm nodes shall use their own CAN-FD interfaces. | No arm node opens `can0` for transmit. |
 | SW-NCK-002 | Must | While the neck is in RUN, the controller shall send a position command to each actuator at 100 Hz. | CAN capture: command frames to ids 1 and 2, average period 10 ms ± 2 ms over 10 s. |
 | SW-NCK-003 | Must | Each actuator shall report position, velocity, and torque at ≥ 80 Hz while enabled. | Capture shows feedback from ids 1 and 2 at ≥ 80 Hz. |
 | SW-NCK-004 | Must | Commanded yaw shall stay inside ±1.920 rad (±110°). Commanded pitch shall stay inside −0.436 rad to +0.628 rad (−25° to +36°). | A command of 3 rad yaw is sent. The frame on the bus is at ±1.920 rad. A pitch command of +1 rad is sent at +0.628 rad. |
-| SW-NCK-005 | Must | The torque field shall be clamped to a bench cap of 1.0 N·m. A command above the fitted actuator’s peak (12.5 N·m Damiao, 17 N·m RobStride 01) shall be rejected, not clamped. The cap shall not be raised above the fitted rated torque (3.5 N·m or 6 N·m). | A 2 N·m command is clamped to 1. A command above the peak produces no motion frame and a fault log. |
+| SW-NCK-005 | Must | The torque field shall be clamped to a bench cap of 1.0 N·m. A command above 17 N·m shall be rejected, not clamped. The cap shall not be raised above the RobStride 01 rated torque of 6 N·m. | A 2 N·m command is clamped to 1. A command above 17 N·m produces no motion frame and a fault log. |
 | SW-NCK-006 | Must | Kp and Kd shall be parameters. Initial bench values are Kp 20 and Kd 0.5, inside the motor ranges 0–500 and 0–5. | The frames match the parameter file. |
 | SW-NCK-007 | Must | On operator stop, on a motor fault bit, on undervoltage, or on feedback older than 50 ms, the controller shall send a stop frame to both actuators and enter STOP_LATCH. | Each cause is injected. The stop frame is on the bus within 20 ms, and command frames stop. |
 | SW-NCK-008 | Must | Type 3 (enable) shall be sent only from STOP_LATCH or IDLE after an explicit arm command, and only when both motors have fresh feedback, mode RUN is not yet required, no fault bit is set, and undervoltage is clear. Loss of motor power (e-stop) shall therefore hold the latch until a person clears it after power returns. | Enable during a pulled e-stop is not sent. After reset of K1, enable is still withheld until the clear command. |
@@ -124,13 +126,13 @@ Temperature, mode, and the fault bits inside the type 2 id are decoded as in HR-
 
 | ID | Priority | Phase | Statement | Test |
 | --- | --- | --- | --- | --- |
-| SW-P2-001 | Should | 2 | When the Thor is the host, the head launch shall start under the same topic names it used on the Nano. | Topic list on the Thor matches this document’s head topics. |
-| SW-P2-002 | Should | 2 | Each OpenArm 2.0 shall be driven through ros2_control on the Damiao CAN-FD bus. The node shall load the OpenArm 2.0 URDF, 7 arm joints plus the one gripper joint. It shall not invent a second motor protocol. | A joint on the left arm and the gripper move on the Thor. The capture is Damiao frames. |
-| SW-P2-003 | Should | 2 | MoveIt 2, when the OpenArm URDF is loaded, shall command trajectories through ros2_control. It shall not open CAN sockets. The in-hand Arducam B0495 shall be a UVC camera, one per arm. | Inspection of the arm package. `v4l2` shows two B0495 devices when both arms are connected. |
+| SW-ARM-001 | Must | 1 | Each OpenArm 2.0 shall be driven through ros2_control on its Damiao CAN-FD bus. The node shall load the OpenArm 2.0 URDF, 7 arm joints plus the one gripper joint. It shall not invent a second motor protocol. The neck stays on the RobStride 01 bus and is not on this CAN-FD socket. | A joint on the left arm and the gripper move. The capture is Damiao frames. Neck frames stay on `can0`. |
+| SW-ARM-002 | Must | 1 | MoveIt 2, when the OpenArm URDF is loaded, shall command trajectories through ros2_control. It shall not open CAN sockets. Each Arducam B0495 shall be a UVC camera. | Inspection of the arm package. `v4l2` shows one B0495 for each connected arm. |
+| SW-P2-001 | Should | 2 | When the Thor is the host, the Phase 1 launch shall start under the same topic names it used on the Nano. | Topic list on the Thor matches the Phase 1 topics. |
 | SW-LID-001 | Must | 1 | The Mid-360 driver shall publish a point cloud from the head plate. The node shall transform each cloud by the yaw and pitch measured at the packet time before any mapping consumer sees it. | A cloud topic is present. A yaw step moves the cloud in the torso frame within one packet period. |
 | SW-LID-002 | Should | 1 | Nav2 shall not be launched in Phase 1. | The Phase 1 launch contains no Nav2 node. |
-| SW-P4-001 | Should | 4 | Balance and walking software shall be specified in a new SRS revision when the leg interface exists. The numbers in the retired v0.3 file are not requirements. | This document’s Phase 1 tests do not demand a 60 s stance. |
-| SW-P4-002 | Should | 4 | Whole-robot e-stop tests shall target the chain designed under SYS-P4-002, not the Phase 1 bench chain. | The Phase 4 plan cites a new safety revision. |
+| SW-P2-002 | Should | 2 | Balance and walking software shall be specified in a new SRS revision when the leg interface exists. The numbers in the retired v0.3 file are not requirements. | This document’s Phase 1 tests do not demand a 60 s stance. |
+| SW-P2-003 | Should | 2 | Whole-robot e-stop tests shall target the chain designed under SYS-P2-003, not the Phase 1 bench chain. | The Phase 2 plan cites a new safety revision. |
 
 ---
 
@@ -144,7 +146,8 @@ Temperature, mode, and the fault bits inside the type 2 id are decoded as in HR-
 | SW-NCK-* | SYS-HD-001, SYS-CAN-*, SYS-SAF-003 |
 | SW-TRK-*, SW-DEMO-001 | SYS-HD-006 |
 | SW-SAF-* | SYS-SAF-001, SYS-SAF-002, SYS-PWR-004 |
-| SW-P2-*, SW-LID-*, SW-P4-* | SYS-P2-*, SYS-P3-001, SYS-P4-*, SYS-LID-001 |
+| SW-ARM-* | SYS-ARM-001, SYS-ARM-002 |
+| SW-P2-*, SW-LID-* | SYS-P2-*, SYS-LID-001 |
 
 ---
 
@@ -158,3 +161,4 @@ Temperature, mode, and the fault bits inside the type 2 id are decoded as in HR-
 | 0.4 | 2026-12-05 | Phase 1 head on the Orin Nano, RobStride 00, Gemini 336L, and reSpeaker |
 | 0.5 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360, G1+ stops, Damiao or RobStride 01, ear microphones |
 | 0.6 | 2026-12-06 | Head test host is the Orin Nano Super. Whole-robot host is the AGX Thor. Arms and hands are OpenArm 2.0 |
+| 0.7 | 2026-12-06 | Arms and hands move into Phase 1. Phase 2 is the lower body. Neck is two RobStride 01 motors |

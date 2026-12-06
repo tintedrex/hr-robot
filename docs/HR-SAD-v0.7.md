@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SAD |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Final |
 | Date | 2026-12-06 |
 | Standard | ISO/IEC/IEEE 42010 |
-| Parent | HR-SRS-SYS v0.4, HR-SRS-SW v0.6 |
-| Related | HR-SDD v0.3, HR-ICD v0.5 |
+| Parent | HR-SRS-SYS v0.5, HR-SRS-SW v0.7 |
+| Related | HR-SDD v0.4, HR-ICD v0.6 |
 | Google Doc | https://docs.google.com/document/d/1O3-OsfF2u27Pp6FItUq6Orj_Puhw_cUdam5QgSzka_g/edit |
 | Classification | Internal engineering baseline |
 
@@ -31,7 +31,8 @@ Show the Phase 1 software on the approved hardware, the decisions that follow fr
 | Head and neck lead | Which motor, camera, and mic the software owns |
 | Software | Node boundaries and the one CAN owner |
 | Bench electrical | What stays alive when the e-stop opens, and where ground is tied |
-| Phase 2 | OpenArm 2.0 arms and their grippers, on the Thor, beside the head graph |
+| Phase 1 arms | OpenArm 2.0 and the pinch grippers run beside the neck, on their own CAN-FD sockets |
+| Phase 2 | Lower body and torso, on the Thor. The Phase 1 graph moves there with the same topic names |
 | V&V | Which nodes prove SYS-HD-006 |
 
 ---
@@ -40,17 +41,17 @@ Show the Phase 1 software on the approved hardware, the decisions that follow fr
 
 | ID | Decision | Why it is fixed |
 | --- | --- | --- |
-| AD-201 | ROS 2 Humble on the Jetson Orin Nano Super is the head-test computer. The AGX Thor is the computer of the finished humanoid | SYS-CMP-001, SYS-P2-003 |
+| AD-201 | ROS 2 Humble on the Jetson Orin Nano Super runs Phase 1: head, two RobStride 01 motors, and two OpenArm 2.0 arms with hands. The AGX Thor is the Phase 2 computer | SYS-CMP-001, SYS-P2-003 |
 | AD-202 | The CANable is the runtime CAN port. SocketCAN `can0` at 1 Mbps, CAN FD off | SYS-CAN-001. The 40-pin CAN pins have no transceiver |
 | AD-203 | `neck_controller` is the only transmitter on `can0` | One owner of enable, stop, and torque |
-| AD-204 | The codec matches the fitted brand. Yaw id 1, pitch id 2. RobStride 00 frames are not the default | SYS-CAN-002 |
+| AD-204 | The neck codec is the RobStride 01 manual. Yaw id 1, pitch id 2. Damiao frames are for the OpenArm buses only | SYS-CAN-002, SYS-HD-001 |
 | AD-205 | Gemini 336 is on a root USB 3 port. Mid-360 is on Ethernet. Ear mics are analog leads to the torso | SYS-HD-002, SYS-HD-003, SYS-HD-005 |
 | AD-206 | The 40-pin header stays empty. The plate is fixed 15° nose-down and is the extrinsic for both sensors | SYS-HD-004, SYS-CMP-004 |
 | AD-207 | The contactor drops motor power. Software sends a stop frame and latches. Thor power stays up | SYS-SAF-001, SYS-PWR-004 |
 | AD-208 | Computer 0 V joins the motor return only through the CANable GND. Lidar power is a separate 9–27 V rail | SYS-PWR-004 |
 | AD-209 | Person tracking, dialogue, and CAN are separate nodes | A camera fault does not have to be the process that talks to the motors |
-| AD-210 | MoveIt 2, Nav2, and walking are not in the Phase 1 graph. They attach in later phases behind new adapters | SYS-P2-001, SYS-LID-001, SYS-P4-001 |
-| AD-211 | From Phase 2 the same topic names run on the Thor. The Nano remains able to launch the head | SYS-P2-002 |
+| AD-210 | MoveIt 2 plans the OpenArm arms in Phase 1. Nav2 and walking wait for Phase 2 | SYS-ARM-001, SYS-P2-001 |
+| AD-211 | In Phase 2 the same topic names run on the Thor, with the lower body added. The Nano remains able to launch Phase 1 | SYS-P2-003 |
 
 ---
 
@@ -113,23 +114,20 @@ Shell: two ear microphones
 
 | Computer | When | Software |
 | --- | --- | --- |
-| Jetson Orin Nano Super, 25 W | Head test | The graph in 4.2 |
-| Jetson AGX Thor, torso | Whole humanoid, after the head demo | Same head topics, plus two OpenArm 2.0 arms and their grippers |
+| Jetson Orin Nano Super, 25 W | Phase 1: head, neck, OpenArm arms and hands | The graph in 4.2 plus the two arm bringups |
+| Jetson AGX Thor | Phase 2: lower body and the moved Phase 1 graph | Same topic names, plus legs |
 | Development PC | Now | Same Humble workspace, CAN and camera mocked |
-| Jetson AGX Thor | Phase 2, after the demo | Same topic names. Arms added beside `neck_controller`, not inside it |
 
 ### 4.6 Later attachment
 
 ```text
-Phase 1 graph
+Phase 1: head, neck on can0, OpenArm arms on their own CAN-FD
     |
-    +-- Phase 2: arm adapter (protocol from the quote) and MoveIt
-    |            Thor runs the graph. Nano can still launch the head
-    +-- Later:   Mid-360 driver, only behind DDR-60L-24, then Nav2
-    +-- Phase 4: leg adapter and a new balance specification
+    +-- Phase 2: Thor runs that graph, and a leg adapter is added
+                 Nav2 waits until the legs exist
 ```
 
-High-level nodes still do not open vendor sockets. That rule is unchanged. The vendor socket in Phase 1 is the one CAN socket inside `neck_controller`.
+High-level nodes still do not open vendor sockets. `neck_controller` owns `can0`. The OpenArm bringup owns the arm CAN-FD interfaces.
 
 ---
 
@@ -202,3 +200,4 @@ There is no 1 kHz loop on this computer. The motors close current and position i
 | 0.4 | 2026-12-05 | Orin Nano, CANable, two RobStride 00, Gemini 336L, reSpeaker |
 | 0.5 | 2026-12-06 | Head build sheet. Mid-360, Gemini 336, 15° plate, G1+ stops |
 | 0.6 | 2026-12-06 | Nano tests the head. Thor runs the whole robot. Arms and hands are OpenArm 2.0 |
+| 0.7 | 2026-12-06 | Arms and hands are Phase 1. Phase 2 is the lower body. Neck is two RobStride 01 motors |

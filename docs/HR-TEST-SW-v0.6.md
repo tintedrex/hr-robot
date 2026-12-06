@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-TEST-SW |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | Final |
 | Date | 2026-12-06 |
 | Standard | IEEE 829 |
-| Parent | HR-SRS-SW v0.6, HR-SRS-SYS v0.4 |
-| Related | HR-SDD v0.3, HR-ICD v0.5, HR-SAFE v0.5 |
+| Parent | HR-SRS-SW v0.7, HR-SRS-SYS v0.5 |
+| Related | HR-SDD v0.4, HR-ICD v0.6, HR-SAFE v0.6 |
 | Google Doc | https://docs.google.com/document/d/1LsWwxxnh3zkzsrSEet2SOepofPLYDHwFdMnZ5n7l0dY/edit |
 | Classification | Internal engineering baseline |
 
@@ -18,15 +18,15 @@ Version 0.2 tested a balance loop and a generic real-time link. Those tests are 
 
 ## 1. Identifier
 
-HR-TEST-SW-0.5, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 approval gate.
+HR-TEST-SW-0.6, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 approval gate.
 
 ---
 
 ## 2. Introduction
 
-Verify that the software on the Jetson Orin Nano Super makes the head see, hear, and face a person, and that a software hang does not prevent the bench e-stop from removing motor power. OpenArm and the Thor are not part of this gate.
+Verify that the software on the Jetson Orin Nano Super makes the head see, hear, and face a person, moves an OpenArm joint and gripper, and that a software hang does not prevent the bench e-stop from removing neck-motor power. The Thor and the legs are not part of this gate.
 
-**In:** every Must requirement in HR-SRS-SW 0.6, plus the bench inspection the software tests depend on.
+**In:** every Must requirement in HR-SRS-SW 0.7, plus the bench inspection the software tests depend on.
 
 **Out:** Arm, hand, torso, leg, LiDAR, Nav2, MoveIt, and any test that treats the bench e-stop as an ISO 13849 function. The Should requirements are recorded if they are tried, and they do not gate T-DEMO.
 
@@ -81,7 +81,7 @@ Verify that the software on the Jetson Orin Nano Super makes the head see, hear,
 | SW-AUD-004, SW-AUD-005 | Should. DOA and a recognizer are logged if present and are not a gate |
 | SW-LOG-002 | Should. A missing 30 s dump does not fail T-DEMO |
 | SW-P2-*, SW-LID-001, SW-P4-* | Later phases. Confirmed only by absence: no Nav2 node, no arm frames |
-| Walking, payload, 60 s stance | Not requirements of HR-SRS-SW 0.6 |
+| Walking, payload, 60 s stance | Not requirements of HR-SRS-SW 0.7 |
 | ISO 13849 performance level | SYS-SAF-002 says this chain is not that function |
 | Shipping, duty, PKR | HR-BOM commercial fields |
 
@@ -102,7 +102,7 @@ Tools: `ros2 topic hz`, `ros2 topic echo`, `candump`, a CAN capture saved with t
 
 ## 7. Pass and fail
 
-A Must test fails if its pass column is missed. T-DEMO fails if any of T-FACE, T-AUD-REPLY, or T-ESTOP fails in that sitting. A failed T-DEMO does not authorize Phase 2 spending (SYS-PRG-002).
+A Must test fails if its pass column is missed. T-DEMO fails if any of T-FACE, T-AUD-REPLY, or T-ESTOP fails in that sitting. A failed T-DEMO does not authorize Phase 2 lower-body spending (SYS-PRG-002). The arm motion in SW-ARM-001 is a separate Phase 1 check and is also required before that spending.
 
 Angle limits used in T-FACE are the signed-off values in `phase1.yaml`, not the 1.57 / 0.52 initials, if the sign-off has landed.
 
@@ -118,7 +118,7 @@ Stop the run and open K1 if: a motor fault bit other than the one being injected
 
 | Deliverable | From |
 | --- | --- |
-| This plan | HR-TEST-SW 0.5 |
+| This plan | HR-TEST-SW 0.6 |
 | Bench inspection sheet | T-ESTOP precondition |
 | CAN capture and `ros2` rate notes | T-CAN-RATE, T-CAM |
 | T-DEMO witness line: date, person, result | The Phase 2 gate |
@@ -182,4 +182,5 @@ T-DEMO is accepted when the head and neck lead and the software runner both sign
 | 0.2 | 2026-11-25 | Modular HAL plan |
 | 0.3 | 2026-12-05 | Phase 1 tests for the Orin Nano and RobStride 00 bench |
 | 0.4 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360, G1+ stops |
-| 0.5 | 2026-12-06 | Head gate runs on the Orin Nano Super. Thor and OpenArm 2.0 are outside this gate |
+| 0.5 | 2026-12-06 | Head gate runs on the Orin Nano Super |
+| 0.6 | 2026-12-06 | Phase 1 includes the OpenArm arms and hands. Phase 2 is the lower body. Neck motors are RobStride 01 |

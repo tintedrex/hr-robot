@@ -3,17 +3,17 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-BOM |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Final |
 | Date | 2026-12-06 |
 | BOM number | AFAQ-HUM-BOM-P1-001 |
 | Source revision | Rev 1, 5 Dec 2026, price basis 2 Dec 2026 |
 | Currency | USD. PKR is the bank rate on the order date |
-| Parent | HR-SRS-SYS v0.4 |
+| Parent | HR-SRS-SYS v0.5 |
 | Google Doc | https://docs.google.com/document/d/1V1x_5StDtyHk_2zgZH-6EHg0yRNTE5Og2xi4ec1rKEw/edit |
 | Classification | Internal. For purchase |
 
-The head build sheet of 6 Dec 2026 replaces the Rev 1 camera, microphones, computer, neck actuators, and the decision to defer the lidar. Section 1 is that head. Section 2 is the previous Rev 1 price list, kept so the 1,447.29 USD total can still be audited. The build sheet does not price the Damiao, the RobStride 01, or the Gemini 336.
+The head build sheet of 6 Dec 2026 replaces the Rev 1 camera, microphones, computer, neck actuators, and the decision to defer the lidar. Section 1 is that head, plus the OpenArm arms and hands, which are Phase 1. Section 2 is the previous Rev 1 price list, kept so the 1,447.29 USD total can still be audited. The build sheet does not price the RobStride 01 or the Gemini 336. OpenArm still needs a quote.
 
 ---
 
@@ -26,13 +26,13 @@ The head build sheet of 6 Dec 2026 replaces the Rev 1 camera, microphones, compu
 | NVIDIA Jetson Thor, T5000 | Module 100 × 87 mm | 40–130 W | USB 3, Ethernet, CAN | Torso |
 | Two microphones | About 10 g allowed | Negligible | Short leads | Ears, on a soft pad |
 | Two empty mic pads | None until fitted | None | Holes and a wire path | Top and chin of the shell |
-| Yaw actuator | Damiao about 306 g, or RobStride 01 380 g | 24 V Damiao, or 24–50 V RobStride 01 | CAN 1 Mbps | Torso side of the yaw joint |
+| Yaw actuator | RobStride 01, 380 g | 24–50 V | CAN 1 Mbps | Stand side of the yaw joint |
 | Pitch actuator | Same choice as yaw | Same supply as yaw | CAN and power through the yaw loop only | On the pitch axis |
 | Aluminium plate | About 100 g allowed | None | Bolted to the pitch output | 15° nose-down |
 | Shell | About 150 g allowed | None | Around the plate | Does not carry the sensors |
 | Cables | About 40 g allowed | None | Ethernet, USB 3, CAN, motor power, mics | Service loop, then through pitch |
 
-The brand of the two neck actuators is not locked. Both axes use the same brand. The Astra 2 STEP file is a mechanical stand-in and is not a line on this list. Held mass outboard of the pitch axis is about 0.66 kg, about 0.26 N·m at 40 mm.
+Both neck axes are RobStride 01. The Astra 2 STEP file is a mechanical stand-in and is not a line on this list. Held mass outboard of the pitch axis is about 0.66 kg, about 0.26 N·m at 40 mm.
 
 The head test computer is the Orin Nano Super already on the Rev 1 list (item 5). The AGX Thor is the computer of the finished humanoid, not a second computer for the head bench.
 
@@ -40,10 +40,10 @@ The head test computer is the Orin Nano Super already on the Rev 1 list (item 5)
 
 | Part | Qty | Specification | Status |
 | --- | --- | --- | --- |
-| OpenArm 2.0 arm | 2 | 7 DOF, CAN-FD, Damiao motors, 4.1 kg nominal / 6.0 kg peak payload including the hand, 24 V | Selected. Quote before purchase. https://openarm.dev/ |
-| OpenArm 2.0 hand | 2 | Compact parallel gripper, one DM-J4310-2EC V1.1, 88 mm opening, replaceable fingers, Arducam B0495 in-hand camera | Selected with the arm. This is OpenArm’s published hand. No separate multi-finger hand is on their 2.0 page |
+| OpenArm 2.0 arm | 2 | 7 DOF, CAN-FD, Damiao motors inside the arm, 4.1 kg nominal / 6.0 kg peak payload including the hand, 24 V | Phase 1. Quote before purchase. https://openarm.dev/ |
+| OpenArm 2.0 hand | 2 | Compact parallel gripper, one DM-J4310-2EC V1.1, 88 mm opening, replaceable fingers, Arducam B0495 in-hand camera | Phase 1, bought with the arm. This is OpenArm’s published hand |
 
-Prices already on file, not a new quote: Thor developer kit 5,499 USD. Mid-360 package (sensor, M12 cable, DDR-60L-24) 1,175.22 USD. Gemini 336, Damiao, and RobStride 01 need quotes before a purchase order.
+Prices already on file, not a new quote: Thor developer kit 5,499 USD, bought in Phase 2. Mid-360 package (sensor, M12 cable, DDR-60L-24) 1,175.22 USD. Gemini 336 and two RobStride 01 motors need quotes before a purchase order. The Damiao parts listed above are the motors inside OpenArm. They are not a separate neck purchase.
 
 ---
 
@@ -126,7 +126,7 @@ The Jetson 19 V adapter (barrel 5.5×2.5, 100–240 VAC input) is supplied with 
 | Phase 1 plus Thor, no LiDAR | 6,946.29 |
 | Phase 1 plus Thor plus LiDAR | 8,121.51 |
 
-Phase 3 (torso materials, local quote) and Phase 4 (legs, manufacturer quote) will be issued as their own BOMs. They are not estimated here.
+Phase 2 (torso materials and the legs) will be issued as its own BOM. It is not estimated here.
 
 ---
 
@@ -164,3 +164,4 @@ These rows describe the previous purchase list in section 2. They are not the he
 | 0.1 | 2026-12-05 | Rev 1 priced lines plus the local wiring parts the workbook left out of the total |
 | 0.2 | 2026-12-06 | Head build sheet added. Rev 1 list kept as the previous purchase |
 | 0.3 | 2026-12-06 | Orin Nano Super is the head-test computer. Thor is the whole-robot computer. OpenArm 2.0 arms and hands are selected |
+| 0.4 | 2026-12-06 | OpenArm arms and hands are Phase 1. Phase 2 is the lower body. Neck is two RobStride 01 motors |
