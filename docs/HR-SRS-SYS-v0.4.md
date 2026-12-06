@@ -158,6 +158,8 @@ The earlier RobStride 00 wiring drawing is not the power diagram for this head. 
 
 Software requirements in HR-SRS-SW 0.6, the architecture in HR-SAD 0.6, the design in HR-SDD 0.3, the interfaces in HR-ICD 0.5, the tests in HR-TEST-SW 0.5, and the safety controls in HR-SAFE 0.5 all use the ids in this document. Parts and sellers are HR-BOM 0.3 and HR-SUP 0.3.
 
+Other documents, outside this requirement set: the simulation setup guide HR-SIM-SETUP v0.1, and the vendor link map HR-COMPONENT-SOURCES.
+
 ---
 
 ## 11. History

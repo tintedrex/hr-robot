@@ -15,6 +15,14 @@ Current engineering set follows that head sheet. The earlier Rev 1 purchase list
 | Safety | [`docs/HR-SAFE-v0.5.md`](docs/HR-SAFE-v0.5.md) |
 | Bill of materials | [`docs/HR-BOM-v0.3.md`](docs/HR-BOM-v0.3.md) |
 | Supplier register | [`docs/HR-SUP-v0.3.md`](docs/HR-SUP-v0.3.md) |
+
+## Other documents
+
+These are not part of the requirement set above.
+
+| Doc | Markdown |
+| --- | --- |
+| Simulation setup | [`docs/HR-SIM-SETUP-v0.1.md`](docs/HR-SIM-SETUP-v0.1.md) |
 | Component sources | [`docs/HR-COMPONENT-SOURCES.md`](docs/HR-COMPONENT-SOURCES.md) |
 
 ## What you get
@@ -79,6 +87,8 @@ hr-robot/
     HR-BOM-v0.3.md
     HR-SUP-v0.3.md
     BRANCH_RULES.md
+    HR-SIM-SETUP-v0.1.md       # other: simulation guide
+    HR-COMPONENT-SOURCES.md    # other: vendor links, CAD, URDF
 ```
 
 ## Branch rules (summary)
