@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SAD |
-| Version | 0.4 |
+| Version | 0.6 |
 | Status | Final |
-| Date | 2026-12-05 |
+| Date | 2026-12-06 |
 | Standard | ISO/IEC/IEEE 42010 |
-| Parent | HR-SRS-SYS v0.2, HR-SRS-SW v0.4 |
-| Related | HR-SDD v0.1, HR-ICD v0.3 |
+| Parent | HR-SRS-SYS v0.4, HR-SRS-SW v0.6 |
+| Related | HR-SDD v0.3, HR-ICD v0.5 |
 | Google Doc | https://docs.google.com/document/d/1O3-OsfF2u27Pp6FItUq6Orj_Puhw_cUdam5QgSzka_g/edit |
 | Classification | Internal engineering baseline |
 
@@ -31,7 +31,7 @@ Show the Phase 1 software on the approved hardware, the decisions that follow fr
 | Head and neck lead | Which motor, camera, and mic the software owns |
 | Software | Node boundaries and the one CAN owner |
 | Bench electrical | What stays alive when the e-stop opens, and where ground is tied |
-| Phase 2 | How the same topics move onto the Thor, and where arms will plug in |
+| Phase 2 | OpenArm 2.0 arms and their grippers, on the Thor, beside the head graph |
 | V&V | Which nodes prove SYS-HD-006 |
 
 ---
@@ -40,14 +40,14 @@ Show the Phase 1 software on the approved hardware, the decisions that follow fr
 
 | ID | Decision | Why it is fixed |
 | --- | --- | --- |
-| AD-201 | ROS 2 Humble on the Jetson Orin Nano Super is the only Phase 1 computer | SYS-HD-005, SYS-CMP-001 |
-| AD-202 | The CANable on USB-A3 is the runtime CAN port. SocketCAN `can0` at 1 Mbps, CAN FD off | SYS-CAN-001. The 40-pin CAN pins have no transceiver |
+| AD-201 | ROS 2 Humble on the Jetson Orin Nano Super is the head-test computer. The AGX Thor is the computer of the finished humanoid | SYS-CMP-001, SYS-P2-003 |
+| AD-202 | The CANable is the runtime CAN port. SocketCAN `can0` at 1 Mbps, CAN FD off | SYS-CAN-001. The 40-pin CAN pins have no transceiver |
 | AD-203 | `neck_controller` is the only transmitter on `can0` | One owner of enable, stop, and torque |
-| AD-204 | Motors stay on the RobStride private protocol. Host id 0xFD, yaw id 1, pitch id 2 | SYS-CAN-002 and the RS00 manual |
-| AD-205 | The Gemini 336L and both Flex boards sit on root USB ports. The hub is maintenance only | SYS-CMP-002, SYS-CMP-003 |
-| AD-206 | The 40-pin header and the Teensy example in the pinout note are unused | The approved wiring has neither. The Orbbec IMU is the Phase 1 inertial sensor |
-| AD-207 | Removing 48 V is the contactor’s job. Software sends a motor-stop frame and latches | SYS-SAF-001, SYS-SAF-002. The Jetson 19 V adapter stays up |
-| AD-208 | Jetson 0 V joins the 48 V return only through the CANable GND | SYS-PWR-004 |
+| AD-204 | The codec matches the fitted brand. Yaw id 1, pitch id 2. RobStride 00 frames are not the default | SYS-CAN-002 |
+| AD-205 | Gemini 336 is on a root USB 3 port. Mid-360 is on Ethernet. Ear mics are analog leads to the torso | SYS-HD-002, SYS-HD-003, SYS-HD-005 |
+| AD-206 | The 40-pin header stays empty. The plate is fixed 15° nose-down and is the extrinsic for both sensors | SYS-HD-004, SYS-CMP-004 |
+| AD-207 | The contactor drops motor power. Software sends a stop frame and latches. Thor power stays up | SYS-SAF-001, SYS-PWR-004 |
+| AD-208 | Computer 0 V joins the motor return only through the CANable GND. Lidar power is a separate 9–27 V rail | SYS-PWR-004 |
 | AD-209 | Person tracking, dialogue, and CAN are separate nodes | A camera fault does not have to be the process that talks to the motors |
 | AD-210 | MoveIt 2, Nav2, and walking are not in the Phase 1 graph. They attach in later phases behind new adapters | SYS-P2-001, SYS-LID-001, SYS-P4-001 |
 | AD-211 | From Phase 2 the same topic names run on the Thor. The Nano remains able to launch the head | SYS-P2-002 |
@@ -59,21 +59,20 @@ Show the Phase 1 software on the approved hardware, the decisions that follow fr
 ### 4.1 Context
 
 ```text
-220 V -- MCB -- LRS-350-48 -- F1 -- K1 -- F3/F4 -- RobStride 00 yaw and pitch
-                e-stop opens K1
-Jetson 19 V adapter (stays on)
-    USB-A1  Gemini 336L
-    USB-A2  reSpeaker + speaker
-    USB-A3  CANable -- CAN 1 Mbps -- M2 yaw -- M1 pitch
-    USB-A4  reSpeaker + speaker
+Torso: Thor, yaw actuator, motor supply through K1, 9–27 V lidar supply
+        cable loop, yaw ±110°
+Pitch actuator and 15° plate
+        Mid-360 (Ethernet) and Gemini 336 (USB 3)
+Shell: two ear microphones
 ```
 
 ### 4.2 Phase 1 nodes
 
 | Node | Package | Owns | Does not own |
 | --- | --- | --- | --- |
-| camera | orbbec_camera | USB-A1, images, camera IMU | Motors |
-| audio_dialog | hr_head_audio | USB-A2 and USB-A4, limiter, reply | Motors |
+| camera | orbbec_camera | Gemini 336, images, camera IMU | Motors, lidar socket |
+| lidar | livox_ros_driver2 | Mid-360 cloud, transformed by neck angles | CAN |
+| audio_dialog | hr_head_audio | Ear pair, limiter, reply | Motors |
 | person_tracker | hr_head_perception | Detections and angular error | CAN, audio device |
 | neck_controller | hr_neck | `can0` transmit, type 1/3/4/24, `/joint_states` | Person model, speakers |
 | safety_supervisor | hr_neck | Arm, clear, latch | Image pixels |
@@ -114,7 +113,8 @@ Jetson 19 V adapter (stays on)
 
 | Computer | When | Software |
 | --- | --- | --- |
-| Jetson Orin Nano Super, 25 W mode, NVMe root | Phase 1, and later as the head bench | The graph in 4.2 |
+| Jetson Orin Nano Super, 25 W | Head test | The graph in 4.2 |
+| Jetson AGX Thor, torso | Whole humanoid, after the head demo | Same head topics, plus two OpenArm 2.0 arms and their grippers |
 | Development PC | Now | Same Humble workspace, CAN and camera mocked |
 | Jetson AGX Thor | Phase 2, after the demo | Same topic names. Arms added beside `neck_controller`, not inside it |
 
@@ -199,4 +199,6 @@ There is no 1 kHz loop on this computer. The motors close current and position i
 | 0.1 | 2026-11-25 | Generic MCU balance stack |
 | 0.2 | 2026-11-25 | Modular HAL |
 | 0.3 | 2026-11-29 | Teensy, MoveIt, Nav2. Superseded for Phase 1 |
-| 0.4 | 2026-12-05 | Final. Orin Nano, CANable, two RobStride 00, Orbbec, reSpeaker |
+| 0.4 | 2026-12-05 | Orin Nano, CANable, two RobStride 00, Gemini 336L, reSpeaker |
+| 0.5 | 2026-12-06 | Head build sheet. Mid-360, Gemini 336, 15° plate, G1+ stops |
+| 0.6 | 2026-12-06 | Nano tests the head. Thor runs the whole robot. Arms and hands are OpenArm 2.0 |

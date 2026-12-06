@@ -3,15 +3,15 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SUP |
-| Version | 0.1 |
+| Version | 0.3 |
 | Status | Final |
-| Date | 2026-12-05 |
+| Date | 2026-12-06 |
 | Price date | 2 Dec 2026, one piece, USD, excluding shipping and duty |
-| Parent | HR-BOM v0.1, BOM AFAQ-HUM-BOM-P1-001 Rev 1 |
+| Parent | HR-BOM v0.3, BOM AFAQ-HUM-BOM-P1-001 Rev 1 |
 | Google Doc | https://docs.google.com/document/d/1U0KqpMmUFvjpDLCQ1r1dh1Q0a8sKpttU1C75jti2n2U/edit |
 | Classification | Internal. Reconfirm on the order day |
 
-Selected means the supplier named on the approved BOM. For every line except item 11, that is the lowest listed price. Item 11’s lowest listing is backordered, so the next listing is selected. A seller that accepts returns is preferred when prices are equal.
+Section 1 is the previous Rev 1 selection. The head build sheet does not lock a seller for the Gemini 336, the Damiao DM-J4310-2EC, or the RobStride 01. The arms and hands are OpenArm 2.0, sold by the OpenArm project at https://openarm.dev/. A price is still required before the purchase order. Thor and the Mid-360 package keep the sellers already recorded in section 4. A seller that accepts returns is preferred when prices are equal.
 
 ---
 
@@ -121,4 +121,6 @@ Adding the NX instead of the Nano would put the Phase 1 head at 2,027.29 USD. Th
 
 | Version | Date | Notes |
 | --- | --- | --- |
-| 0.1 | 2026-12-05 | Final register from BOM Rev 1 and Build Plan v5 appendix |
+| 0.1 | 2026-12-05 | Register from BOM Rev 1 and Build Plan v5 appendix |
+| 0.2 | 2026-12-06 | Rev 1 sellers kept. Gemini 336, Damiao, and RobStride 01 have no selected listing yet |
+| 0.3 | 2026-12-06 | OpenArm is the selected arm and hand supplier. Price still open |

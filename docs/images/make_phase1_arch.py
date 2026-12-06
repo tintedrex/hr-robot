@@ -30,59 +30,59 @@ def main():
     title = font(30, True)
     small = font(16, True)
     body = font(15)
-    d.text((36, 24), "HR Phase 1  —  head and neck on Jetson Orin Nano Super", font=title, fill="#10203A")
-    d.text((36, 68), "Final baseline  ·  5 Dec 2026  ·  BOM AFAQ-HUM-BOM-P1-001 Rev 1  ·  Build Plan v5", font=body, fill="#1E7F8C")
+    d.text((36, 24), "HR head test  —  Jetson Orin Nano Super", font=title, fill="#10203A")
+    d.text((36, 68), "AGX Thor is the whole robot  ·  OpenArm 2.0 arms come later", font=body, fill="#1E7F8C")
 
-    box(d, (36, 110, 520, 330), "#D9F3EA", "#1E7F8C", "Jetson  ·  perception and voice", [
+    box(d, (36, 110, 520, 330), "#D9F3EA", "#1E7F8C", "Nano  ·  perception", [
         "person_tracker",
-        "Orbbec Gemini 336L on USB-A1",
-        "audio_dialog",
-        "reSpeaker Flex on USB-A2 and USB-A4",
-        "ROS 2 Humble  ·  JetPack 6",
+        "Gemini 336 on USB 3",
+        "Mid-360 on Ethernet",
+        "audio_dialog, two ear mics",
+        "ROS 2 Humble",
     ], small, body)
-    box(d, (550, 110, 1050, 330), "#FFF0D6", "#C47A00", "Jetson  ·  neck and safety", [
+    box(d, (550, 110, 1050, 330), "#FFF0D6", "#C47A00", "Nano  ·  neck and safety", [
         "neck_controller   100 Hz",
         "safety_supervisor",
         "SocketCAN can0   1 Mbps",
-        "CANable on USB-A3",
-        "Host CAN id 0xFD",
+        "CANable on a root USB port",
+        "Yaw id 1, pitch id 2",
     ], small, body)
-    box(d, (1080, 110, 1564, 330), "#E8EEF7", "#495467", "What stays off this computer", [
-        "No Teensy in Phase 1",
+    box(d, (1080, 110, 1564, 330), "#E8EEF7", "#495467", "What stays off this graph", [
+        "No computer on the head plate",
         "40-pin header unused",
         "No MoveIt, Nav2, or walking",
-        "Thor computer is Phase 2",
+        "No slip ring",
         "Hub is keyboard and mouse only",
     ], small, body)
 
     d.polygon([(760, 340), (800, 340), (780, 378)], fill="#1E7F8C")
-    d.text((820, 346), "CAN 2.0   1 Mbps   private protocol   120 ohm at both ends", font=small, fill="#1E7F8C")
+    d.text((820, 346), "CAN 2.0   1 Mbps   codec follows the fitted actuator", font=small, fill="#1E7F8C")
 
-    box(d, (200, 400, 1400, 590), "#10203A", "#10203A", "RobStride 00 motors", [
-        "M2 yaw   CAN id 1    XT30 (2+2)    fuse F4 5 A",
-        "M1 pitch CAN id 2    XT30 (2+2)    fuse F3 5 A",
-        "Rated 5 N·m, peak 14 N·m, 48 V, 310 g. One spare motor stays off the bus.",
+    box(d, (200, 400, 1400, 590), "#10203A", "#10203A", "Neck actuators, one brand for both axes", [
+        "Yaw at the torso, CAN id 1. Pitch above it, CAN id 2.",
+        "Damiao DM-J4310-2EC: 3.5 N·m, 24 V. Or RobStride 01: 6 N·m, 24-50 V.",
+        "Stops: yaw ±110 degrees, pitch -25 to +36 degrees.",
     ], font(20, True), body, "#F3F1EC")
 
     d.polygon([(760, 600), (800, 600), (780, 638)], fill="#495467")
 
-    box(d, (36, 660, 780, 900), "#FFFFFF", "#495467", "48 V bench chain", [
-        "220 V via 6 A two-pole MCB and PE",
-        "Mean Well LRS-350-48",
-        "F1 10 A, then K1 contactor",
-        "E-stop NC opens the 48 V coil",
-        "Reset seals K1. Jetson 19 V stays on.",
+    box(d, (36, 660, 780, 900), "#FFFFFF", "#495467", "Power stays split", [
+        "Motor bus: 24 V Damiao, or 24-50 V RobStride 01",
+        "Contactor K1 drops only that bus",
+        "Lidar supply is 9-27 V, not the motor bus",
+        "Thor adapter stays on during e-stop",
+        "Cable loop, not a slip ring",
     ], small, body)
-    box(d, (820, 660, 1564, 900), "#FFFFFF", "#1E7F8C", "Demo the software must pass", [
-        "See a person with the depth camera",
-        "Turn and nod to face them",
-        "Hear an utterance",
-        "Speak a reply on both speakers",
-        "E-stop still cuts 48 V if software hangs",
+    box(d, (820, 660, 1564, 900), "#FFFFFF", "#1E7F8C", "What the head must do", [
+        "15 degree nose-down plate",
+        "Face a person inside the neck stops",
+        "Hear left and right, not front and back",
+        "Lidar cloud already in the torso frame",
+        "E-stop still cuts motor power",
     ], small, body)
 
     d.text((36, 940), "Software stop sends a motor-stop frame. It does not replace the contactor. This e-stop is a bench chain, not an ISO 13849 function.", font=body, fill="#495467")
-    d.text((36, 978), "Grounds meet only at the CANable GND. Do not add a second tie between Jetson 0 V and the 48 V return.", font=body, fill="#495467")
+    d.text((36, 978), "Hold torque is about 0.26 N·m at 40 mm. The software cap is 1.0 N·m, under both rated torques.", font=body, fill="#495467")
     img.save(out / "phase1-architecture.png")
     print(out / "phase1-architecture.png")
 

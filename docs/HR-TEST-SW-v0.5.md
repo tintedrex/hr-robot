@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-TEST-SW |
-| Version | 0.3 |
+| Version | 0.5 |
 | Status | Final |
-| Date | 2026-12-05 |
+| Date | 2026-12-06 |
 | Standard | IEEE 829 |
-| Parent | HR-SRS-SW v0.4, HR-SRS-SYS v0.2 |
-| Related | HR-SDD v0.1, HR-ICD v0.3, HR-SAFE v0.3 |
+| Parent | HR-SRS-SW v0.6, HR-SRS-SYS v0.4 |
+| Related | HR-SDD v0.3, HR-ICD v0.5, HR-SAFE v0.5 |
 | Google Doc | https://docs.google.com/document/d/1LsWwxxnh3zkzsrSEet2SOepofPLYDHwFdMnZ5n7l0dY/edit |
 | Classification | Internal engineering baseline |
 
@@ -18,15 +18,15 @@ Version 0.2 tested a balance loop and a generic real-time link. Those tests are 
 
 ## 1. Identifier
 
-HR-TEST-SW-0.3, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 approval gate.
+HR-TEST-SW-0.5, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 approval gate.
 
 ---
 
 ## 2. Introduction
 
-Verify that the software on the Jetson Orin Nano Super makes the head see, hear, speak, and face a person, and that a software hang does not prevent the bench e-stop from removing 48 V.
+Verify that the software on the Jetson Orin Nano Super makes the head see, hear, and face a person, and that a software hang does not prevent the bench e-stop from removing motor power. OpenArm and the Thor are not part of this gate.
 
-**In:** every Must requirement in HR-SRS-SW 0.4, plus the bench inspection the software tests depend on.
+**In:** every Must requirement in HR-SRS-SW 0.6, plus the bench inspection the software tests depend on.
 
 **Out:** Arm, hand, torso, leg, LiDAR, Nav2, MoveIt, and any test that treats the bench e-stop as an ISO 13849 function. The Should requirements are recorded if they are tried, and they do not gate T-DEMO.
 
@@ -36,9 +36,9 @@ Verify that the software on the Jetson Orin Nano Super makes the head see, hear,
 
 | Item | What is on the bench |
 | --- | --- |
-| TI-JET | Orin Nano Super, NVMe, JetPack 6, Humble, 25 W mode |
+| TI-JET | Jetson Orin Nano Super, Humble, 25 W mode written in the log |
 | TI-USB | Port map A1–A4 and the hub |
-| TI-CAM | Gemini 336L at 1280×800, 30 fps color and depth |
+| TI-CAM | Gemini 336 at 30 fps color and depth, field 90° × 65° |
 | TI-AUD | Two Flex boards, two 3968 speakers, limiter, reply wav |
 | TI-CAN | CANable, motors id 1 and id 2, private protocol |
 | TI-NECK | Codec, limits, latch, `/joint_states` |
@@ -61,14 +61,14 @@ Verify that the software on the Jetson Orin Nano Super makes the head see, hear,
 | T-AUD-REPLY | SW-AUD-003 | Reply onset ≤ 3.0 s after the utterance end, both speakers |
 | T-CAN-ID | SW-NCK-009, SYS-CAN-002 | Capture has ids 1 and 2 only. No type 6, no type 7, no id 127 |
 | T-CAN-RATE | SW-NCK-002, SW-NCK-003 | Type 1 period 10 ms ± 2 ms. Type 2 ≥ 80 Hz from each id |
-| T-LIMIT | SW-NCK-004, SW-NCK-005, SW-NCK-006 | 3 rad yaw is limited. 10 N·m becomes 2. 15 N·m sends no frame. Kp 20 and Kd 0.5 |
+| T-LIMIT | SW-NCK-004, SW-NCK-005 | 3 rad yaw is limited to ±1.920 rad. Pitch of +1 rad is limited to +0.628 rad. 2 N·m becomes 1. A command above the fitted peak sends no frame |
 | T-STOP | SW-NCK-007 | Timeout, a forced fault bit, and operator stop each put type 4 on the bus within 20 ms and stop type 1 |
 | T-LATCH | SW-NCK-008 | Enable is absent while 48 V is off, and still absent after K1 is reset until clear then arm |
 | T-JS | SW-NCK-010 | `neck_yaw_joint` and `neck_pitch_joint` at ≥ 50 Hz |
 | T-OWN | SW-NCK-001, SW-SAF-002 | Only `neck_controller` transmits. Tracker and audio have no enable client |
 | T-PERSON | SW-TRK-001, SW-TRK-003 | Person at 1.5 m is present. Empty scene holds the last setpoint for 10 s |
 | T-FACE | SW-TRK-002 | 8 of 10 facings inside ±5° and 2.0 s, person at 1–2 m |
-| T-ESTOP | SW-SAF-001, SYS-SAF-001 | With the software process killed, the mushroom still drops 48 V at the motors and the Jetson stays up |
+| T-ESTOP | SW-SAF-001, SYS-SAF-001 | With the software process killed, the mushroom still drops motor power and the Nano stays up |
 | T-LOG | SW-LOG-001 | One line each for RUN, STOP_LATCH, fault, undervoltage, refused enable |
 | T-DEMO | SW-DEMO-001, SYS-HD-006 | Face, listen, reply, and T-ESTOP, in one witnessed sitting |
 
@@ -81,7 +81,7 @@ Verify that the software on the Jetson Orin Nano Super makes the head see, hear,
 | SW-AUD-004, SW-AUD-005 | Should. DOA and a recognizer are logged if present and are not a gate |
 | SW-LOG-002 | Should. A missing 30 s dump does not fail T-DEMO |
 | SW-P2-*, SW-LID-001, SW-P4-* | Later phases. Confirmed only by absence: no Nav2 node, no arm frames |
-| Walking, payload, 60 s stance | Not requirements of HR-SRS-SW 0.4 |
+| Walking, payload, 60 s stance | Not requirements of HR-SRS-SW 0.6 |
 | ISO 13849 performance level | SYS-SAF-002 says this chain is not that function |
 | Shipping, duty, PKR | HR-BOM commercial fields |
 
@@ -118,7 +118,7 @@ Stop the run and open K1 if: a motor fault bit other than the one being injected
 
 | Deliverable | From |
 | --- | --- |
-| This plan | HR-TEST-SW 0.3 |
+| This plan | HR-TEST-SW 0.5 |
 | Bench inspection sheet | T-ESTOP precondition |
 | CAN capture and `ros2` rate notes | T-CAN-RATE, T-CAM |
 | T-DEMO witness line: date, person, result | The Phase 2 gate |
@@ -170,7 +170,7 @@ The Phase 1 wiring diagram: LRS-350-48, K1, the fuses, the mushroom, the CANable
 
 ## 14. Approvals
 
-T-DEMO is accepted when the head and neck lead and the software runner both sign the witness line. That signature is the technical gate in SYS-HD-006. It is not the budget signature of Mr. Fahad Aziz.
+T-DEMO is accepted when the head and neck lead and the software runner both sign the witness line. That signature is the technical gate in SYS-HD-006.
 
 ---
 
@@ -180,4 +180,6 @@ T-DEMO is accepted when the head and neck lead and the software runner both sign
 | --- | --- | --- |
 | 0.1 | 2026-11-25 | Balance-loop plan |
 | 0.2 | 2026-11-25 | Modular HAL plan |
-| 0.3 | 2026-12-05 | Final. Phase 1 head tests and the demo gate |
+| 0.3 | 2026-12-05 | Phase 1 tests for the Orin Nano and RobStride 00 bench |
+| 0.4 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360, G1+ stops |
+| 0.5 | 2026-12-06 | Head gate runs on the Orin Nano Super. Thor and OpenArm 2.0 are outside this gate |

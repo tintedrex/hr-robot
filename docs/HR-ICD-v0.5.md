@@ -3,17 +3,17 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-ICD |
-| Version | 0.3 |
+| Version | 0.5 |
 | Status | Final |
-| Date | 2026-12-05 |
-| Parent | HR-SRS-SYS v0.2 |
-| Related | HR-SAD v0.4, HR-SDD v0.1, HR-BOM v0.1 |
+| Date | 2026-12-06 |
+| Parent | HR-SRS-SYS v0.4 |
+| Related | HR-SAD v0.6, HR-SDD v0.3, HR-BOM v0.3 |
 | Google Doc | https://docs.google.com/document/d/1-ebccTA3ErIerhoI9qA0i0ZkHVCAOYju8nQHdDmVHtU/edit |
 | Classification | Internal engineering baseline |
 
-Version 0.2 described a generic host-to-MCU balance link. The approved Phase 1 link is USB on the Jetson and CAN 2.0 to two RobStride 00 motors. This document supersedes 0.2 for that phase.
+Version 0.3 described the Orin Nano bench and two RobStride 00 motors. This revision follows the 6 Dec 2026 head build sheet.
 
-Motor byte layout is the RobStride 00 private protocol (CAN 2.0, 1 Mbps, extended frames) as published in the RS00 user manual. Parameter-table temperatures and the live fault frame do not always print the same trip point. Software treats a set fault bit as a fault.
+The runtime codec is the manual of the fitted actuator: Damiao DM-J4310-2EC V1.2 manual V1.4, or the RobStride 01 specification. The RobStride 00 byte tables later in this file are kept so an older capture can be read. They are not the default frames for this head. A set fault bit is still a fault.
 
 ---
 
@@ -21,12 +21,13 @@ Motor byte layout is the RobStride 00 private protocol (CAN 2.0, 1 Mbps, extende
 
 | ID | From | To | Medium |
 | --- | --- | --- | --- |
-| IF-USB-CAM | Jetson USB-A1 | Gemini 336L | USB 3 Type-C, data and power |
-| IF-USB-AUD1 | Jetson USB-A2 | reSpeaker Flex 1 | USB, data and power |
-| IF-USB-AUD2 | Jetson USB-A4 | reSpeaker Flex 2 | USB, data and power |
-| IF-USB-CAN | Jetson USB-A3 | CANable | USB, gs_usb |
-| IF-CAN | CANable | M2 yaw, then M1 pitch | CAN 2.0, 1 Mbps, twisted pair |
-| IF-PWR-MOT | LRS-350-48 | both motors, via K1 and the fuses | 48 V DC |
+| IF-USB-CAM | Nano root USB 3 during the head test | Gemini 336 | USB 3 Type-C, data and power, 8-pin sync port unused as a shared wire |
+| IF-ETH-LID | Nano Ethernet during the head test | Mid-360 | Ethernet, PTP. Power is 9–27 V, not the motor bus |
+| IF-AUD | Torso audio input | Two ear capsules | Short leads. Two shell holes stay empty |
+| IF-USB-CAN | Nano root USB during the head test | CANable | USB, gs_usb |
+| IF-ARM | Thor, after the head demo | Two OpenArm 2.0 arms and their grippers | CAN-FD, Damiao protocol, 24 V. In-hand camera is USB UVC, Arducam B0495 |
+| IF-CAN | CANable | Yaw id 1, then pitch id 2 | CAN 2.0, 1 Mbps, twisted pair, cable loop not a slip ring |
+| IF-PWR-MOT | Motor supply via K1 | Both actuators | 24 V if Damiao. 24–50 V if RobStride 01 |
 | IF-PWR-JET | Kit adapter | Jetson barrel | 19 V, 5.5×2.5 |
 | IF-ESTOP | Mushroom NC | K1 coil | 48 V coil circuit, F6 1 A |
 | IF-GND | CANable GND | 48 V return star | The only ground tie |
@@ -233,4 +234,6 @@ Normative topic names, types, and owners are HR-SAD section 4.3. Message fields 
 | --- | --- | --- |
 | 0.1 | 2026-11-25 | Host, MCU, drives |
 | 0.2 | 2026-11-25 | Modular HAL, EtherCAT / CAN-FD |
-| 0.3 | 2026-12-05 | Final for Phase 1. USB map, 48 V chain, RobStride private CAN, header marked unused |
+| 0.3 | 2026-12-05 | Orin Nano USB map, 48 V chain, RobStride 00 CAN |
+| 0.4 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360 Ethernet, actuator codec not locked to the RobStride 00 |
+| 0.5 | 2026-12-06 | Head test host is the Orin Nano Super. Whole-robot host is the Thor. OpenArm 2.0 CAN-FD added |

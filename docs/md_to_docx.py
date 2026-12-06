@@ -187,15 +187,15 @@ def convert(md_path: Path, docx_path: Path) -> None:
 def main() -> int:
     docs = Path(__file__).resolve().parent
     pairs = [
-        (docs / "HR-SRS-SYS-v0.2.md", docs / "HR-SRS-SYS-v0.2.docx"),
-        (docs / "HR-SRS-SW-v0.4.md", docs / "HR-SRS-SW-v0.4.docx"),
-        (docs / "HR-SAD-v0.4.md", docs / "HR-SAD-v0.4.docx"),
-        (docs / "HR-SDD-v0.1.md", docs / "HR-SDD-v0.1.docx"),
-        (docs / "HR-ICD-v0.3.md", docs / "HR-ICD-v0.3.docx"),
-        (docs / "HR-TEST-SW-v0.3.md", docs / "HR-TEST-SW-v0.3.docx"),
-        (docs / "HR-SAFE-v0.3.md", docs / "HR-SAFE-v0.3.docx"),
-        (docs / "HR-BOM-v0.1.md", docs / "HR-BOM-v0.1.docx"),
-        (docs / "HR-SUP-v0.1.md", docs / "HR-SUP-v0.1.docx"),
+        (docs / "HR-SRS-SYS-v0.4.md", docs / "HR-SRS-SYS-v0.4.docx"),
+        (docs / "HR-SRS-SW-v0.6.md", docs / "HR-SRS-SW-v0.6.docx"),
+        (docs / "HR-SAD-v0.6.md", docs / "HR-SAD-v0.6.docx"),
+        (docs / "HR-SDD-v0.3.md", docs / "HR-SDD-v0.3.docx"),
+        (docs / "HR-ICD-v0.5.md", docs / "HR-ICD-v0.5.docx"),
+        (docs / "HR-TEST-SW-v0.5.md", docs / "HR-TEST-SW-v0.5.docx"),
+        (docs / "HR-SAFE-v0.5.md", docs / "HR-SAFE-v0.5.docx"),
+        (docs / "HR-BOM-v0.3.md", docs / "HR-BOM-v0.3.docx"),
+        (docs / "HR-SUP-v0.3.md", docs / "HR-SUP-v0.3.docx"),
         (docs / "HR-SIM-SETUP-v0.1.md", docs / "HR-SIM-SETUP-v0.1.docx"),
     ]
     for md, docx in pairs:

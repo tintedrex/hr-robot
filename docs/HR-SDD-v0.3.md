@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SDD |
-| Version | 0.1 |
+| Version | 0.3 |
 | Status | Final |
-| Date | 2026-12-05 |
+| Date | 2026-12-06 |
 | Standard | IEEE 1016 |
-| Parent | HR-SAD v0.4, HR-SRS-SW v0.4 |
+| Parent | HR-SAD v0.6, HR-SRS-SW v0.6 |
 | Implements | Phase 1 head and neck. Later phases have no design elements yet |
 | Google Doc | https://docs.google.com/document/d/1ahlLeIDijWOBI50csKtT4w68Tu0lALYfS4IA5Zu410w/edit |
 | Classification | Internal engineering baseline |
@@ -187,14 +187,20 @@ Types 6 and 7 are not implemented in DE-CODEC’s public functions. A unit test 
 | pitch_id | 2 |
 | command_period_ms | 10 |
 | feedback_timeout_ms | 50 |
-| yaw_limit_rad | 1.57 |
-| pitch_limit_rad | 0.52 |
-| torque_cap_nm | 2.0 |
-| torque_reject_nm | 14.0 |
+| yaw_min_rad | -1.920 |
+| yaw_max_rad | 1.920 |
+| pitch_min_rad | -0.436 |
+| pitch_max_rad | 0.628 |
+| plate_nose_down_rad | 0.262 |
+| torque_cap_nm | 1.0 |
+| torque_peak_nm | 12.5 for Damiao, 17 for RobStride 01 |
+| actuator | damiao or robstride01 |
 | kp | 20.0 |
 | kd | 0.5 |
-| color | 1280, 800, 30 |
-| depth | 1280, 800, 30 |
+| color_fps | 30 |
+| depth_fps | 30 |
+| camera_hfov_deg | 90 |
+| camera_vfov_deg | 65 |
 | audio_peak | 0.40 |
 | voice_on_s | 0.4 |
 | voice_off_s | 0.3 |
@@ -202,7 +208,7 @@ Types 6 and 7 are not implemented in DE-CODEC’s public functions. A unit test 
 | face_tolerance_rad | 0.087 |
 | face_time_s | 2.0 |
 
-The angle limits are replaced with the stand sign-off values before the demo. The file in git keeps the initials until that sign-off is committed.
+The angle limits are the G1+ stops from the head build sheet. They are not initials waiting for a later sign-off.
 
 Camera launch arguments: `enable_color:=true`, `enable_depth:=true`, `enable_sync:=true`, color and depth sizes and rates from the table, `usb_port` set to the A1 port from `list_devices_node`.
 
@@ -225,9 +231,10 @@ Power mode is set to the kit’s 25 W Super mode and the command used is written
 | `base_neck` | world, fixed on the stand | Origin at the yaw axis |
 | `neck_yaw_link` | `base_neck` | Joint `neck_yaw_joint`, axis Z |
 | `neck_pitch_link` | `neck_yaw_link` | Joint `neck_pitch_joint`, axis Y |
-| `camera_link` | `neck_pitch_link` | Optical frame from the Orbbec URDF, body 124 mm wide |
-| `mic_left`, `mic_right` | `neck_pitch_link` | The two Flex boards |
-| `speaker_left`, `speaker_right` | `neck_pitch_link` | The two 3968 speakers |
+| `sensor_plate` | `neck_pitch_link` | Fixed 15° nose-down. One extrinsic for both sensors |
+| `lidar_link` | `sensor_plate` | Mid-360. Assembly envelope 72.7 × 61.4 × 66.8 mm |
+| `camera_link` | `sensor_plate` | Gemini 336. Not the Astra 2 STEP stand-in |
+| `mic_left`, `mic_right` | shell | Ear pair, soft pad, not on the plate |
 
 Joint axis signs are confirmed on the stand: positive yaw turns to the robot’s left, positive pitch nods up. If a motor is reversed, the design flips a sign parameter `yaw_sign` / `pitch_sign` (±1). The default is +1. The CAN id is not swapped to fix a sign.
 
@@ -235,7 +242,7 @@ Joint axis signs are confirmed on the stand: positive yaw turns to the robot’s
 
 ## 8. Viewpoint: person tracker and audio
 
-DE-TRACK subscribes to color and depth. It publishes `/hr/person` at 15 Hz. Angular error is the pixel offset of the detection centre converted by the camera horizontal and vertical fields of view at 1280×800: 94° horizontal and 68° vertical for the RGB sensor (±3°). Depth confirms the detection is between 0.5 m and 3 m. Outside that band, `present` is false.
+DE-TRACK subscribes to color and depth. It publishes `/hr/person` at 15 Hz. Angular error is the pixel offset of the detection centre converted by 90° horizontal and 65° vertical. Depth confirms the detection is between 0.26 m and 3 m. Outside that band, `present` is false.
 
 The detector implementation is one GPU model that fits in 8 GB beside the camera node. The design does not name a weight file. The test is SW-TRK-001, not a named network.
 
@@ -272,4 +279,6 @@ DE-AUDIO reads both capture devices, applies the 0.40 peak limiter on playback, 
 
 | Version | Date | Notes |
 | --- | --- | --- |
-| 0.1 | 2026-12-05 | First design. Phase 1 head and neck only |
+| 0.1 | 2026-12-05 | First design. Orin Nano, RobStride 00, Gemini 336L |
+| 0.2 | 2026-12-06 | Head build sheet. Gemini 336, Mid-360, 15° plate, G1+ stops |
+| 0.3 | 2026-12-06 | Head parameters run on the Orin Nano Super. OpenArm 2.0 is the arm and hand on the Thor |

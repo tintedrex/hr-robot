@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SAFE |
-| Version | 0.3 |
+| Version | 0.5 |
 | Status | Final |
-| Date | 2026-12-05 |
+| Date | 2026-12-06 |
 | Standards | ISO 13482 and ISO 10218 are used as engineering guidance. This file is not a certification, not a conformity assessment, and not a performance-level calculation |
-| Parent | HR-SRS-SYS v0.2 |
-| Related | HR-SRS-SW v0.4, HR-ICD v0.3, HR-TEST-SW v0.3 |
+| Parent | HR-SRS-SYS v0.4 |
+| Related | HR-SRS-SW v0.6, HR-ICD v0.5, HR-TEST-SW v0.5 |
 | Google Doc | https://docs.google.com/document/d/1XlJmceu1TX94vy3Gg1vuONQEk5ou3MHaYhsmn0wl0OA/edit |
 | Classification | Internal engineering baseline |
 
@@ -20,7 +20,7 @@ It lists the hazards of the approved Phase 1 bench and the controls the wiring d
 
 The Phase 1 e-stop is a bench chain. Wiring note 7 says it is not a safety-rated ISO 13849 function. This document repeats that limit. ISO 13482 (personal care robots) and ISO 10218 (industrial robots) are checklists for energy, contact, and stopping. The head on a stand is not a personal-care product and it is not an industrial robot cell. Nothing below authorizes untethered walking or unsupervised operation.
 
-Version 0.2 assumed a full-size walking machine with a real-time SafeStop that removed torque in 20 ms through STO. Phase 1 motors are RobStride 00 modules on a contactor. Those earlier timing claims are not the Phase 1 safety requirements.
+Version 0.2 assumed a full-size walking machine with a real-time SafeStop that removed torque in 20 ms through STO. Version 0.3 used RobStride 00 motors on 48 V. This revision uses the head build sheet: a Damiao on 24 V or a RobStride 01 on 24–50 V, plus a Mid-360 on its own 9–27 V rail. Those earlier timing claims are not the Phase 1 safety requirements.
 
 ---
 
@@ -51,13 +51,13 @@ Version 0.2 assumed a full-size walking machine with a real-time SafeStop that r
 | HZ-08 | CAN loss while the motors are enabled | Feedback older than 50 ms sends type 4 and latches | SW-NCK-007 |
 | HZ-09 | Both motors left at factory id 127 | Ids set one at a time. Runtime capture must show 1 and 2 only | SYS-CAN-002, SW-NCK-009 |
 | HZ-10 | A zero or id command on a mounted head | Type 6 and type 7 are not in the runtime codec | SW-NCK-009 |
-| HZ-11 | Torque command above the neck’s needs | Bench cap 2.0 N·m. Reject above 14. Phase 1 ceiling 5.0 N·m rated | SW-NCK-005 |
+| HZ-11 | Torque command above the neck’s needs | Bench cap 1.0 N·m. Reject above the fitted peak, 12.5 N·m or 17 N·m. Rated ceilings are 3.5 N·m and 6 N·m | SW-NCK-005 |
 | HZ-12 | Neck hits the shell or a person | Signed-off software limits before the demo. Hold position when no person is seen. No scan | SW-NCK-004, SW-TRK-003 |
 | HZ-13 | Stored charge on C1 after K1 opens | Wait and discharge before hands go on the bus. C1 is 470 µF at 100 V | Bench procedure |
 | HZ-14 | Wrong XT30 pin order or wrong amp supply | No F1 until the drawing check is signed. 12 V amp adapter only if the Flex manual requires it, and never on the 48 V bus | SYS-SAF-003, SYS-SAF-004 |
 | HZ-15 | Extra ground from Jetson 0 V to the 48 V return | One tie, at the CANable GND | SYS-PWR-004 |
 | HZ-16 | 5 V logic into the 3.3 V header | Header unused in Phase 1 | SYS-CMP-004 |
-| HZ-17 | 850 nm projector in the Gemini 336L | Do not stare into the windows at short range. The demo distance is 1–2 m | Operator card |
+| HZ-17 | 850 nm projector in the Gemini 336 and 905 nm from the Mid-360 | Do not stare into the windows at short range. A cover must pass both wavelengths and visible light | Operator card |
 | HZ-18 | 10 W amplifier into 5 W speakers | Digital peak ≤ 0.40 of full scale | SW-AUD-002 |
 | HZ-19 | Spare motor wired in by mistake | The third RobStride 00 stays off the bus | SYS-HD-001 |
 | HZ-20 | A later full-body fall | Not controlled by this file. Phase 4 opens a new revision before walking | SYS-P4-002 |
@@ -72,7 +72,7 @@ Version 0.2 assumed a full-size walking machine with a real-time SafeStop that r
 | SF-RESET | K1 stays open until the mushroom is released and reset is pressed | Seal-in drops when the NC opens | Inspection |
 | SF-STOP | Software sends type 4 and stops type 1 | Within 20 ms of the software decision | T-STOP |
 | SF-LATCH | No type 3 until a person clears the latch after the cause is gone | Holds across the e-stop and the following reset of K1 | T-LATCH |
-| SF-CAP | Torque field on the bus stays at or below the bench cap | 2.0 N·m until a written change | T-LIMIT |
+| SF-CAP | Torque field on the bus stays at or below the bench cap | 1.0 N·m until a written change, and never above the fitted rated torque | T-LIMIT |
 | SF-AUDIO | Playback peak stays at or below the limiter | 0.40 full scale | T-AUD-LIM |
 
 There is no STO input on this bench and no claim of a 20 ms torque-off through the motor drive. Opening K1 removes the 48 V feed. That is the bench stop.
@@ -139,4 +139,6 @@ Not accepted, and therefore not allowed by this revision: walking, a person unde
 | --- | --- | --- |
 | 0.1 | 2026-11-25 | Lab notes for a walking stack |
 | 0.2 | 2026-11-25 | STO and SafeStop draft for that stack |
-| 0.3 | 2026-12-05 | Final for the approved bench. Contactor e-stop, software as a second layer, no certification claim |
+| 0.3 | 2026-12-05 | Contactor e-stop for the RobStride 00 bench |
+| 0.4 | 2026-12-06 | Head build sheet. Actuator voltage follows the brand. Lidar is a separate 9–27 V rail. Torque cap 1.0 N·m |
+| 0.5 | 2026-12-06 | OpenArm motors are a 24 V bus on the Thor. The head-test e-stop is still the Nano bench chain |
