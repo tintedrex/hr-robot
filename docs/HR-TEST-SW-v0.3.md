@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-TEST-SW |
-| Version | 2.0 |
+| Version | 0.3 |
 | Status | Final |
 | Date | 2026-12-05 |
 | Standard | IEEE 829 |
-| Parent | HR-SRS-SW v2.0, HR-SRS-SYS v1.0 |
-| Related | HR-SDD v1.0, HR-ICD v2.0, HR-SAFE v2.0 |
+| Parent | HR-SRS-SW v0.4, HR-SRS-SYS v0.2 |
+| Related | HR-SDD v0.1, HR-ICD v0.3, HR-SAFE v0.3 |
 | Google Doc | https://docs.google.com/document/d/1LsWwxxnh3zkzsrSEet2SOepofPLYDHwFdMnZ5n7l0dY/edit |
 | Classification | Internal engineering baseline |
 
@@ -18,7 +18,7 @@ Version 0.2 tested a balance loop and a generic real-time link. Those tests are 
 
 ## 1. Identifier
 
-HR-TEST-SW-2.0, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 approval gate.
+HR-TEST-SW-0.3, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 approval gate.
 
 ---
 
@@ -26,7 +26,7 @@ HR-TEST-SW-2.0, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 
 
 Verify that the software on the Jetson Orin Nano Super makes the head see, hear, speak, and face a person, and that a software hang does not prevent the bench e-stop from removing 48 V.
 
-**In:** every Must requirement in HR-SRS-SW 2.0, plus the bench inspection the software tests depend on.
+**In:** every Must requirement in HR-SRS-SW 0.4, plus the bench inspection the software tests depend on.
 
 **Out:** Arm, hand, torso, leg, LiDAR, Nav2, MoveIt, and any test that treats the bench e-stop as an ISO 13849 function. The Should requirements are recorded if they are tried, and they do not gate T-DEMO.
 
@@ -81,7 +81,7 @@ Verify that the software on the Jetson Orin Nano Super makes the head see, hear,
 | SW-AUD-004, SW-AUD-005 | Should. DOA and a recognizer are logged if present and are not a gate |
 | SW-LOG-002 | Should. A missing 30 s dump does not fail T-DEMO |
 | SW-P2-*, SW-LID-001, SW-P4-* | Later phases. Confirmed only by absence: no Nav2 node, no arm frames |
-| Walking, payload, 60 s stance | Not requirements of HR-SRS-SW 2.0 |
+| Walking, payload, 60 s stance | Not requirements of HR-SRS-SW 0.4 |
 | ISO 13849 performance level | SYS-SAF-002 says this chain is not that function |
 | Shipping, duty, PKR | HR-BOM commercial fields |
 
@@ -118,7 +118,7 @@ Stop the run and open K1 if: a motor fault bit other than the one being injected
 
 | Deliverable | From |
 | --- | --- |
-| This plan | HR-TEST-SW 2.0 |
+| This plan | HR-TEST-SW 0.3 |
 | Bench inspection sheet | T-ESTOP precondition |
 | CAN capture and `ros2` rate notes | T-CAN-RATE, T-CAM |
 | T-DEMO witness line: date, person, result | The Phase 2 gate |
@@ -180,4 +180,4 @@ T-DEMO is accepted when the head and neck lead and the software runner both sign
 | --- | --- | --- |
 | 0.1 | 2026-11-25 | Balance-loop plan |
 | 0.2 | 2026-11-25 | Modular HAL plan |
-| 2.0 | 2026-12-05 | Final. Phase 1 head tests and the demo gate |
+| 0.3 | 2026-12-05 | Final. Phase 1 head tests and the demo gate |

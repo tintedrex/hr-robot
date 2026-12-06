@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-ICD |
-| Version | 2.0 |
+| Version | 0.3 |
 | Status | Final |
 | Date | 2026-12-05 |
-| Parent | HR-SRS-SYS v1.0 |
-| Related | HR-SAD v2.0, HR-SDD v1.0, HR-BOM v1.0 |
+| Parent | HR-SRS-SYS v0.2 |
+| Related | HR-SAD v0.4, HR-SDD v0.1, HR-BOM v0.1 |
 | Google Doc | https://docs.google.com/document/d/1-ebccTA3ErIerhoI9qA0i0ZkHVCAOYju8nQHdDmVHtU/edit |
 | Classification | Internal engineering baseline |
 
@@ -233,4 +233,4 @@ Normative topic names, types, and owners are HR-SAD section 4.3. Message fields 
 | --- | --- | --- |
 | 0.1 | 2026-11-25 | Host, MCU, drives |
 | 0.2 | 2026-11-25 | Modular HAL, EtherCAT / CAN-FD |
-| 2.0 | 2026-12-05 | Final for Phase 1. USB map, 48 V chain, RobStride private CAN, header marked unused |
+| 0.3 | 2026-12-05 | Final for Phase 1. USB map, 48 V chain, RobStride private CAN, header marked unused |

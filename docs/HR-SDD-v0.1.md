@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SDD |
-| Version | 1.0 |
+| Version | 0.1 |
 | Status | Final |
 | Date | 2026-12-05 |
 | Standard | IEEE 1016 |
-| Parent | HR-SAD v2.0, HR-SRS-SW v2.0 |
+| Parent | HR-SAD v0.4, HR-SRS-SW v0.4 |
 | Implements | Phase 1 head and neck. Later phases have no design elements yet |
 | Google Doc | https://docs.google.com/document/d/1ahlLeIDijWOBI50csKtT4w68Tu0lALYfS4IA5Zu410w/edit |
 | Classification | Internal engineering baseline |
@@ -272,4 +272,4 @@ DE-AUDIO reads both capture devices, applies the 0.40 peak limiter on playback, 
 
 | Version | Date | Notes |
 | --- | --- | --- |
-| 1.0 | 2026-12-05 | First design. Phase 1 head and neck only |
+| 0.1 | 2026-12-05 | First design. Phase 1 head and neck only |

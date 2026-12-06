@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SRS-SYS |
-| Version | 1.0 |
+| Version | 0.2 |
 | Status | Final |
 | Date | 2026-12-05 |
 | Standard | ISO/IEC/IEEE 29148 |
@@ -147,7 +147,7 @@ Priced figures from the plan, excluding shipping, duty, and local parts: Phase 1
 
 ## 10. Trace
 
-Software requirements in HR-SRS-SW 2.0, the architecture in HR-SAD 2.0, the design in HR-SDD 1.0, the interfaces in HR-ICD 2.0, the tests in HR-TEST-SW 2.0, and the safety controls in HR-SAFE 2.0 all use the ids in this document. Parts and sellers are HR-BOM 1.0 and HR-SUP 1.0.
+Software requirements in HR-SRS-SW 0.4, the architecture in HR-SAD 0.4, the design in HR-SDD 0.1, the interfaces in HR-ICD 0.3, the tests in HR-TEST-SW 0.3, and the safety controls in HR-SAFE 0.3 all use the ids in this document. Parts and sellers are HR-BOM 0.1 and HR-SUP 0.1.
 
 ---
 
@@ -156,4 +156,4 @@ Software requirements in HR-SRS-SW 2.0, the architecture in HR-SAD 2.0, the desi
 | Version | Date | Notes |
 | --- | --- | --- |
 | 0.1 | 2026-11-24 | Earlier system draft, before the approved phase plan |
-| 1.0 | 2026-12-05 | Final. Aligned to Build Plan v5 (3 Dec 2026), BOM Rev 1, the Jetson pinout, and the Phase 1 wiring diagram. Pinout conflicts (microSD boot, Teensy example) are called out and not adopted |
+| 0.2 | 2026-12-05 | Final. Aligned to Build Plan v5 (3 Dec 2026), BOM Rev 1, the Jetson pinout, and the Phase 1 wiring diagram. Pinout conflicts (microSD boot, Teensy example) are called out and not adopted |

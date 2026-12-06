@@ -3,13 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-BOM |
-| Version | 1.0 |
+| Version | 0.1 |
 | Status | Final |
 | Date | 2026-12-05 |
 | BOM number | AFAQ-HUM-BOM-P1-001 |
 | Source revision | Rev 1, 5 Dec 2026, price basis 2 Dec 2026 |
 | Currency | USD. PKR is the bank rate on the order date |
-| Parent | HR-SRS-SYS v1.0 |
+| Parent | HR-SRS-SYS v0.2 |
 | Google Doc | https://docs.google.com/document/d/1V1x_5StDtyHk_2zgZH-6EHg0yRNTE5Og2xi4ec1rKEw/edit |
 | Classification | Internal. For purchase |
 
@@ -129,4 +129,4 @@ Phase 3 (torso materials, local quote) and Phase 4 (legs, manufacturer quote) wi
 
 | Version | Date | Notes |
 | --- | --- | --- |
-| 1.0 | 2026-12-05 | Final master. Rev 1 priced lines plus the local wiring parts the workbook left out of the total |
+| 0.1 | 2026-12-05 | Final master. Rev 1 priced lines plus the local wiring parts the workbook left out of the total |

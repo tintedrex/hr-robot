@@ -6,15 +6,15 @@ Current engineering set, aligned to Build Plan v5, BOM Rev 1, and the Phase 1 wi
 
 | Doc | Markdown |
 | --- | --- |
-| System requirements | [`docs/HR-SRS-SYS-v1.0.md`](docs/HR-SRS-SYS-v1.0.md) |
-| Software requirements | [`docs/HR-SRS-SW-v2.0.md`](docs/HR-SRS-SW-v2.0.md) |
-| Architecture | [`docs/HR-SAD-v2.0.md`](docs/HR-SAD-v2.0.md) |
-| Software design | [`docs/HR-SDD-v1.0.md`](docs/HR-SDD-v1.0.md) |
-| Interfaces | [`docs/HR-ICD-v2.0.md`](docs/HR-ICD-v2.0.md) |
-| Test plan | [`docs/HR-TEST-SW-v2.0.md`](docs/HR-TEST-SW-v2.0.md) |
-| Safety | [`docs/HR-SAFE-v2.0.md`](docs/HR-SAFE-v2.0.md) |
-| Bill of materials | [`docs/HR-BOM-v1.0.md`](docs/HR-BOM-v1.0.md) |
-| Supplier register | [`docs/HR-SUP-v1.0.md`](docs/HR-SUP-v1.0.md) |
+| System requirements | [`docs/HR-SRS-SYS-v0.2.md`](docs/HR-SRS-SYS-v0.2.md) |
+| Software requirements | [`docs/HR-SRS-SW-v0.4.md`](docs/HR-SRS-SW-v0.4.md) |
+| Architecture | [`docs/HR-SAD-v0.4.md`](docs/HR-SAD-v0.4.md) |
+| Software design | [`docs/HR-SDD-v0.1.md`](docs/HR-SDD-v0.1.md) |
+| Interfaces | [`docs/HR-ICD-v0.3.md`](docs/HR-ICD-v0.3.md) |
+| Test plan | [`docs/HR-TEST-SW-v0.3.md`](docs/HR-TEST-SW-v0.3.md) |
+| Safety | [`docs/HR-SAFE-v0.3.md`](docs/HR-SAFE-v0.3.md) |
+| Bill of materials | [`docs/HR-BOM-v0.1.md`](docs/HR-BOM-v0.1.md) |
+| Supplier register | [`docs/HR-SUP-v0.1.md`](docs/HR-SUP-v0.1.md) |
 
 ## What you get
 
@@ -68,15 +68,15 @@ hr-robot/
     Dockerfile
     docker-compose.yml
   docs/
-    HR-SRS-SYS-v1.0.md
-    HR-SRS-SW-v2.0.md
-    HR-SAD-v2.0.md
-    HR-SDD-v1.0.md
-    HR-ICD-v2.0.md
-    HR-TEST-SW-v2.0.md
-    HR-SAFE-v2.0.md
-    HR-BOM-v1.0.md
-    HR-SUP-v1.0.md
+    HR-SRS-SYS-v0.2.md
+    HR-SRS-SW-v0.4.md
+    HR-SAD-v0.4.md
+    HR-SDD-v0.1.md
+    HR-ICD-v0.3.md
+    HR-TEST-SW-v0.3.md
+    HR-SAFE-v0.3.md
+    HR-BOM-v0.1.md
+    HR-SUP-v0.1.md
     BRANCH_RULES.md
 ```
 
@@ -91,11 +91,11 @@ hr-robot/
 
 | Package | Control level | Notes |
 | --- | --- | --- |
-| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v2.0 |
+| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v0.4 |
 | `hr_bringup` | System | Launch entrypoint |
 | `hr_balance_jetson` | Jetson | Earlier balance stub. Not part of the Phase 1 head launch |
 
-Phase 1 runs on the Jetson Orin Nano Super. Neck motors use the CAN interface in HR-ICD v2.0.
+Phase 1 runs on the Jetson Orin Nano Super. Neck motors use the CAN interface in HR-ICD v0.3.
 
 ## Create / connect GitHub remote
 

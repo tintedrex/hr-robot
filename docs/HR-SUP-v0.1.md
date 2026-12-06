@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SUP |
-| Version | 1.0 |
+| Version | 0.1 |
 | Status | Final |
 | Date | 2026-12-05 |
 | Price date | 2 Dec 2026, one piece, USD, excluding shipping and duty |
-| Parent | HR-BOM v1.0, BOM AFAQ-HUM-BOM-P1-001 Rev 1 |
+| Parent | HR-BOM v0.1, BOM AFAQ-HUM-BOM-P1-001 Rev 1 |
 | Google Doc | https://docs.google.com/document/d/1U0KqpMmUFvjpDLCQ1r1dh1Q0a8sKpttU1C75jti2n2U/edit |
 | Classification | Internal. Reconfirm on the order day |
 
@@ -121,4 +121,4 @@ Adding the NX instead of the Nano would put the Phase 1 head at 2,027.29 USD. Th
 
 | Version | Date | Notes |
 | --- | --- | --- |
-| 1.0 | 2026-12-05 | Final register from BOM Rev 1 and Build Plan v5 appendix |
+| 0.1 | 2026-12-05 | Final register from BOM Rev 1 and Build Plan v5 appendix |

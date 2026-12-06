@@ -3,16 +3,16 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SRS-SW |
-| Version | 2.0 |
+| Version | 0.4 |
 | Status | Final |
 | Date | 2026-12-05 |
 | Standard | ISO/IEC/IEEE 29148 |
-| Parent | HR-SRS-SYS v1.0 |
-| Related | HR-SAD v2.0, HR-SDD v1.0, HR-ICD v2.0, HR-TEST-SW v2.0, HR-SAFE v2.0 |
+| Parent | HR-SRS-SYS v0.2 |
+| Related | HR-SAD v0.4, HR-SDD v0.1, HR-ICD v0.3, HR-TEST-SW v0.3, HR-SAFE v0.3 |
 | Google Doc | https://docs.google.com/document/d/1VDBB-N281YLjP3jAktAHLgQmf9X7H4A2MYTDn3syy3U/edit |
 | Classification | Internal engineering baseline |
 
-Version 1.0 (29 Nov 2026) specified a full-body controller with a Teensy on USB and a 1 kHz balance loop. That design is not the approved Phase 1 build. This document supersedes it. Phase 1 requirements are Must. Later-phase requirements are Should until that phase is approved.
+Version 0.3 (29 Nov 2026) specified a full-body controller with a Teensy on USB and a 1 kHz balance loop. That design is not the approved Phase 1 build. This document supersedes it. Phase 1 requirements are Must. Later-phase requirements are Should until that phase is approved.
 
 Counts: **30 Must**, **9 Should**, 39 requirements.
 
@@ -128,7 +128,7 @@ Temperature, mode, and the fault bits inside the type 2 id are decoded as in HR-
 | SW-P2-002 | Should | 2 | Arm and hand software shall wait for the supplier protocol, voltage, and URDF required by SYS-P2-001. No arm protocol is invented in advance. | No arm vendor frames in the Phase 1 capture. |
 | SW-P2-003 | Should | 2 | MoveIt 2, when the arm URDF exists, shall command trajectories through ros2_control. It shall not open CAN sockets. | Inspection of the future arm package. |
 | SW-LID-001 | Should | Later | A Livox Mid-360 driver shall be added only with the DDR-60L-24 in the power path. Nav2 shall not be launched in Phase 1. | Phase 1 launch contains no Nav2 node. |
-| SW-P4-001 | Should | 4 | Balance and walking software shall be specified in a new SRS revision when the leg interface exists. The numbers in the retired v1.0 file are not requirements. | This document’s Phase 1 tests do not demand a 60 s stance. |
+| SW-P4-001 | Should | 4 | Balance and walking software shall be specified in a new SRS revision when the leg interface exists. The numbers in the retired v0.3 file are not requirements. | This document’s Phase 1 tests do not demand a 60 s stance. |
 | SW-P4-002 | Should | 4 | Whole-robot e-stop tests shall target the chain designed under SYS-P4-002, not the Phase 1 bench chain. | The Phase 4 plan cites a new safety revision. |
 
 ---
@@ -153,5 +153,5 @@ Temperature, mode, and the fault bits inside the type 2 id are decoded as in HR-
 | --- | --- | --- |
 | 0.1 | 2026-11-24 | Balance-first draft |
 | 0.2 | 2026-11-25 | Modular HAL draft |
-| 1.0 | 2026-11-29 | Teensy full-body baseline. Superseded |
-| 2.0 | 2026-12-05 | Final. Phase 1 head and neck on the Orin Nano, CAN, Orbbec, and reSpeaker |
+| 0.3 | 2026-11-29 | Teensy full-body baseline. Superseded |
+| 0.4 | 2026-12-05 | Final. Phase 1 head and neck on the Orin Nano, CAN, Orbbec, and reSpeaker |

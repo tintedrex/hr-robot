@@ -3,16 +3,16 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SAD |
-| Version | 2.0 |
+| Version | 0.4 |
 | Status | Final |
 | Date | 2026-12-05 |
 | Standard | ISO/IEC/IEEE 42010 |
-| Parent | HR-SRS-SYS v1.0, HR-SRS-SW v2.0 |
-| Related | HR-SDD v1.0, HR-ICD v2.0 |
+| Parent | HR-SRS-SYS v0.2, HR-SRS-SW v0.4 |
+| Related | HR-SDD v0.1, HR-ICD v0.3 |
 | Google Doc | https://docs.google.com/document/d/1O3-OsfF2u27Pp6FItUq6Orj_Puhw_cUdam5QgSzka_g/edit |
 | Classification | Internal engineering baseline |
 
-Version 1.0 placed a Teensy 4.x on USB under a full-body balance stack, with MoveIt 2 and Nav2 drawn in. Build Plan v5 and the wiring diagram do not contain that computer or those stacks in Phase 1. This architecture supersedes v1.0.
+Version 0.3 placed a Teensy 4.x on USB under a full-body balance stack, with MoveIt 2 and Nav2 drawn in. Build Plan v5 and the wiring diagram do not contain that computer or those stacks in Phase 1. This architecture supersedes v0.3.
 
 ---
 
@@ -177,7 +177,7 @@ There is no 1 kHz loop on this computer. The motors close current and position i
 | Camera falls back to USB 2 | SW-CAM-001 fails the run. The hub is not in the path |
 | Someone grounds the Jetson to the 48 V return a second time | AD-208. The bench card forbids the extra wire |
 | Arm protocol is unknown | No frames are reserved for it |
-| The retired Teensy diagram is reused by mistake | This document is the Phase 1 architecture. v1.0 is history |
+| The retired Teensy diagram is reused by mistake | This document is the Phase 1 architecture. v0.3 is history |
 
 ---
 
@@ -198,5 +198,5 @@ There is no 1 kHz loop on this computer. The motors close current and position i
 | --- | --- | --- |
 | 0.1 | 2026-11-25 | Generic MCU balance stack |
 | 0.2 | 2026-11-25 | Modular HAL |
-| 1.0 | 2026-11-29 | Teensy, MoveIt, Nav2. Superseded for Phase 1 |
-| 2.0 | 2026-12-05 | Final. Orin Nano, CANable, two RobStride 00, Orbbec, reSpeaker |
+| 0.3 | 2026-11-29 | Teensy, MoveIt, Nav2. Superseded for Phase 1 |
+| 0.4 | 2026-12-05 | Final. Orin Nano, CANable, two RobStride 00, Orbbec, reSpeaker |

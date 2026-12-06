@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SAFE |
-| Version | 2.0 |
+| Version | 0.3 |
 | Status | Final |
 | Date | 2026-12-05 |
 | Standards | ISO 13482 and ISO 10218 are used as engineering guidance. This file is not a certification, not a conformity assessment, and not a performance-level calculation |
-| Parent | HR-SRS-SYS v1.0 |
-| Related | HR-SRS-SW v2.0, HR-ICD v2.0, HR-TEST-SW v2.0 |
+| Parent | HR-SRS-SYS v0.2 |
+| Related | HR-SRS-SW v0.4, HR-ICD v0.3, HR-TEST-SW v0.3 |
 | Google Doc | https://docs.google.com/document/d/1XlJmceu1TX94vy3Gg1vuONQEk5ou3MHaYhsmn0wl0OA/edit |
 | Classification | Internal engineering baseline |
 
@@ -139,4 +139,4 @@ Not accepted, and therefore not allowed by this revision: walking, a person unde
 | --- | --- | --- |
 | 0.1 | 2026-11-25 | Lab notes for a walking stack |
 | 0.2 | 2026-11-25 | STO and SafeStop draft for that stack |
-| 2.0 | 2026-12-05 | Final for the approved bench. Contactor e-stop, software as a second layer, no certification claim |
+| 0.3 | 2026-12-05 | Final for the approved bench. Contactor e-stop, software as a second layer, no certification claim |
