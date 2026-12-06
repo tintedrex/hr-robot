@@ -2,7 +2,7 @@
 
 Humanoid Robot (HR) software workspace — ROS 2 **Humble** on the Jetson Orin Nano Super for Phase 1 (head and neck).
 
-Current engineering set, aligned to Build Plan v5, BOM Rev 1, and the Phase 1 wiring diagram. Older Teensy and full-body drafts stay in `docs/` as history.
+Current engineering set, aligned to Build Plan v5, BOM Rev 1, and the Phase 1 wiring diagram. Superseded drafts have been removed.
 
 | Doc | Markdown | Word |
 | --- | --- | --- |
@@ -68,7 +68,15 @@ hr-robot/
     Dockerfile
     docker-compose.yml
   docs/
-    HR-SRS-SW-v0.1.md
+    HR-SRS-SYS-v1.0.md
+    HR-SRS-SW-v2.0.md
+    HR-SAD-v2.0.md
+    HR-SDD-v1.0.md
+    HR-ICD-v2.0.md
+    HR-TEST-SW-v2.0.md
+    HR-SAFE-v2.0.md
+    HR-BOM-v1.0.md
+    HR-SUP-v1.0.md
     BRANCH_RULES.md
 ```
 
@@ -83,11 +91,11 @@ hr-robot/
 
 | Package | Control level | Notes |
 | --- | --- | --- |
-| `hr_msgs` | System | Messages for mode, faults, balance refs |
-| `hr_bringup` | System | Launch file wiring stubs together |
-| `hr_balance_jetson` | Jetson | Outer balance node stub (SW-BAL-002) |
+| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v2.0 |
+| `hr_bringup` | System | Launch entrypoint |
+| `hr_balance_jetson` | Jetson | Earlier balance stub. Not part of the Phase 1 head launch |
 
-MCU and drive firmware live outside this ROS workspace; they talk to Jetson over the ICD defined in the SRS.
+Phase 1 runs on the Jetson Orin Nano Super. Neck motors use the CAN interface in HR-ICD v2.0.
 
 ## Create / connect GitHub remote
 
