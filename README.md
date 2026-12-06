@@ -4,17 +4,17 @@ Humanoid Robot (HR) software workspace — ROS 2 **Humble** on the Jetson Orin N
 
 Current engineering set, aligned to Build Plan v5, BOM Rev 1, and the Phase 1 wiring diagram. Superseded drafts have been removed.
 
-| Doc | Markdown | Word |
-| --- | --- | --- |
-| System requirements | [`docs/HR-SRS-SYS-v1.0.md`](docs/HR-SRS-SYS-v1.0.md) | [`docs/HR-SRS-SYS-v1.0.docx`](docs/HR-SRS-SYS-v1.0.docx) |
-| Software requirements | [`docs/HR-SRS-SW-v2.0.md`](docs/HR-SRS-SW-v2.0.md) | [`docs/HR-SRS-SW-v2.0.docx`](docs/HR-SRS-SW-v2.0.docx) |
-| Architecture | [`docs/HR-SAD-v2.0.md`](docs/HR-SAD-v2.0.md) | [`docs/HR-SAD-v2.0.docx`](docs/HR-SAD-v2.0.docx) |
-| Software design | [`docs/HR-SDD-v1.0.md`](docs/HR-SDD-v1.0.md) | [`docs/HR-SDD-v1.0.docx`](docs/HR-SDD-v1.0.docx) |
-| Interfaces | [`docs/HR-ICD-v2.0.md`](docs/HR-ICD-v2.0.md) | [`docs/HR-ICD-v2.0.docx`](docs/HR-ICD-v2.0.docx) |
-| Test plan | [`docs/HR-TEST-SW-v2.0.md`](docs/HR-TEST-SW-v2.0.md) | [`docs/HR-TEST-SW-v2.0.docx`](docs/HR-TEST-SW-v2.0.docx) |
-| Safety | [`docs/HR-SAFE-v2.0.md`](docs/HR-SAFE-v2.0.md) | [`docs/HR-SAFE-v2.0.docx`](docs/HR-SAFE-v2.0.docx) |
-| Bill of materials | [`docs/HR-BOM-v1.0.md`](docs/HR-BOM-v1.0.md) | [`docs/HR-BOM-v1.0.docx`](docs/HR-BOM-v1.0.docx) |
-| Supplier register | [`docs/HR-SUP-v1.0.md`](docs/HR-SUP-v1.0.md) | [`docs/HR-SUP-v1.0.docx`](docs/HR-SUP-v1.0.docx) |
+| Doc | Markdown |
+| --- | --- |
+| System requirements | [`docs/HR-SRS-SYS-v1.0.md`](docs/HR-SRS-SYS-v1.0.md) |
+| Software requirements | [`docs/HR-SRS-SW-v2.0.md`](docs/HR-SRS-SW-v2.0.md) |
+| Architecture | [`docs/HR-SAD-v2.0.md`](docs/HR-SAD-v2.0.md) |
+| Software design | [`docs/HR-SDD-v1.0.md`](docs/HR-SDD-v1.0.md) |
+| Interfaces | [`docs/HR-ICD-v2.0.md`](docs/HR-ICD-v2.0.md) |
+| Test plan | [`docs/HR-TEST-SW-v2.0.md`](docs/HR-TEST-SW-v2.0.md) |
+| Safety | [`docs/HR-SAFE-v2.0.md`](docs/HR-SAFE-v2.0.md) |
+| Bill of materials | [`docs/HR-BOM-v1.0.md`](docs/HR-BOM-v1.0.md) |
+| Supplier register | [`docs/HR-SUP-v1.0.md`](docs/HR-SUP-v1.0.md) |
 
 ## What you get
 

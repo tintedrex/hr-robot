@@ -23,5 +23,8 @@ Thumbs.db
 *.pem
 *.key
 
+# Generated Word exports stay local; GitHub keeps Markdown
+*.docx
+
 # Docker
 *.log
