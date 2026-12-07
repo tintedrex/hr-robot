@@ -279,6 +279,6 @@ The head graph starts on the Nano. The OpenArm CAN-FD arms start on the Thor in 
 
 Selected parts stay in the sections above. A separate reference lists humanoids that publish SolidWorks, STEP, STL, URDF, or MuJoCo files, including Pioneer’s leg torques and the fact that Pioneer does not publish a leg payload:
 
-[`HR-OPEN-HUMANOID-CAD-v0.1.md`](HR-OPEN-HUMANOID-CAD-v0.1.md)
+[`HR-OPEN-HUMANOID-CAD-v0.2.md`](HR-OPEN-HUMANOID-CAD-v0.2.md)
 
 That file is not a lower-body selection.

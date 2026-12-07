@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-OPEN-HUMANOID-CAD |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Reference. Not a requirement and not a lower-body selection |
 | Date | 2026-12-07 |
 | Parent | HR-COMPONENT-SOURCES, HR-SRS-SYS v0.6 |
@@ -23,7 +23,7 @@ File types, in the order a mechanical design needs them:
 | MJCF (MuJoCo XML) | Same role for MuJoCo |
 | PDF drawing | Shop drawing. Not a solid |
 
-A repository that ships only STL and a URDF is in the same position as Pioneer’s public git tree: useful in simulation, not a manufacturing model.
+A repository that ships only STL and a URDF is in the same position as Pioneer’s public git tree: useful in simulation, not a manufacturing model. Section 7 is the sheet for every robot in the short list: picture, published load, and the file paths.
 
 ---
 
@@ -422,8 +422,385 @@ Skip for HR hardware: ToddlerBot and InMoov meshes (non-commercial), JX1 (no lic
 
 ---
 
-## 7. History
+## 7. File sheet for every shortlisted robot
+
+Each sheet uses only figures found in that repository or on the manufacturer page linked beside the number. Where a kilogram payload is absent, the sheet says so. An arm load is not a leg payload. Pioneer’s full sheet is section 2. This section does not repeat it.
+
+Raw image links point at the file in the repository so the picture and the CAD stay in the same place.
+
+### 7.1 Asimov 1
+
+![Asimov 1](https://raw.githubusercontent.com/menloresearch/asimov-1/main/assets/asimov-v1.jpg)
+
+| Item | Published value |
+| --- | --- |
+| Size | 1.2 m, 35 kg, from the repository README |
+| Actuated DOF | 25: 6 per leg, 5 per arm, waist yaw, 2 in the neck |
+| Structure | 7075 aluminium and MJF PA12 |
+| Payload | Not stated in the README |
+| Licence | CERN-OHL-S-2.0 |
+
+| Kind | Where |
+| --- | --- |
+| STEP and STL | `mechanical/ASV1/*/FABRICATION/`, split into `ALU_7075` and `MJF_PA12`. 176 fabrication solids were in the tree |
+| URDF | `sim-model/asimov_1_25dof/urdf/asimov_1_25dof.urdf` and `sim-model/asimov_1_27dof/urdf/asimov_1_27dof.urdf` |
+| MuJoCo | Matching files under each `sim-model/*/xml/` |
+| SolidWorks | Not in the repository |
+| Other pictures | `mechanical/accessories/display_hands/docs/hands_front.jpg`, `mechanical/accessories/shoes/docs/shoes_onrobot.jpg` |
+
+Docs: https://docs.menlo.ai/asimov/1
+
+### 7.2 JX1
+
+![JX1 left-leg walk plot](https://raw.githubusercontent.com/nickthelegend/thenar-jx1/main/calculations/results/iter2_C_cad_masses/walk_nominal_left_leg.png)
+
+![JX1 assembly step](https://raw.githubusercontent.com/nickthelegend/thenar-jx1/main/docs/assembly/step_01.png)
+
+Nothing in this repository has been built. `docs/final_robot_specification.md` labels every number. The mass line is `ESTIMATED`.
+
+| Item | Value in that spec |
+| --- | --- |
+| Height, zero pose | 1.230 m, calculated from CAD |
+| Mass | 33.61 kg, CAD volume times documented density, plus datasheet actuator masses |
+| DOF | 23: legs 12, waist 1, arms 8, neck 2 |
+| Leg | Thigh 0.27 m, shin 0.3 m, ankle to sole 0.05 m, hip spacing 0.2 m. Foot 0.21 × 0.095 m |
+| Kinematics | Hip yaw–roll–pitch, intersecting. Knee pitch. Two-motor parallel ankle |
+| Carried payload | Not stated. The spec is a torque margin against walking, squat, and an edge-of-foot static case |
+
+Actuators in that file, peak / rated, and the requirement peak from `calculations/results/iter2_C_cad_masses/requirements.yaml`:
+
+| Joint | Motor | Peak / rated | Requirement peak |
+| --- | --- | --- | --- |
+| Hip yaw | RobStride RS06 | 36 / 11 N·m | 55.5 N·m |
+| Hip roll | RobStride RS03 | 60 / 20 N·m | 64.6 N·m |
+| Hip pitch | RobStride RS04 | 120 / 40 N·m | 119.9 N·m |
+| Knee | RobStride RS04 | 120 / 40 N·m | 91.3 N·m |
+| Ankle motor | RobStride RS06 | 36 / 11 N·m | 39.1 N·m |
+
+Their own fast-walk case (0.79 m/s) exceeds the hip yaw and hip roll peaks after the 1.5× factor. Nominal walk and squat meet the margins. That is a simulation result, not a measured payload.
+
+| Kind | Where |
+| --- | --- |
+| SolidWorks | `CAD/`, including `JX1_Robot`, `JX1_LowerBody`, `JX1_UpperBody` assemblies and `.SLDPRT` parts |
+| STEP, PDF, STL | `manufacturing/` |
+| URDF / xacro | ROS 2 description. The spec says 29 links and 23 revolute joints |
+| MuJoCo | Generated from the CAD. The spec’s standing check held within 5.242° |
+| Licence | No `LICENSE` file |
+
+### 7.3 ERGOS
+
+![ERGOS render](https://raw.githubusercontent.com/Bryanh002/ERGOS-Dynamic-Humanoid-Platform/main/docs/images/ERGOS-Rendered-images/ERGOS-Rendered-image.png)
+
+![ERGOS architecture](https://raw.githubusercontent.com/Bryanh002/ERGOS-Dynamic-Humanoid-Platform/main/docs/images/Architecture-Diagrams/ERGOS_System_Architecture.png)
+
+| Item | What the repository says |
+| --- | --- |
+| DOF | 20, 3D-printed, belt-driven Feetech STS servos |
+| Payload | Not stated |
+| Status | Design V1.4. Walking is the stated goal, not a reported result |
+| Licence | MIT |
+
+| Kind | Where |
+| --- | --- |
+| SolidWorks | `mechanical/ERGOS_V1.4/Assemblies/Final_Robot_Assembly.SLDASM`, plus `Ankle_Assembly_Left.SLDASM`, `Ankle_Assembly_Right.SLDASM`, hip housings, and `mechanical/ERGOS_Tether_V1/` |
+| STEP | Exported next to that CAD |
+| URDF | Not found in the tree checked on 7 Dec 2026 |
+| STL | Printables are part of the mechanical tree; the renders above are PNG, not meshes |
+
+### 7.4 AGILOped
+
+![AGILOped](https://raw.githubusercontent.com/gficht/AGILOped_model/main/AGILOped.png)
+
+Paper: Ficht, Denninger, Behnke, IEEE ICARM 2025, https://arxiv.org/html/2509.09364. Figures below are from that paper, not from a payload test.
+
+| Item | Paper |
+| --- | --- |
+| Height and mass | 110 cm, 14.5 kg |
+| DOF | 10 actuators, 12 joints. Each leg has five joints and four actuators |
+| Actuator | 10 × MyActuator RMD X6-40, 18 N·m rated, 40 N·m peak |
+| Hip flexion / knee | Table I lists 40 N·m and 80 N·m, and marks both as joint-configuration-dependent |
+| Leg mass | Movable leg, excluding hip yaw in the torso, 3.51 kg, of which 1.77 kg is actuators. Shank, ankle, foot, and parallel rods 0.56 kg |
+| Payload | Not stated. The paper reports walking, jumping, impact, and get-up |
+| Price in the paper | About 6,380 USD without a Jetson, 6,580–8,380 USD with one |
+| Licence of the model repo | MIT |
+
+The leg is a hybrid chain. Three hip actuators (yaw, roll, pitch) and one knee actuator sit at the hip. Double four-bar parallelograms set hip, knee, and a passive ankle pitch so the foot stays level with the torso. The foot uses elastic plates and a foaming TPU sole.
+
+| Kind | Where |
+| --- | --- |
+| STEP | `CAD/AGILOped.STEP` |
+| STL | `nimbro_op_model/mesh/nimbro_new/`, including `left_hip_link.STL`, `left_thigh_link.STL`, `left_shank_link.STL`, `left_knee_link.STL`, `left_ankle_link.STL` |
+| URDF / xacro | `nimbro_op_model/robots/nimbro_new.urdf` and `nimbro_new.xacro` |
+| SolidWorks | Not in the repository |
+
+### 7.5 Unitree Qmini
+
+![Qmini](https://raw.githubusercontent.com/unitreerobotics/Qmini/main/images/Qmini.jpeg)
+
+![Qmini modules](https://raw.githubusercontent.com/unitreerobotics/Qmini/main/images/Qmini_modules.png)
+
+A small 3D-printed biped, not a full-size humanoid with arms. The README says 11 Unitree 8010 motors: 10 for locomotion and 1 in the neck for expansion. Assembly is given as 3–5 hours after printing. The reference computer is a Raspberry Pi 4. Payload is not stated.
+
+| Kind | Where |
+| --- | --- |
+| STEP | `STEP_file/Qmini_v1_0.STEP.zip`, `STEP_file/Qmini_v2_0.STEP.zip` |
+| STL and URDF | `urdf/meshes/*.STL`, `urdf/Qmini.urdf` |
+| Drawings | `Qmini_DIY.pdf` |
+| SolidWorks | Not in the repository |
+| Simulation picture | `images/Qmini_simulation.gif` |
+
+### 7.6 QingLoong / OpenLoong
+
+https://github.com/loongOpen/OpenLoong-Hardware
+
+No render was in the tree. The public files are shop drawings.
+
+The README states 43 DOF, 80 kg, walking at least 5 km/h, payload at least 20 kg, and battery life at least 3 hours. Those are the project’s claims. The same README prints 2192 × 1850 × 300 mm, which is not a standing body size. Do not use that line as the robot’s height.
+
+| Kind | Count checked on `main` |
+| --- | --- |
+| STEP | 226, under `QingLoong V2.5/`, including waist, chest, head, and leg parts |
+| PDF drawings | 329 |
+| URDF, STL, SolidWorks | None found |
+
+Example path: `QingLoong V2.5/en/QingLoong V2.5 - 3D File/TA00-03-00-Waist Component - 3D File/TA00-03-0001-Waist Bracket1.STEP`. SPDX is unset.
+
+### 7.7 Poppy Humanoid
+
+![Poppy Humanoid](https://raw.githubusercontent.com/poppy-project/poppy-humanoid/master/doc/img/poppy-humanoid-github.jpg)
+
+25 Robotis Dynamixel actuators, 3D-printed structure. The README’s build cost is about 8,000–9,000 USD, about 60% of it the actuators. Hardware is CC BY-SA. Software is GPL v3. Payload is not stated in the README. Joint torque is whatever Dynamixel is fitted, not a CubeMars-class leg.
+
+| Kind | Where |
+| --- | --- |
+| URDF | `hardware/URDF/robots/Poppy_Humanoid.URDF` |
+| SolidWorks, STEP, Parasolid, STL | Release https://github.com/poppy-project/poppy-humanoid/releases/tag/Official_1.0_Hardware_release |
+| SolidWorks zip | `Poppy_Humanoid_Solidworks_full_model.zip`, 257.5 MB |
+| STEP | `Poppy_Humanoid.STEP`, 180 MB |
+| Parasolid | `Poppy_Humanoid.x_b`, 45.5 MB |
+| Print STL | `STL_3D_printed_parts.zip`, 42.6 MB |
+
+Git LFS copies downloaded from the web UI of the source tree are empty. Use the release.
+
+### 7.8 Berkeley Humanoid Lite
+
+Paper: https://arxiv.org/pdf/2504.17249. The asset repository has STL and URDF, not a PNG of the whole robot.
+
+| Item | Paper |
+| --- | --- |
+| Height and mass | 0.8 m, 16 kg |
+| Arms | 5 DOF each, plus grippers, in the manipulation section |
+| Actuators | Two 3D-printed cycloidal sizes, 6512 and 5010, direct drive, no extra linkages |
+| Supply and computer | 24 V in the actuator tests. Intel N95 in the torso. 6S 4000 mAh pack, about 30 minutes, or a tether |
+| Payload | Not stated |
+| Adult-scale variant | Figure 5 of the paper lengthens the legs with carbon-fibre tube and draws a 7 DOF leg. That is an alternate layout, not the default Lite |
+
+| Kind | Where |
+| --- | --- |
+| STL | `data/robots/berkeley_humanoid/berkeley_humanoid_lite/meshes/`, including `leg_left_ankle_pitch_visual.stl` and the arm links |
+| URDF | `.../urdf/berkeley_humanoid_lite.urdf` |
+| MJCF and USD | Same asset tree. Export scripts call onshape-to-robot |
+| Parametric CAD | Public Onshape, linked from https://berkeley-humanoid-lite.gitbook.io/docs/releases with the BOM and the print files |
+| SolidWorks | Not in the git tree |
+| Licence | Assets CC BY-SA 4.0. Code in the parent repo is MIT |
+
+Code repository: https://github.com/HybridRobotics/berkeley-humanoid-lite
+
+### 7.9 ToddlerBot
+
+![ToddlerBot](https://raw.githubusercontent.com/hshi74/toddlerbot/main/docs/_static/banner.png)
+
+Project page: https://toddlerbot.github.io/. The README does not state a height or a total mass.
+
+| Item | Project page |
+| --- | --- |
+| Active DOF | 30: 7 per arm, 6 per leg, 2 in the neck, 2 in the waist |
+| Hands | Compliant palm or a parallel-jaw gripper |
+| Lift test | 1,484 g, described as 40% of total weight, added as screws in a printed cup until the robot fell |
+| Walk endurance | 19 minutes before overheating affected stability, on the walking policy they report |
+| Payload as a rated specification | Not published. The 1,484 g figure is that one test |
+
+| Kind | Where |
+| --- | --- |
+| Onshape | https://cad.onshape.com/documents/565bc33af293a651f66e88d2 |
+| STL | MakerWorld https://makerworld.com/en/models/1733983 and the design files covered by the README licence |
+| URDF and MJCF | In https://github.com/hshi74/toddlerbot |
+| SolidWorks | Not in the repository |
+| Licence | Code MIT. Design, including Onshape and STL, CC BY-NC-SA |
+
+### 7.10 K-Bot
+
+![K-Bot](https://raw.githubusercontent.com/kscalelabs/kbot/main/assets/pics/e.webp)
+
+https://github.com/kscalelabs/kbot. Public alpha. The README does not state height, mass, DOF, or payload. Do not fill those from a third-party table.
+
+| Kind | What was in the root tree |
+| --- | --- |
+| Pictures | `assets/pics/a.webp` through `f.webp` |
+| Hardware licence | `LICENSE-HW`, CERN-OHL-S, which the README also states |
+| Software licence | `LICENSE` is detected as MIT. The README also says GPL v3 unless a file says otherwise. Read both |
+| STEP / STL / URDF / SolidWorks | Not in the root. `mechanical/` is a README. Submodules in `.gitmodules` are `kos-kbot`, `ksim-kbot`, and `kbot-inference` |
+
+### 7.11 Unitree G1, H1, H1-2, H2, and R1
+
+These repositories ship URDF and meshes. They do not ship SolidWorks or STEP. The numbers are from the Unitree pages linked in the table, read on 7 Dec 2026. “Arm maximum load” is the phrase Unitree uses. None of these pages states a separate leg payload in kilograms.
+
+![G1 29 DOF model](https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/g1/images/g1_29dof.png)
+
+![H1 model](https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/h1/H1.png)
+
+![H1-2 model](https://raw.githubusercontent.com/unitreerobotics/unitree_mujoco/main/unitree_robots/h1_2/h1_2.png)
+
+| Model | Page | Size and mass | Leg | Torque the page states | Arm load the page states |
+| --- | --- | --- | --- | --- | --- |
+| G1 | https://www.unitree.com/g1 | 1320 × 450 × 200 mm standing, about 35 kg with battery | 6 DOF. Thigh + calf 0.6 m. Knee 0–165°. Hip P ±154°, R −30 to +170°, Y ±158° | Knee maximum 90 N·m on G1, 120 N·m on G1 EDU | About 2 kg on G1, about 3 kg on G1 EDU |
+| H1 | https://www.unitree.com/h1 | About 180 cm, about 47 kg. Thigh and calf 400 mm each | 5 DOF: hip × 3, knee, ankle × 1 | Knee about 360 N·m, hip about 220 N·m, ankle about 59 N·m | Not stated. Arm joint torque about 75 N·m |
+| H1-2 | same page | About 178 cm, about 70 kg. Total 27 DOF | 6 DOF: hip × 3, knee, ankle × 2 | Knee about 360 N·m, hip about 220 N·m, ankle about 75 × 2 N·m | Peak about 21 kg, rated about 7 kg |
+| H2 | https://www.unitree.com/H2/ | 1820 × 456 × 218 mm, about 70 kg. 31 DOF. Thigh + calf 1045 mm | 6 DOF | Maximum leg-joint torque 360 N·m | Peak about 15 kg, rated about 7 kg |
+| R1 | https://support.unitree.com/home/en/R1_developer | 1230 × 357 × 190 mm standing, about 27 kg (about 29 kg on Basic and EDU) | 6 DOF. Lower + upper leg 0.6 m | Not stated on that page | About 3–5 kg |
+
+G1 total DOF is 23 on the base model and 23–43 on EDU, which adds a 7 DOF three-finger hand and optional waist and wrist axes. Waist on the base G1 is 1 DOF.
+
+| Kind | Where |
+| --- | --- |
+| MuJoCo | https://github.com/unitreerobotics/unitree_mujoco under `unitree_robots/g1/` (`g1_23dof.xml`, `g1_29dof.xml`), `h1/h1.xml`, `h1_2/h1_2_handless.xml`, `h2/h2_mujoco.xml`, `r1/` |
+| More pictures | `unitree_robots/g1/images/g1_23dof.png`, `g1_29dof_with_hand.png`, `g1_dual_arm.png` |
+| ROS URDF and STL | https://github.com/unitreerobotics/unitree_ros |
+| Licence | BSD-3-Clause on both repositories |
+| SolidWorks, STEP | Not in these trees |
+
+### 7.12 Fourier GR-1, and the later GR-2 / GR-3 pages
+
+![GR-1 T1 URDF render](https://raw.githubusercontent.com/FFTAI/Wiki-GRx-Models/master/pictures/gr1t1_model.png)
+
+![GR-1 T2 URDF render](https://raw.githubusercontent.com/FFTAI/Wiki-GRx-Models/master/pictures/gr1t2_model.png)
+
+The git repository is URDF and STL. Licence GPL-3.0. No SolidWorks and no STEP were in `Wiki-GRx-Models`.
+
+| Kind | Path |
+| --- | --- |
+| GR-1 URDF | `GRX/GR1/gr1t1/urdf/`, `GRX/GR1/gr1t2/`, and `GR1_legacy/GR1/GR1T1/`, `GR1T2/` |
+| Hand | `Dexterous_hand/fourier_hand_6dof/urdf/fourier_left_hand_6dof.urdf` and the right-hand file. Meshes are STL |
+| MJCF converter | https://github.com/FFTAI/Wiki-GRx-MJCF converts a URDF. It is not the model set |
+
+GR-2 and GR-3 numbers below are from Fourier’s own pages, not from that git tree. A URDF for those two was not in `Wiki-GRx-Models` at this check. Both call the load a single-arm payload.
+
+| Model | Source | Size and mass | Legs | Load and torque |
+| --- | --- | --- | --- | --- |
+| GR-2 | https://www.fftai.com/pdf/en/gr2.pdf | 1750 × 552 × 275 mm, about 63 kg. Up to 53 actuators with the 12 DOF hand | 6 DOF. Lower limb 465 + 378 mm. Hip pitch ±150°, roll −34° to 90°, yaw −40° to 90°. Knee −5° to 135° | Single-arm about 3 kg. Hip maximum torque listed as 436 N·m |
+| GR-3 | https://support.fftai.com/en/gr3/getting-started/general-information | 1642 × 552 × 292 mm, about 71 kg, up to 55 actuators | 6 DOF. Lower + upper leg 425 + 408 mm | Single-arm about 3 kg. Maximum joint peak torque 440 N·m |
+
+### 7.13 Booster T1, K1, and T2
+
+https://github.com/BoosterRobotics/booster_assets. BSD-3-Clause. No PNG, no STEP, and no SolidWorks in the tree. Payload is not in the repository.
+
+| Kind | Path |
+| --- | --- |
+| T1 URDF | `robots/T1/T1_23dof.urdf`, `T1_29dof.urdf`, `T1_locomotion.urdf` |
+| T1 MuJoCo | `T1_23dof.xml`, `T1_23dof_parallel.xml`, `T1_locomotion.xml` |
+| T1 STL | `robots/T1/meshes/` |
+| K1 | `robots/K1/K1_22dof.urdf`, `K1_locomotion.urdf`, and STL named `Left_Hip_Pitch.STL`, `Left_Hip_Roll.STL`, `Left_Hip_Yaw.STL`, `Left_Shank.STL`, `Left_Foot.STL`, plus the ankle cross and crank links |
+| T2 | `robots/T2/` |
+| Motions | `motions/` |
+
+### 7.14 PND Adam
+
+![Adam Lite](https://raw.githubusercontent.com/pndbotics/pnd_models/main/adam_lite/imgs/adam_lite.png)
+
+Wiki, updated 2025-12-03: https://wiki.pndbotics.com/en/robot/humanoid_robot/. The wiki does not state a carried payload in kilograms. It does state joint torque limits.
+
+| Model | Height | Mass | Total DOF | Legs |
+| --- | --- | --- | --- | --- |
+| Adam Lite | 1.67 m | 60 kg | 25 | 6: hip × 3, knee, ankle × 2 |
+| Adam Standard | 1.67 m | 61 kg | 29 | same 6 |
+| Adam SP | 1.67 m | 62 kg | 41 | same 6 |
+| Adam Pro | 1.67 m | 63 kg | 43 | same 6 |
+
+The same table lists knee about 340 N·m, hip about 340 N·m, ankle about 46 N·m, and arm about 60 N·m, for every column. Walking speed is given as 1.5 m/s maximum. Battery 1172 W·h, 46.2 V, 25 A. Waist is 3 DOF on all four. Lite arms are 5 DOF and use a spherical hand. Standard arms are 7 DOF. SP and Pro add a dexterous hand.
+
+Adam Lite joint actuators and limits from that page:
+
+| Joint | Actuator | Limit |
+| --- | --- | --- |
+| Hip pitch | PND-130A-7F-7-P | ±2.2276 rad |
+| Hip roll | PND-80-20-50-S | +1.6581 to −0.7854 rad |
+| Hip yaw | PND-60-17-30-S | ±0.8290 rad |
+| Knee | PND-130-7F-P | +2.4435 to 0 rad |
+| Ankle pitch | PND-50-6F5S-P | +0.4276 to −1.0472 rad, linked |
+| Ankle roll | PND-50-6F5S-P | ±0.4887 rad, linked |
+
+| Kind | Where |
+| --- | --- |
+| URDF and MJCF | `adam_lite/adam_lite.urdf`, `adam_lite/adam_lite.xml`, and the same pattern under `adam_standard`, `adam_sp`, `adam_u`, `adam_inspire`, `adam_lite_agx`, `adam_sp_agx_ir` |
+| Meshes | DAE, for example `adam_inspire/meshes/anklePitchLeft.dae`. 494 mesh, URDF, and xacro paths were in the tree |
+| Pictures | `adam_lite/imgs/adam_lite.png`, `adam_standard/imgs/adam_standard.png`, `adam_sp/imgs/adam_sp.png` |
+| SolidWorks, STEP | Not in the repository |
+| Licence | Unset on the repo. Read `adam_license.txt` |
+
+### 7.15 ROBOTIS AI Worker
+
+https://github.com/ROBOTIS-GIT/ai_worker. Apache-2.0. This is a wheeled upper body, not a biped. `ffw_description` contains follower xacro for several `ffw_bg2`, `ffw_bh5`, `ffw_sg2`, and `ffw_sh5` revisions, plus `w1_follower` and `w2_follower`. Meshes include `arm_l_link1.stl` through `arm_l_link7.stl`, the matching right arm, `head_link1.stl`, `head_link2.stl`, and swerve-base STL under `meshes/common/follower/ffw_swerve/`. No SolidWorks, no STEP, and no leg payload, because there is no leg. 187 mesh and xacro paths were in the tree. No PNG render was in the tree.
+
+OP3, the older hobby humanoid, is a different repository: https://github.com/ROBOTIS-GIT/ROBOTIS-OP3. That tree is ROS packages, not this CAD set.
+
+### 7.16 iCub
+
+https://github.com/robotology/icub-models. CC BY-SA 4.0. No PNG and no STEP or SolidWorks. Meshes are DAE.
+
+Leg meshes include `iCub/meshes/dae/l_hip_1.dae`, `l_hip_2.dae`, `l_hip_3.dae`, `l_upper_leg.dae`, `l_lower_leg.dae`, `l_ankle_1.dae`, `l_ankle_2.dae`, and `l_foot.dae`, with right-side copies. 340 DAE and model files were in the tree.
+
+URDF pattern: `package://iCub/robots/<name>/model.urdf`. Names include `iCubGazeboV2_5`, `iCubGazeboV2_7`, and `iCubWaterloo11`. The Gazebo variants increase some damping and inertia so ODE will run. Those inertia values are not weighed masses. Payload is not in the repository README.
+
+### 7.17 Reachy 2
+
+https://github.com/pollen-robotics/reachy2_core. Apache-2.0. Default branch `develop`. No PNG, no STL, no STEP, and no SolidWorks in the tree that was listed. Meshes are DAE.
+
+| Kind | Path |
+| --- | --- |
+| Visual meshes | `reachy_description/meshes/torso_visual.dae`, `upper_arm_visual.dae`, `forearm_visual.dae`, `head_visual.dae`, `mobile_base_visual.dae` |
+| URDF | `reachy_description/urdf/arm.urdf.xacro` and the gripper xacro |
+| Base | `mobile_base_visual.dae`. This description is an upper body on a mobile base, not a biped leg |
+
+The 2021 description is a separate repository, https://github.com/pollen-robotics/reachy_description. A kilogram payload was not read from either repository.
+
+### 7.18 InMoov-derived URDF
+
+https://github.com/Lucy-Robotics/inmoov_urdf. No PNG in the tree. 592 STL, DAE, and URDF paths were counted.
+
+| Kind | Where |
+| --- | --- |
+| Original STL | `archive/meshes/stl/` |
+| URDF | Package `inmoov_urdf`, ROS 2 Jazzy, with xacro and DAE for the description used by Lucy |
+| SolidWorks, STEP | Not in this repository |
+| Licence | Package code GPL-3.0. The README attributes the InMoov-derived meshes to Gael Langevin under CC BY-NC 4.0 |
+
+### 7.19 LimX TRON1
+
+![TRON1 point-foot](https://raw.githubusercontent.com/limxdynamics/tron1-robot-description/master/docs/images/pf.png)
+
+![TRON1 sole](https://raw.githubusercontent.com/limxdynamics/tron1-robot-description/master/docs/images/sf.png)
+
+This is a lower-body platform. The description repo’s top level is `pointfoot` and `wheellegged`. It is not a full humanoid STEP set, and the README that was opened does not state a payload.
+
+| Kind | Where |
+| --- | --- |
+| Pictures | `docs/images/pf.png`, `sf.png`, `wf.png`, `wl.png`, `hero.png` |
+| STL and URDF | `pointfoot/PF_P441A/meshes/` (`abad`, `hip`, `knee`, `foot`, both sides) and `pointfoot/PF_P441A/urdf/robot.urdf` |
+| xacro | `pointfoot/PF_P441A/xacro/leg.xacro` and `robot.xacro`. `PF_P441B` repeats the set |
+| Count | 209 STL, URDF, and xacro paths |
+| SolidWorks, STEP | Not in the paths listed |
+| MuJoCo | https://github.com/limxdynamics/tron1-mujoco-sim |
+| Isaac Lab | https://github.com/limxdynamics/tron1-rl-isaaclab |
+
+### 7.20 The description index
+
+https://github.com/robot-descriptions/robot_descriptions.py is a catalogue, not a robot. Its humanoid table names Adam Lite, Berkeley Humanoid, Booster T1, Unitree G1, H1, and H1_2, Fourier GR-1 and N1, ROBOTIS OP3 as MJCF, and ToddlerBot, each with a format and a licence. Use it to find a loader. Use the sheets above for the files.
+
+---
+
+## 8. History
 
 | Version | Date | Notes |
 | --- | --- | --- |
 | 0.1 | 2026-12-07 | Pioneer mechanical design, the missing SolidWorks tree, leg torques and estimated masses, and the other public humanoid file sets checked the same day |
+| 0.2 | 2026-12-07 | A file sheet for every shortlisted robot: picture, published size and load, and the SolidWorks, STEP, STL, URDF, and MuJoCo paths |
