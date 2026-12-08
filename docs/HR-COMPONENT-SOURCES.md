@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-COMPONENT-SOURCES |
-| Date | 2026-12-06 |
+| Date | 2026-12-08 |
 | Parent | HR-SRS-SYS v0.6, HR-BOM v0.5 |
 | Purpose | Official docs, GitHub repos, CAD, and URDF for the parts the project has selected |
 
@@ -15,7 +15,13 @@ Clone ROS packages into the `src` folder of a ROS 2 Humble workspace, then `colc
 
 ## 1. OpenArm 2.0 arms and hands
 
-Selected quantity: two arms and two hands. The published OpenArm 2.0 hand is the compact pinch gripper. OpenArm does not publish a separate multi-finger dexterous hand. Each arm is 7 DOF. Payload, including the hand, is 4.1 kg nominal (held 1 minute in the worst posture) and 6.0 kg peak (3 s move into that posture and 1 s hold). The arm is sized for a person about 160–165 cm. The arm has no onboard computer. The host is Linux with SocketCAN.
+Selected quantity: two arms and two hands. The published OpenArm 2.0 hand is the compact pinch gripper. OpenArm does not publish a separate multi-finger dexterous hand. Each arm is 7 DOF. Payload, including the hand, is 4.1 kg nominal (held 1 minute in the worst posture) and 6.0 kg peak (3 s move into that posture and 1 s hold). The arm is sized for a person about 160–165 cm. The arm has no onboard computer. The host for the arms is the Jetson AGX Thor, Linux, SocketCAN, CAN-FD.
+
+The money in this section is Japanese yen from the published bimanual bill of materials, then a US dollar figure in parentheses. The dollar column uses **150 yen = 1 USD**, rounded to the nearest dollar. A different bank rate changes only the dollar column. The live order file is `OpenArm 2.0 BOM.xlsx` on the Drive linked from the general page. The yen sums below are the public table, not a shop checkout.
+
+![One OpenArm 2.0 arm, eight motors](images/openarm-joints.png)
+
+![Parts cost against a bought pair](images/openarm-cost.png)
 
 ### 1.1 Docs and site
 
@@ -83,16 +89,65 @@ https://github.com/enactic/openarm_hardware
 
 The v2 Drive folder contains the full 2.0 assembly STEP, the BOM, and options such as the head camera. Also in that Drive: OpenArm Cell and OpenArm KER. KER is a motorless leader arm and is not released. Do not order KER as part of this robot.
 
-### 1.5 Motors on one arm
+### 1.5 Motors, both arms
 
-From the motor page. All three types use CAN and dual 14-bit single-turn magnetic encoders.
+Specs are from the motor page, updated 8 Dec 2026. Every motor has dual 14-bit single-turn magnetic encoders and a CAN port. Prices are the published line for the quantity shown, for both arms together.
 
-| Joints | Motor | Rated | Peak | Supply | Notes |
-| --- | --- | --- | --- | --- | --- |
-| J1, J2 | DM-J8009P-2EC | 20 N·m | 40 N·m | 24 V, also 24–48 V | 9:1, about 896 g, 98 mm diameter |
-| J3 | DM-J4340P-2EC | 9 N·m | 27 N·m | 24 V | Cross-roller, 40:1 |
-| J4 | DM-J4340-2EC | 9 N·m | 27 N·m | 24 V | Not a QDD joint. Chosen for payload and size |
-| J5, J6, J7, gripper | DM-J4310-2EC V1.1 | 3 N·m | 7 N·m | 24 V | 10:1, about 300 g |
+| Joints | Motor | Qty | Rated / peak | Supply | Size | Price |
+| --- | --- | --- | --- | --- | --- | --- |
+| J1, J2 | DM-J8009P-2EC | 4 | 20 / 40 N·m, 9:1 | 24 V, also 24–48 V. 20 A rated, 50 A peak | 98 × 61.7 mm, 896 g | ¥205,790 ($1,372) |
+| J3 | DM-J4340P-2EC | 2 | 9 / 27 N·m, 40:1 | 24 V, 2.5 A rated, 8 A peak | 57 × 53.3 mm, 362 g | ¥42,066 ($280) |
+| J4 | DM-J4340-2EC | 2 | 9 / 27 N·m, 40:1 | 24 V, 2.5 A rated, 8 A peak | 57 × 53.3 mm, 362 g | ¥37,387 ($249) |
+| J5, J6, J7, gripper | DM-J4310-2EC V1.1 | 8 | 3 / 7 N·m, 10:1 | 24 V, 2.5 A rated, 7.5 A peak | 56 × 46 mm, 300 g | ¥112,113 ($747) |
+| **Both arms** | | **16** | | | | **¥397,356 ($2,649)** |
+
+J3 is the cross-roller 4340P. J4 is the plain 4340. OpenArm says the 4340 joint is not quasi-direct-drive. The linked 8009 datasheet is the reference they give for the 8009P actually fitted on J1 and J2. One arm is half of the quantity column: 2 × 8009P, 1 × 4340P, 1 × 4340, 4 × 4310.
+
+### 1.5.1 Rest of the published parts list
+
+| Group | What it covers | Price |
+| --- | --- | --- |
+| Machined arm parts | Ordered from MISUMI meviy by the model number in the spreadsheet | ¥316,018 ($2,107) |
+| Off-the-shelf arm hardware | Bearings, screws, and catalogue parts on the arm | ¥34,336 ($229) |
+| Pedestal | Base the two arms bolt to | ¥20,222 ($135) |
+| Gripper parts | Both hands, including the finger hardware | ¥107,942 ($720) |
+| Electrical | 24 V supply, USB-CAN-FD adapter, e-stop, plus PCB and harness fabrication files | ¥84,564 ($564) |
+| **Parts total** | Both arms, both hands, pedestal, and the electrical kit in that table | **¥960,438 ($6,403)** |
+
+Cables called out for the pair: 4 of the J1–J2 cables, 2 of J3–J4, 2 of J4–J7, 2 of J7–J8, 2 communication cables, and 2 power extensions. The shells use 30 `CSPPNSB-STU-TP3-8` screws.
+
+US shops have listed a DM-J4310 from about $235 and a DM-J8009 from about $780. At those shelf prices the motors alone can pass the whole ¥397,356 ($2,649) actuator line. A buy in Pakistan will not match the Japan sheet until the quotes come back.
+
+### 1.5.2 Bought pair, and what self-build saves
+
+| Seller on the OpenArm purchase page | Listed price | Lead time | Note |
+| --- | --- | --- | --- |
+| WowRobo, certified | $6,500 | 20–40 days | Project’s own “about $6,500” bimanual figure matches this |
+| Anvil Robotics | $5,600 | Ships within 48 hours | Full 2.0 devkit, listed in stock on that page |
+| Cereboto | $6,280 / $7,080 | 14–30 days | Second figure includes the in-hand camera |
+| PowerZ | $4,999 | 7–28 days | Not marked certified |
+| SVT Robotics | $5,800 | 5–10 business days | Not marked certified |
+| MJTWO | $4,999–$5,399 | Not stated | Not marked certified |
+
+The Japan parts total is ¥960,438 ($6,403). Against a $6,500 certified pair that is about $100 before tools, freight, duty, and a spare motor. Against a $4,999 listing, the finished arm costs less than the published parts sheet. Self-build does not create a large cash saving. It buys the CAD, the right to machine a replacement bracket, and a joint you can swap without shipping the arm back.
+
+### 1.5.3 Time if the pair is built here
+
+| Work | Time |
+| --- | --- |
+| meviy parts, motors, and MISUMI hardware shipped to Pakistan | Often 3–8 weeks of waiting |
+| Assemble one arm from a kit that is already on the bench, including wiring and first power-on | About 1.5 hours, from a builder note on the project guides. Two arms are about 3 hours when no part is missing |
+| CAN ids, mechanical zeros, CAN-FD, and a first ROS 2 motion | About 1–2 days when Ubuntu and SocketCAN are already familiar |
+| Sourcing from many vendors, reprints, and missing screws | A seller’s claim for the older 1.1 kit is at least 180 hours and 2–3 months. That claim is a sales comparison, not an Enactic measurement of 2.0 |
+
+### 1.5.4 Build order
+
+1. Open the [general page](https://docs.openarm.dev/hardware/openarm-2.0/general/) and download `OpenArm_2.0.STEP` and `OpenArm 2.0 BOM.xlsx` from the v2 Drive. The same pointer is on [openarm_hardware](https://github.com/enactic/openarm_hardware).
+2. Order every machined part from MISUMI meviy by the model number in that spreadsheet. Print the covers from the CAD. Buy the 16 Damiao motors.
+3. Set each motor CAN id with the Damiao debug tool before the motor goes into a joint. One motor at a time.
+4. Assemble J1–J2, then J2–J3, J3–J4, J4–J5, J5–J6–J7, then the 2.0 gripper, then bolt the arm to the pedestal. The 1.0 picture guide is the [final assembly](https://docs.openarm.dev/1.0/hardware/assembly-guide/final-assembly/) page. The 2.0 gripper and the J5 bracket are the parts that differ. The change list is [Upgrade from 1.0](https://docs.openarm.dev/hardware/openarm-2.0/upgrade-from-1.0/).
+5. Fit the J1–J2, J3–J4, J4–J7, and J7–J8 looms, close the shells, fit the hub board, and feed power through the e-stop and the CAN-FD adapter.
+6. Install [openarm_can](https://github.com/enactic/openarm_can), run `openarm-can-configure-socketcan can0 -fd`, discover the motors, set the zeros, then bring up [openarm_ros2](https://github.com/enactic/openarm_ros2). The description package defaults the left arm to `can1` and the right arm to `can0`.
 
 OpenArm’s own CAN library enables FD by default at 1 Mbps nominal and 5 Mbps data:
 
