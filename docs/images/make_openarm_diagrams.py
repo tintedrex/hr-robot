@@ -55,7 +55,7 @@ def costs():
     img = Image.new("RGB", (1400, 640), "#F3F1EC")
     d = ImageDraw.Draw(img)
     d.text((36, 24), "OpenArm 2.0 parts cost vs a bought pair", font=font(28, True), fill="#10203A")
-    d.text((36, 66), "Yen from the published bimanual BOM. Dollars use 150 JPY = 1 USD.", font=font(15), fill="#1E7F8C")
+    d.text((36, 66), "Yen from the published bimanual BOM. (USD) uses 150 JPY = 1 USD.", font=font(15), fill="#1E7F8C")
 
     rows = [
         ("Actuators, 16 motors", 2649, "#10203A"),
@@ -70,10 +70,10 @@ def costs():
         d.text((36, y), label, font=font(16), fill="#10203A")
         w = int(900 * usd / max_v)
         d.rounded_rectangle((360, y, 360 + w, y + 28), radius=6, fill=color)
-        d.text((360 + w + 12, y + 4), f"${usd:,}", font=font(16, True), fill="#10203A")
+        d.text((360 + w + 12, y + 4), f"(USD {usd:,})", font=font(16, True), fill="#10203A")
         y += 48
 
-    d.text((36, 400), "Japan parts total    ¥960,438    ($6,403)", font=font(18, True), fill="#10203A")
+    d.text((36, 400), "Japan parts total    ¥960,438 (USD 6,403)", font=font(18, True), fill="#10203A")
     d.text((36, 450), "Bought pair, listed sellers    about $4,999 to $6,500", font=font(18, True), fill="#1E7F8C")
     d.text((36, 510), "Self-build matches the Japan sheet. It does not beat a $5,000 finished pair", font=font(16), fill="#495467")
     d.text((36, 548), "once shipping, duty, tools, and a spare motor are included.", font=font(16), fill="#495467")
