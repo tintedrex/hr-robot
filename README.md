@@ -25,6 +25,7 @@ These are not part of the requirement set above.
 | Simulation setup | [`docs/HR-SIM-SETUP-v0.1.md`](docs/HR-SIM-SETUP-v0.1.md) |
 | Component sources | [`docs/HR-COMPONENT-SOURCES.md`](docs/HR-COMPONENT-SOURCES.md) |
 | Open humanoid CAD survey | [`docs/HR-OPEN-HUMANOID-CAD-v0.2.md`](docs/HR-OPEN-HUMANOID-CAD-v0.2.md) |
+| AVAYO OpenArm gesture setup | [`docs/HR-AVAYO-GESTURE-SETUP-v0.1.md`](docs/HR-AVAYO-GESTURE-SETUP-v0.1.md) |
 
 ## What you get
 
@@ -91,6 +92,7 @@ hr-robot/
     HR-SIM-SETUP-v0.1.md       # other: simulation guide
     HR-COMPONENT-SOURCES.md    # other: vendor links, CAD, URDF
     HR-OPEN-HUMANOID-CAD-v0.2.md  # other: open humanoid CAD and URDF survey
+    HR-AVAYO-GESTURE-SETUP-v0.1.md  # other: AVAYO OpenArm gesture setup
 ```
 
 ## Branch rules (summary)
