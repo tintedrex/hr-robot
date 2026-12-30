@@ -12,7 +12,7 @@ git clone https://github.com/tintedrex/hr-robot.git ~/hr-robot
 bash ~/hr-robot/setup.sh
 ```
 
-This installs ROS 2 Jazzy, MoveIt 2 and the camera and voice libraries, and builds the robot in `~/avayo_ws`. It needs internet and asks for your password. Then start the robot:
+This installs ROS 2 Jazzy, MoveIt 2 and the camera and voice libraries, and sets up the AVAYO robot in `~/avayo_ws`, the OpenArm 2.0 simulation in `~/openarm2_ws` and the camera dashboard in `~/avayo_dashboard`. It needs internet and asks for your password. Then start the robot:
 
 ```bash
 source ~/avayo_ws/install/setup.bash
@@ -21,7 +21,23 @@ ros2 launch avayo_dashboard torso_mimic.launch.py
 
 The robot opens in RViz and copies your arms through the webcam. Its motors are simulated. Without a camera and microphone, add `mimic:=false assistant:=false simulate_voice:=true`.
 
-If you already have ROS 2 Jazzy and all the libraries, run only `bash ~/hr-robot/scripts/avayo_all_in_one.sh`. It installs or updates the robot packages. Older copies of them are moved to `~/avayo_backup`.
+To use the OpenArm programs instead, stop the robot above with Ctrl+C and start the OpenArm simulation in terminal 1:
+
+```bash
+source ~/openarm2_ws/install/setup.bash
+ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fake_hardware:=true
+```
+
+When the robot appears, run a program in terminal 2, for example:
+
+```bash
+source ~/openarm2_ws/install/setup.bash
+python3 ~/hr-robot/snippets/openarm/bicep_pose_both_arms.py
+```
+
+The commands for all 16 programs are in [the programs guide](docs/HR-AVAYO-OPENARM-PROGRAMS-v0.1.md).
+
+If you already have ROS 2 Jazzy and all the libraries, you can run only `bash ~/hr-robot/scripts/avayo_all_in_one.sh`. It installs or updates the AVAYO robot packages. Older copies of them are moved to `~/avayo_backup`.
 
 ## Requirement documents
 
@@ -66,6 +82,13 @@ OpenArm 2.0 scripts, in [`snippets/openarm/`](snippets/openarm/). **Simulation o
 
 | Snippet | What it does |
 | --- | --- |
+| [`avayo_pick_loop.py`](snippets/openarm/avayo_pick_loop.py) | The right arm moves a glass between two places when you type `pick` |
+| [`avayo_camera_pick.py`](snippets/openarm/avayo_camera_pick.py) | Camera pick |
+| [`avayo_mimic_pick.py`](snippets/openarm/avayo_mimic_pick.py) | Mimic pick, one object (webcam) |
+| [`avayo_multi_pick.py`](snippets/openarm/avayo_multi_pick.py) | Mimic pick, up to 4 objects (webcam) |
+| [`avayo_dual_pick.py`](snippets/openarm/avayo_dual_pick.py) | Mimic pick with both arms (webcam) |
+| [`avayo_handover_pick.py`](snippets/openarm/avayo_handover_pick.py) | Handover with several objects, first version, not stable |
+| [`avayo_bottle_handover.py`](snippets/openarm/avayo_bottle_handover.py) | One arm hands a bottle to the other (webcam) |
 | [`bicep_pose_both_arms.py`](snippets/openarm/bicep_pose_both_arms.py) | Both arms bend the elbow, hold, then go to zero |
 | [`both_arms_at_once.py`](snippets/openarm/both_arms_at_once.py) | Both arms wave together |
 | [`openarm_dashboard.py`](snippets/openarm/openarm_dashboard.py) | Live joint angles and sliders (Tkinter) |
@@ -82,8 +105,8 @@ OpenArm 2.0 programs with more than one file, also in [`snippets/openarm/`](snip
 
 | Folder | What it does |
 | --- | --- |
-| [`avayo_pick_place/`](snippets/openarm/avayo_pick_place/) | Pick and place ROS 2 package. Copy it into `~/openarm2_ws/src` |
-| [`avayo_dashboard_v3/`](snippets/openarm/avayo_dashboard_v3/) | Camera and voice dashboard. Copy it to `~/avayo_dashboard` |
+| [`avayo_pick_place/`](snippets/openarm/avayo_pick_place/) | Pick and place ROS 2 package. `setup.sh` puts it in `~/openarm2_ws/src` |
+| [`avayo_dashboard_v3/`](snippets/openarm/avayo_dashboard_v3/) | Camera and voice dashboard. `setup.sh` puts it in `~/avayo_dashboard` |
 
 ## What you get
 
