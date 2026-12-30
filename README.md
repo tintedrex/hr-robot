@@ -28,6 +28,25 @@ These are not part of the requirement set above.
 | AVAYO OpenArm gesture setup | [`docs/HR-AVAYO-GESTURE-SETUP-v0.1.md`](docs/HR-AVAYO-GESTURE-SETUP-v0.1.md) |
 | OpenArm dashboard and RViz | [`docs/HR-OPENARM-DASHBOARD-RVIZ-v0.1.md`](docs/HR-OPENARM-DASHBOARD-RVIZ-v0.1.md) |
 | OpenArm 2.0 arm gesture simulation | [`docs/HR-OPENARM-GESTURE-SIM-v0.1.md`](docs/HR-OPENARM-GESTURE-SIM-v0.1.md) |
+| AVAYO OpenArm programs and commands | [`docs/HR-AVAYO-OPENARM-PROGRAMS-v0.1.md`](docs/HR-AVAYO-OPENARM-PROGRAMS-v0.1.md) |
+
+## Code snippets
+
+OpenArm 2.0 scripts, in [`snippets/openarm/`](snippets/openarm/). **Simulation only. Do not use them on real arms.** Commands for each one are in [the programs guide](docs/HR-AVAYO-OPENARM-PROGRAMS-v0.1.md).
+
+| Snippet | What it does |
+| --- | --- |
+| [`bicep_pose_both_arms.py`](snippets/openarm/bicep_pose_both_arms.py) | Both arms bend the elbow, hold, then go to zero |
+| [`both_arms_at_once.py`](snippets/openarm/both_arms_at_once.py) | Both arms wave together |
+| [`openarm_dashboard.py`](snippets/openarm/openarm_dashboard.py) | Live joint angles and sliders (Tkinter) |
+| [`openarm_moveit2_dashboard.py`](snippets/openarm/openarm_moveit2_dashboard.py) | Dashboard with MoveIt 2 status and bicep pose |
+| [`moveit2_pose_bridge.py`](snippets/openarm/moveit2_pose_bridge.py) | Sends one pose to both arms, then zero |
+| [`moveit2_both_arms_mimic.py`](snippets/openarm/moveit2_both_arms_mimic.py) | Both arms copy you through the webcam |
+| [`hand_direction_mimic_7dof.py`](snippets/openarm/hand_direction_mimic_7dof.py) | Moves the arms by hand direction (webcam) |
+| [`avayo_direction_dashboard_7dof.py`](snippets/openarm/avayo_direction_dashboard_7dof.py) | Dashboard for hand direction and 7 joints (PyQt5) |
+| [`openarm_arm_sim.py`](snippets/openarm/openarm_arm_sim.py) | Arm simulator, no RViz needed |
+| [`avayo_pick_place.zip`](snippets/openarm/avayo_pick_place.zip) | Pick and place ROS 2 package. Unzip into `~/openarm2_ws/src` |
+| [`avayo_dashboard_v3.zip`](snippets/openarm/avayo_dashboard_v3.zip) | Camera and voice dashboard. Unzip into your home folder |
 
 ## What you get
 
@@ -36,6 +55,7 @@ These are not part of the requirement set above.
 | `src/` | ROS 2 Humble colcon workspace |
 | `docker/` | Dev container image (Humble + build tools) |
 | `docs/` | SRS and branch rules |
+| `snippets/` | Standalone OpenArm scripts and packages |
 | `.github/` | PR template + CI build workflow |
 
 ## Quick start (Docker — recommended on Windows)
@@ -97,6 +117,9 @@ hr-robot/
     HR-AVAYO-GESTURE-SETUP-v0.1.md  # other: AVAYO OpenArm gesture setup
     HR-OPENARM-DASHBOARD-RVIZ-v0.1.md  # other: OpenArm dashboard and RViz commands
     HR-OPENARM-GESTURE-SIM-v0.1.md  # other: OpenArm 2.0 arm gesture simulation
+    HR-AVAYO-OPENARM-PROGRAMS-v0.1.md  # other: OpenArm programs and commands
+  snippets/
+    openarm/          # OpenArm scripts and zips
 ```
 
 ## Branch rules (summary)
