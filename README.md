@@ -37,7 +37,231 @@ python3 ~/hr-robot/snippets/openarm/bicep_pose_both_arms.py
 
 The commands for all 16 programs are in [the programs guide](docs/HR-AVAYO-OPENARM-PROGRAMS-v0.1.md).
 
+To install only some parts, or by hand, use the [install manual](#install-manual-fresh-ubuntu-2404-task-by-task).
+
 If you already have ROS 2 Jazzy and all the libraries, you can run only `bash ~/hr-robot/scripts/avayo_all_in_one.sh`. It installs or updates the AVAYO robot packages. Older copies of them are moved to `~/avayo_backup`.
+
+## Install manual: fresh Ubuntu 24.04, task by task
+
+`setup.sh` from the quick start does tasks 1 to 5 for you. Use this manual to install only what you need, or to see what each part is. If you already ran `setup.sh`, skip the **Install** steps and use only the **Run** steps.
+
+| Task | What you get | Do first |
+| --- | --- | --- |
+| [0. Get this repository](#task-0-get-this-repository) | The code in `~/hr-robot` | |
+| [1. ROS 2 Jazzy and MoveIt 2](#task-1-ros-2-jazzy-and-moveit-2) | The base for everything | 0 |
+| [2. AVAYO robot](#task-2-avayo-robot) | Torso, head and two arms that copy you | 1 |
+| [3. OpenArm 2.0 simulation](#task-3-openarm-20-simulation) | Two OpenArm arms in RViz with MoveIt | 1 |
+| [4. OpenArm programs](#task-4-openarm-programs) | Pick and place, waves, dashboards, webcam control | 3. For programs 4 to 8 also 5 |
+| [5. Camera and voice dashboard](#task-5-camera-and-voice-dashboard) | The AVAYO dashboard v3 window | 1 |
+| [6. Spoken answers](#task-6-spoken-answers) | The AVAYO robot answers free questions | 2 |
+| [7. Robot software in `src/`](#task-7-robot-software-in-src) | The HR packages for development | 1 |
+
+Before you start:
+
+- You need Ubuntu **24.04**, an internet connection, and a user who can use `sudo`. Check the version with `lsb_release -a`.
+- Open a terminal with **Ctrl+Alt+T** and paste with **Ctrl+Shift+V**. Ubuntu shows nothing while you type your password.
+- Everything here is **simulation only**. Do not use these programs on real arms.
+- Run only one robot at a time: the AVAYO robot (task 2) or the OpenArm simulation (task 3). Stop the other one with **Ctrl+C**.
+
+### Task 0. Get this repository
+
+```bash
+sudo apt update
+sudo apt install -y git
+git clone https://github.com/tintedrex/hr-robot.git ~/hr-robot
+```
+
+### Task 1. ROS 2 Jazzy and MoveIt 2
+
+**Install.** First add the ROS 2 package source ([official steps](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)):
+
+<!-- install -->
+```bash
+sudo apt update
+sudo apt install -y curl software-properties-common
+sudo add-apt-repository -y universe
+URL=https://github.com/ros-infrastructure/ros-apt-source/releases
+VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' $URL/latest | awk -F/ '{print $NF}')
+curl -fL -o /tmp/ros2-apt-source.deb "$URL/download/$VERSION/ros2-apt-source_$VERSION.noble_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb
+```
+
+Then install ROS 2, MoveIt 2 and the build tools:
+
+<!-- install -->
+```bash
+sudo apt update
+sudo apt install -y ros-jazzy-desktop ros-jazzy-moveit ros-jazzy-ros2-control \
+  ros-jazzy-ros2-controllers ros-jazzy-ros2controlcli ros-jazzy-xacro \
+  python3-colcon-common-extensions python3-rosdep python3-pip python3-venv
+```
+
+**Check.** RViz opens with an empty scene:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+rviz2
+```
+
+### Task 2. AVAYO robot
+
+**Install:**
+
+<!-- install -->
+```bash
+sudo apt install -y ros-jazzy-joint-state-publisher-gui python3-pyqt5 libportaudio2 espeak-ng
+python3 -m pip install --user --break-system-packages "numpy<2" mediapipe sounddevice vosk faster-whisper
+bash ~/hr-robot/scripts/avayo_all_in_one.sh
+```
+
+The last lines must say `NEW ROBOT INSTALLED`.
+
+**Run:**
+
+```bash
+source ~/avayo_ws/install/setup.bash
+ros2 launch avayo_dashboard torso_mimic.launch.py
+```
+
+RViz and the AVAYO dashboard open, and the robot copies your arms through the webcam. The first start needs internet to download the camera and voice models. Without a camera and microphone, add `mimic:=false assistant:=false simulate_voice:=true`.
+
+### Task 3. OpenArm 2.0 simulation
+
+**Install:**
+
+<!-- install -->
+```bash
+sudo apt install -y git ros-jazzy-zed-description ros-jazzy-joint-state-publisher-gui
+mkdir -p ~/openarm2_ws/src
+cd ~/openarm2_ws/src
+git clone https://github.com/enactic/openarm_description.git
+git clone https://github.com/enactic/openarm_ros2.git
+cp -r ~/hr-robot/snippets/openarm/avayo_pick_place .
+cd ~/openarm2_ws
+source /opt/ros/jazzy/setup.bash
+colcon build --packages-ignore openarm_hardware --cmake-args -DBUILD_TESTING=OFF
+```
+
+`openarm_hardware` is only for real motors, so it is left out.
+
+**Run:**
+
+```bash
+source ~/openarm2_ws/install/setup.bash
+ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fake_hardware:=true
+```
+
+RViz shows the two arms. More RViz commands are in [the dashboard and RViz guide](docs/HR-OPENARM-DASHBOARD-RVIZ-v0.1.md).
+
+### Task 4. OpenArm programs
+
+**Install:**
+
+<!-- install -->
+```bash
+sudo apt install -y python3-tk python3-pyqt5 python3-opencv
+```
+
+**Run.** Terminal 1: start the OpenArm simulation from task 3 and keep it open. Wait until the arms are in RViz, then 20 more seconds. Terminal 2: run **one** of the programs, for example:
+
+```bash
+source ~/openarm2_ws/install/setup.bash
+python3 ~/hr-robot/snippets/openarm/bicep_pose_both_arms.py
+```
+
+| To do this | Last line in terminal 2 |
+| --- | --- |
+| Pick and place, one run | `ros2 run avayo_pick_place pick_place` |
+| Pick and place when you type `pick` | `python3 ~/hr-robot/snippets/openarm/avayo_pick_loop.py` |
+| Both arms wave | `python3 ~/hr-robot/snippets/openarm/both_arms_at_once.py` |
+| Move joints with sliders | `python3 ~/hr-robot/snippets/openarm/openarm_dashboard.py` |
+| Pick with your hand in front of the webcam (needs task 5) | `python3 ~/hr-robot/snippets/openarm/avayo_mimic_pick.py` |
+
+All 16 programs, their keys and their problems are in [the programs guide](docs/HR-AVAYO-OPENARM-PROGRAMS-v0.1.md).
+
+### Task 5. Camera and voice dashboard
+
+**Install:**
+
+<!-- install -->
+```bash
+sudo apt install -y python3-pyqt5 python3-venv libportaudio2
+mkdir -p ~/avayo_dashboard
+cp -r ~/hr-robot/snippets/openarm/avayo_dashboard_v3/. ~/avayo_dashboard/
+/usr/bin/python3 -m venv --system-site-packages ~/.avayo_dashboard_venv
+~/.avayo_dashboard_venv/bin/pip install -r ~/avayo_dashboard/requirements.txt
+touch ~/.avayo_dashboard_venv/ready
+```
+
+**Run** without a robot, to try it:
+
+```bash
+cd ~/avayo_dashboard
+bash run.sh --sim
+```
+
+**Run** with the arms in RViz: start the OpenArm simulation from task 3 in terminal 1. Then in terminal 2:
+
+```bash
+source ~/openarm2_ws/install/setup.bash
+cd ~/avayo_dashboard
+bash run.sh
+```
+
+STATUS must say `ROS: joints OK | controllers OK`. Press **Demo J1–J7** first, then **Mimic me (camera)**.
+
+### Task 6. Spoken answers
+
+The AVAYO robot obeys spoken commands and answers simple questions without this. For free questions it uses a small AI model on your own computer, with [Ollama](https://ollama.com):
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+ollama pull qwen2.5:1.5b
+```
+
+Then start the AVAYO robot as in task 2 and ask, for example, "What is a robot?"
+
+### Task 7. Robot software in `src/`
+
+**Install:**
+
+<!-- install -->
+```bash
+source /opt/ros/jazzy/setup.bash
+[ -e /etc/ros/rosdep/sources.list.d/20-default.list ] || sudo rosdep init
+rosdep update
+cd ~/hr-robot
+rosdep install --from-paths src snippets/openarm/avayo_pick_place -y --ignore-src
+colcon build --symlink-install
+```
+
+If you built this workspace on Humble before, delete its old `build/`, `install/` and `log/` folders first.
+
+**Run:**
+
+```bash
+source ~/hr-robot/install/setup.bash
+ros2 launch hr_bringup bringup.launch.py
+```
+
+This prints one `HR bringup scaffold` message. These packages are still stubs.
+
+### Update to the newest version
+
+```bash
+git -C ~/hr-robot pull
+bash ~/hr-robot/setup.sh
+```
+
+### If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| `Unable to locate package ros-jazzy-...` | Do the first block of task 1 again. Check that `lsb_release -a` says 24.04 |
+| `ros2: command not found` or `Package ... not found` | Run the `source` line of that task again. Every new terminal needs it |
+| `destination path ... already exists` | You already have that folder. Continue with the next line |
+| The camera does not open | Close other camera programs, such as a browser call |
+| The arms do not move or jump | Two robots are running. Stop both with **Ctrl+C** and start only one |
 
 ## Requirement documents
 
@@ -143,17 +367,6 @@ ros2 launch hr_bringup bringup.launch.py
 If you built this workspace on Humble before, delete the old `build/`, `install/` and `log/` folders first.
 
 `colcon build` also builds the `avayo_pick_place` package in `snippets/openarm/`. To run it you need the OpenArm packages (`openarm_description` and `openarm_ros2`) as well. They are not in this repository. See [its README](snippets/openarm/avayo_pick_place/README.md).
-
-## Native build (Linux / WSL2 with Ubuntu 24.04 and ROS 2 Jazzy)
-
-```bash
-source /opt/ros/jazzy/setup.bash
-cd /path/to/hr-robot
-rosdep update
-rosdep install --from-paths src snippets/openarm/avayo_pick_place -y --ignore-src
-colcon build --symlink-install
-source install/setup.bash
-```
 
 ## Workspace layout
 
