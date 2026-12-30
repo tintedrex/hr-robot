@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    image: hr-robot:humble-dev
+    image: hr-robot:jazzy-dev
     container_name: hr-robot-dev
     working_dir: /ws
     volumes:

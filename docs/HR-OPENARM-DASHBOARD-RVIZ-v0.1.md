@@ -95,33 +95,28 @@ Leave this terminal open too.
 
 ## Part 3. Install or update the dashboard
 
-Do this once, and again when you get a new version of the zip.
+Do this once, and again when the dashboard changes in the repository.
 
-### Step 1. Download the zip
+### Step 1. Get the repository
 
-In the project chat, click `avayo_dashboard_v3.zip` and download it. If the dashboard is open, close it. Then check that the zip arrived:
+If the dashboard is open, close it. The dashboard is in the folder `snippets/openarm/avayo_dashboard_v3` of this repository. The first command downloads the repository, or updates it if you already have it:
 
 **TERMINAL 2 (dashboard)**
 
 ```bash
-ls ~/Downloads/avayo_dashboard*
+git -C ~/hr-robot pull || git clone https://github.com/tintedrex/hr-robot.git ~/hr-robot
+ls ~/hr-robot/snippets/openarm/avayo_dashboard_v3
 ```
 
-You should see `avayo_dashboard_v3.zip`. If it says "No such file", this command finds it:
+You should see `dashboard.py` and `run.sh` in the list. If `git` is not found, run `sudo apt install -y git` first.
+
+### Step 2. Copy it to your home folder
 
 **TERMINAL 2 (dashboard)**
 
 ```bash
-find ~ -name "avayo_dashboard*.zip" 2>/dev/null
-```
-
-### Step 2. Unpack it
-
-**TERMINAL 2 (dashboard)**
-
-```bash
-sudo apt install -y unzip
-unzip -o ~/Downloads/avayo_dashboard_v3.zip -d ~
+mkdir -p ~/avayo_dashboard
+cp -r ~/hr-robot/snippets/openarm/avayo_dashboard_v3/. ~/avayo_dashboard/
 ```
 
 This makes the folder `~/avayo_dashboard`. If you had an older version there, its files are replaced.
@@ -389,7 +384,7 @@ Each one should end with `Goal finished with status: SUCCEEDED`.
 
 | What you see | What to do |
 | --- | --- |
-| No such file or directory | The zip or folder is not there. Do Part 3 again. |
+| No such file or directory | The dashboard folder is not there. Do Part 3 again. |
 | `ros2: command not found` or `Package ... not found` | Run `source ~/openarm2_ws/install/setup.bash` in that terminal, then try again. |
 | STATUS: SIMULATION (no ROS) | You used `--sim`. Close the dashboard and run `bash run.sh`. |
 | STATUS: no joint_states | RViz is not running yet. Start it in Terminal 1 and wait for the robot. |

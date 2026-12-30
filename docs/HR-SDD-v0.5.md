@@ -7,7 +7,7 @@
 | Status | Final |
 | Date | 2026-12-06 |
 | Standard | IEEE 1016 |
-| Parent | HR-SAD v0.8, HR-SRS-SW v0.8 |
+| Parent | HR-SAD v0.9, HR-SRS-SW v0.9 |
 | Implements | Phase 1 head and neck. Later phases have no design elements yet |
 | Google Doc | https://docs.google.com/document/d/1ahlLeIDijWOBI50csKtT4w68Tu0lALYfS4IA5Zu410w/edit |
 | Classification | Internal engineering baseline |

@@ -8,7 +8,7 @@
 | Date | 2026-12-06 |
 | Standards | ISO 13482 and ISO 10218 are used as engineering guidance. This file is not a certification, not a conformity assessment, and not a performance-level calculation |
 | Parent | HR-SRS-SYS v0.6 |
-| Related | HR-SRS-SW v0.8, HR-ICD v0.7, HR-TEST-SW v0.7 |
+| Related | HR-SRS-SW v0.9, HR-ICD v0.7, HR-TEST-SW v0.8 |
 | Google Doc | https://docs.google.com/document/d/1XlJmceu1TX94vy3Gg1vuONQEk5ou3MHaYhsmn0wl0OA/edit |
 | Classification | Internal engineering baseline |
 

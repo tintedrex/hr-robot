@@ -4,6 +4,7 @@ import math
 
 import rclpy
 from geometry_msgs.msg import Vector3
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
 from hr_msgs.msg import BalanceMode, BalanceReference
@@ -47,9 +48,11 @@ def main(args=None) -> None:
     node = BalanceOuterNode()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

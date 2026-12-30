@@ -6,7 +6,7 @@ Date: 29 December 2026
 
 **Simulation only.** None of these programs has been tested on the real robot arms. Do not use them on real arms.
 
-> **In this repository:** the attached scripts and the two zip files are in [`snippets/openarm/`](../snippets/openarm/). Copy the `.py` files to `~/Downloads` before you run the commands. The seven pick and handover scripts (programs 2 to 8) are not there as separate files; their code is in Part 4.
+> **In this repository:** the attached scripts, the `avayo_pick_place` package and the `avayo_dashboard_v3` folder are in [`snippets/openarm/`](../snippets/openarm/). Copy `avayo_pick_place` into `~/openarm2_ws/src` and build it. Copy `avayo_dashboard_v3` to `~/avayo_dashboard`. Copy the `.py` files to `~/Downloads` before you run the commands. The seven pick and handover scripts (programs 2 to 8) are not there as separate files; their code is in Part 4.
 
 ## Part 1. All programs
 
