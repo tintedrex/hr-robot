@@ -6,7 +6,7 @@ Date: 29 December 2026
 
 **Simulation only.** None of these programs has been tested on the real robot arms. Do not use them on real arms.
 
-> **In this repository:** the attached scripts, the `avayo_pick_place` package and the `avayo_dashboard_v3` folder are in [`snippets/openarm/`](../snippets/openarm/). Copy `avayo_pick_place` into `~/openarm2_ws/src` and build it. Copy `avayo_dashboard_v3` to `~/avayo_dashboard`. Copy the `.py` files to `~/Downloads` before you run the commands. The seven pick and handover scripts (programs 2 to 8) are not there as separate files; their code is in Part 4.
+> **In this repository:** all programs are in [`snippets/openarm/`](../snippets/openarm/). Run `bash ~/hr-robot/setup.sh` once. It installs what the programs need, builds `~/openarm2_ws` with `avayo_pick_place`, and puts the dashboard in `~/avayo_dashboard`.
 
 ## Part 1. All programs
 
@@ -33,17 +33,17 @@ Click a name to go to its commands. Click “code” to go to its source code.
 
 ## Part 2. Before you start
 
-### Put all files in the Downloads folder
+### Get the files
 
-All commands in this document expect the Python files in ~/Downloads. Check it with this command:
+All commands in this document expect this repository in ~/hr-robot. If you do not have it yet, follow the quick start in the [README](../README.md). Then check the files with this command:
 
 **TERMINAL 1**   Check the files
 
 ```bash
-ls ~/Downloads/*.py
+ls ~/hr-robot/snippets/openarm/*.py
 ```
 
-You should see these 15 files. If a file has another name, such as avayo_dual_pick (1).py, rename it. The programs look for the exact names.
+You should see these 15 files and moveit2_pose_bridge.py. Keep them together in this folder, because some programs use the others.
 
 - avayo_pick_loop.py
 - avayo_camera_pick.py
@@ -125,7 +125,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/avayo_pick_loop.py
+python3 ~/hr-robot/snippets/openarm/avayo_pick_loop.py
 ```
 
 **You should see:** command&gt; appears. Type pick and wait for DONE.
@@ -151,7 +151,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/avayo_camera_pick.py
+python3 ~/hr-robot/snippets/openarm/avayo_camera_pick.py
 ```
 
 **You should see:** When Ready. appears, the camera window opens. Click the 4 corners of the sheet, then click the object. Press **P**.
@@ -177,7 +177,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/avayo_mimic_pick.py
+python3 ~/hr-robot/snippets/openarm/avayo_mimic_pick.py
 ```
 
 **You should see:** When Ready. appears, the camera window opens. Press **Space** and wait for Copying you. Then pick up the bottle slowly.
@@ -203,7 +203,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/avayo_multi_pick.py
+python3 ~/hr-robot/snippets/openarm/avayo_multi_pick.py
 ```
 
 **You should see:** When Ready. appears, the camera window opens. Drag the mouse around your bag to teach it. Press **Space**, then pick up one object.
@@ -229,7 +229,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/avayo_dual_pick.py
+python3 ~/hr-robot/snippets/openarm/avayo_dual_pick.py
 ```
 
 **You should see:** When Ready. appears, the camera window opens. Press **Space** and wait for Copying you.
@@ -255,7 +255,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/avayo_handover_pick.py
+python3 ~/hr-robot/snippets/openarm/avayo_handover_pick.py
 ```
 
 **You should see:** When Ready. appears, the camera window opens. Press **Space**, then **T** for a handover without your hands.
@@ -283,7 +283,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/avayo_bottle_handover.py
+python3 ~/hr-robot/snippets/openarm/avayo_bottle_handover.py
 ```
 
 **You should see:** When Ready. appears, the camera window opens. Put the bottle on one side of the yellow lines and press **Space**. Press **T** first to test it.
@@ -309,7 +309,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/bicep_pose_both_arms.py
+python3 ~/hr-robot/snippets/openarm/bicep_pose_both_arms.py
 ```
 
 **You should see:** left finished (error_code=0) and right finished (error_code=0). The program closes by itself after about 8 seconds.
@@ -331,7 +331,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/both_arms_at_once.py
+python3 ~/hr-robot/snippets/openarm/both_arms_at_once.py
 ```
 
 **You should see:** left finished (error_code=0) and right finished (error_code=0). The program closes by itself after about 6 seconds.
@@ -355,7 +355,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/openarm_dashboard.py
+python3 ~/hr-robot/snippets/openarm/openarm_dashboard.py
 ```
 
 **You should see:** The status line says Live. Press **Wave Both** or **Zero Both**, or set the sliders and press **Move LEFT ARM** or **Move RIGHT ARM**.
@@ -381,7 +381,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/openarm_moveit2_dashboard.py
+python3 ~/hr-robot/snippets/openarm/openarm_moveit2_dashboard.py
 ```
 
 **You should see:** The second line says move_group=OK \| rviz=OK \| L_ctrl=OK \| R_ctrl=OK.
@@ -407,7 +407,7 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/moveit2_both_arms_mimic.py
+python3 ~/hr-robot/snippets/openarm/moveit2_both_arms_mimic.py
 ```
 
 **You should see:** The terminal shows Pose detector mode: solutions (camera tracking works) or Pose detector mode: fallback (keyboard only).
@@ -433,14 +433,14 @@ ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fak
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/avayo_direction_dashboard_7dof.py
+python3 ~/hr-robot/snippets/openarm/avayo_direction_dashboard_7dof.py
 ```
 
 **TERMINAL 3**   The camera program
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/hand_direction_mimic_7dof.py
+python3 ~/hr-robot/snippets/openarm/hand_direction_mimic_7dof.py
 ```
 
 **You should see:** The dashboard says ROS: joints OK \| cam OK. The active direction turns green.
@@ -459,14 +459,14 @@ This program takes the place of the robot. It is useful for testing a dashboard 
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/openarm_arm_sim.py
+python3 ~/hr-robot/snippets/openarm/openarm_arm_sim.py
 ```
 
 **TERMINAL 2**   A dashboard
 
 ```bash
 source ~/openarm2_ws/install/setup.bash
-python3 ~/Downloads/openarm_moveit2_dashboard.py
+python3 ~/hr-robot/snippets/openarm/openarm_moveit2_dashboard.py
 ```
 
 **You should see:** Terminal 1 shows OpenArm 2.0 arm simulator started. The dashboard says Live, and its buttons move the joints. move_group=OFF is normal here, because MoveIt is not running.
@@ -509,7 +509,7 @@ bash run.sh
 | **What you see** | **What to do** |
 | --- | --- |
 | The robot is not running | RViz is closed. Start Terminal 1 again, wait for the robot, then start Terminal 2. |
-| No such file or directory | The file is not in Downloads or has another name. Run ls ~/Downloads/\*.py. |
+| No such file or directory | The repository is not in ~/hr-robot. Run ls ~/hr-robot/snippets/openarm/\*.py. |
 | Package ... not found or ros2: command not found | Run the source line again in that terminal. |
 | Camera 0 did not open | Close other camera programs. For programs 3 to 8, you can also add --camera 2 at the end of the command. |
 | Waiting for ... action servers | The robot is not ready. Check Terminal 1. |

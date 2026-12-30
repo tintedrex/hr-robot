@@ -1,0 +1,153 @@
+name: One-command setup
+
+# Runs setup.sh on a fresh Ubuntu 24.04, the way a new user does
+on:
+  push:
+    branches: [main, "feature/**", "fix/**"]
+    paths: ["setup.sh", "scripts/**", "snippets/**", "README.md", ".github/workflows/setup-script.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["setup.sh", "scripts/**", "snippets/**", "README.md", ".github/workflows/setup-script.yml"]
+
+jobs:
+  fresh-ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run setup.sh
+        run: bash setup.sh
+
+      - name: Import the camera and voice libraries
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          /usr/bin/python3 -c "import cv2, faster_whisper, mediapipe, numpy, sounddevice, vosk, PyQt5.QtWidgets; print('numpy', numpy.__version__, 'mediapipe', mediapipe.__version__)"
+          /usr/bin/python3 -c "from mediapipe.tasks.python import vision; print('ok')"
+
+      - name: Unit tests
+        shell: bash
+        run: |
+          source ~/avayo_ws/install/setup.bash
+          cd ~/avayo_ws/src/avayo_dashboard
+          /usr/bin/python3 -m pytest -q test
+
+      - name: Start the simulated robot without a screen
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          source ~/avayo_ws/install/setup.bash
+          ros2 launch avayo_dashboard torso_mimic.launch.py use_rviz:=false mimic:=false assistant:=false simulate_voice:=true > launch.log 2>&1 &
+          for i in $(seq 30); do
+            sleep 3
+            active=$(ros2 control list_controllers 2>/dev/null | grep -cw active || true)
+            if [ "$active" = 6 ]; then break; fi
+          done
+          ros2 control list_controllers || true
+          if [ "$active" != 6 ]; then cat launch.log; exit 1; fi
+
+  openarm-programs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run setup.sh
+        run: bash setup.sh
+
+      - name: Run it again
+        run: bash setup.sh
+
+      - name: Import the camera programs
+        shell: bash
+        working-directory: snippets/openarm
+        run: |
+          source ~/openarm2_ws/install/setup.bash
+          for name in avayo_camera_pick moveit2_both_arms_mimic hand_direction_mimic_7dof openarm_dashboard openarm_moveit2_dashboard avayo_direction_dashboard_7dof openarm_arm_sim; do
+            /usr/bin/python3 -c "import $name; print('ok $name')"
+          done
+          # These use the Python of the dashboard
+          for name in avayo_mimic_pick avayo_multi_pick avayo_dual_pick avayo_handover_pick avayo_bottle_handover; do
+            ~/.avayo_dashboard_venv/bin/python -c "import $name; print('ok $name')"
+          done
+          cd ~/avayo_dashboard
+          QT_QPA_PLATFORM=offscreen ~/.avayo_dashboard_venv/bin/python -c "import dashboard; print('ok dashboard')"
+
+      - name: Run programs on the simulated OpenArm without a screen
+        shell: bash
+        working-directory: snippets/openarm
+        run: |
+          source ~/openarm2_ws/install/setup.bash
+          ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fake_hardware:=true use_rviz:=false > /tmp/openarm.log 2>&1 &
+          for i in $(seq 30); do
+            sleep 3
+            active=$(ros2 control list_controllers 2>/dev/null | grep -cw active || true)
+            if [ "$active" -ge 5 ]; then break; fi
+          done
+          ros2 control list_controllers || true
+          if [ "$active" -lt 5 ]; then cat /tmp/openarm.log; exit 1; fi
+          sleep 10
+          check() {  # check "text that means success" command...
+            local want="$1"; shift
+            echo "== $*"
+            timeout 120 "$@" 2>&1 | tee /tmp/out.log || true
+            grep -q "$want" /tmp/out.log || { tail -40 /tmp/openarm.log; exit 1; }
+          }
+          check "right finished (error_code=0)" /usr/bin/python3 bicep_pose_both_arms.py
+          check "right finished (error_code=0)" /usr/bin/python3 both_arms_at_once.py
+          check "DONE: pick and place finished" ros2 run avayo_pick_place pick_place
+          check "DONE. The glass is now at" bash -c "printf 'pick\\nexit\\n' | /usr/bin/python3 avayo_pick_loop.py"
+
+  install-manual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run the install steps of the README, in order
+        shell: bash
+        run: |
+          ln -s "$PWD" ~/hr-robot
+          mkdir /tmp/steps
+          # Every bash block right after an "install" comment is one step
+          awk '/^<!-- install -->$/{n++; f=sprintf("/tmp/steps/%02d.sh",n); next}
+               f && /^```bash$/{on=1; next} on && /^```$/{on=0; f=""} on{print > f}' README.md
+          ls /tmp/steps
+          [ "$(ls /tmp/steps | wc -l)" = 7 ]
+          for step in /tmp/steps/*.sh; do
+            echo "== $step"; cat "$step"
+            (cd ~ && bash -eo pipefail "$step")
+          done
+
+      - name: Start each task without a screen
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          wait_active() {  # number of controllers, log file
+            for i in $(seq 30); do
+              sleep 3
+              active=$(ros2 control list_controllers 2>/dev/null | grep -cw active || true)
+              if [ "$active" -ge "$1" ]; then ros2 control list_controllers; return; fi
+            done
+            cat "$2"; exit 1
+          }
+          (source ~/hr-robot/install/setup.bash; ros2 launch hr_bringup bringup.launch.py | grep "HR bringup scaffold")
+          (source ~/avayo_ws/install/setup.bash
+           timeout -s INT 60 ros2 launch avayo_dashboard torso_mimic.launch.py use_rviz:=false mimic:=false assistant:=false simulate_voice:=true > /tmp/a.log 2>&1 &
+           wait_active 6 /tmp/a.log
+           wait || true)
+          sleep 5
+          (source ~/openarm2_ws/install/setup.bash
+           ros2 launch openarm_bimanual_moveit_config demo.launch.py arm_type:=v2.0 use_fake_hardware:=true use_rviz:=false > /tmp/o.log 2>&1 &
+           wait_active 5 /tmp/o.log
+           sleep 10
+           timeout 120 ros2 run avayo_pick_place pick_place 2>&1 | tee /tmp/p.log
+           grep -q "DONE: pick and place finished" /tmp/p.log)
+          cd ~/avayo_dashboard
+          ~/.avayo_dashboard_venv/bin/python -c "import dashboard; print('ok dashboard')"
