@@ -3,9 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SRS-SYS |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Final |
-| Date | 2026-12-06 |
+| Date | 2026-12-30 |
 | Standard | ISO/IEC/IEEE 29148 |
 | Project | AFAQ full-size humanoid, R&D with UET Peshawar |
 | Controlling inputs | Head build sheet Humanoid-Robot-Head (6 Dec 2026). Build Plan v5 (3 Dec 2026). BOM AFAQ-HUM-BOM-P1-001 Rev 1 (5 Dec 2026). Jetson pinout reference |
@@ -24,7 +24,7 @@ State what the humanoid program shall be, what Phase 1 shall deliver, and what l
 
 ### 1.2 In scope
 
-Two phases. Phase 1 is the head and neck on a Jetson Orin Nano Super, and the two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body and the torso. The Thor stays the robot computer when the legs are added.
+Two phases. Phase 1 is the head, the neck, and the two OpenArm 2.0 arms with their hands, all on a Jetson Orin Nano Super. Phase 2 is the lower body and the torso. In Phase 2 a Jetson AGX Thor replaces the Nano for everything.
 
 ### 1.3 Out of scope
 
@@ -44,7 +44,7 @@ Shipping cost and import duty (added when the freight quote exists). Formal ISO 
 
 ## 3. Phase 1 product
 
-Phase 1 has two computers. The head in the 6 Dec 2026 build sheet is tested on a Jetson Orin Nano Super. Yaw is the lower neck joint. Pitch is above it and carries one plate. The Livox Mid-360 and the Orbbec Gemini 336 are bolted to that plate. The plate is fixed 15° nose-down. The head shall see, hear, and turn to face a person. A spoken reply remains part of the demo. The build sheet does not name a speaker. The two OpenArm arms and hands in this same phase run on a Jetson AGX Thor.
+Phase 1 has one computer. The head in the 6 Dec 2026 build sheet is tested on a Jetson Orin Nano Super. Yaw is the lower neck joint. Pitch is above it and carries one plate. The Livox Mid-360 and the Orbbec Gemini 336 are bolted to that plate. The plate is fixed 15° nose-down. The head shall see, hear, and turn to face a person. A spoken reply remains part of the demo. The build sheet does not name a speaker. The two OpenArm arms and hands in this same phase run on the same Nano. The AGX Thor is the Phase 2 computer.
 
 | ID | Statement | Acceptance |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ At a level neck the 15° plate puts the lidar’s lower ray on the floor about 2
 
 | ID | Statement | Acceptance |
 | --- | --- | --- |
-| SYS-CMP-001 | The head and the two RobStride 01 neck motors shall be tested on the NVIDIA Jetson Orin Nano Super Developer Kit, part 945-13766-0000-000. That kit shall not be mounted on the sensor plate. The two OpenArm 2.0 arms and the two OpenArm hands shall run on one NVIDIA Jetson AGX Thor in the same phase. The Thor is a Phase 1 computer. | The head demo can run on the Nano alone. The arm motion runs on the Thor. |
+| SYS-CMP-001 | Phase 1 shall run on the NVIDIA Jetson Orin Nano Super Developer Kit, part 945-13766-0000-000. That kit shall not be mounted on the sensor plate. Phase 1 on that computer is the head, the two RobStride 01 neck motors, the two OpenArm 2.0 arms, and the two OpenArm hands. | The board on the Phase 1 bench is that kit. No Thor is required for SYS-HD-006 or SYS-ARM-001. |
 | SYS-CMP-002 | The Gemini 336 shall use a root USB 3 port on the Nano. The CANable shall use another root USB port. The Mid-360 shall use Ethernet on the Nano. The microphones are short leads, not USB microphone boards. | `lsusb` shows the camera and the CANable on root ports. The lidar is on the Ethernet interface. |
 | SYS-CMP-003 | A powered hub may serve a keyboard, a mouse, and a maintenance drive. The camera and the CANable shall not be plugged into it. | The demo still passes with the hub unplugged. |
 | SYS-CMP-004 | The 40-pin header shall stay unused. Its signals are 3.3 V. Header CAN pins are logic-side only and need a transceiver, which is why the bus uses the CANable. | No wire on the 40-pin header during the demo. |
@@ -116,7 +116,7 @@ SYS-ARM-001 and SYS-ARM-002 are Phase 1. The rows marked phase 2 are the lower b
 | SYS-ARM-002 | 1 | The hands shall be OpenArm’s own 2.0 end-effectors, one per arm. The published hand is the compact parallel gripper: one DM-J4310-2EC V1.1, jaw opening 88 mm, replaceable fingers, and one Arducam B0495 in-hand camera (USB 3, 1920×1200). OpenArm does not publish a separate multi-finger dexterous hand. A third-party hand shall not be substituted. | Each gripper opens and closes, and each in-hand camera streams. |
 | SYS-P2-001 | 2 | Buy the legs, with their battery, and connect them at the hip. Balance and walking run on the Thor. The leg supplier is chosen before the torso design is released. | A quote exists before torso design is released. No leg is in the Phase 1 demo. |
 | SYS-P2-002 | 2 | Build the torso (aluminium and 3D print) as part of the lower-body phase. It shall house the Thor, cooling, contactor, and fuses, provide 24 V for the OpenArm motors, and provide mounts for the neck, the OpenArm shoulders, and the hips. | The torso drawing names those mounts and the 24 V arm feed. |
-| SYS-P2-003 | 2 | The same Jetson AGX Thor that runs the arms in Phase 1 (T5000, 128 GB, 40–130 W) shall run the lower body. The head graph moves onto it under the same topic names. The Orin Nano Super remains able to run the head alone. Whole-robot e-stop tests are part of Phase 2, on a chain specified then. SYS-SAF-002 still applies until that design exists. | Walking is not started on the Nano. The Thor used for the arms is the one that later carries the legs. |
+| SYS-P2-003 | 2 | One NVIDIA Jetson AGX Thor (T5000, 128 GB, 40–130 W) shall replace the Orin Nano Super for the whole robot: head, neck, arms, hands, and lower body. The Phase 1 software moves onto it under the same topic names. The Nano is not part of the Phase 2 robot. Whole-robot e-stop tests are part of Phase 2, on a chain specified then. SYS-SAF-002 still applies until that design exists. | Thor is not required to finish Phase 1. It is required before walking. With the Nano removed, the Phase 1 topics are present on the Thor. |
 | SYS-LID-001 | 1 | The Mid-360 is on the head plate under SYS-HD-003, with its M12-to-RJ45 cable and a 9–27 V converter (Mean Well DDR-60L-24 or equal). It is not deferred, and it is not fed from the motor bus. |
 
 Previous priced figures, excluding shipping, duty, and local parts: Rev 1 head list 1,447.29 USD, which includes the Orin Nano Super, Thor 5,499 USD, Mid-360 package 1,175.22 USD. OpenArm 2.0 arms and hands are Phase 1 parts and still need a quote. Two RobStride 01 neck motors and the Gemini 336 still need quotes. The torso and the legs are Phase 2 and stay unpriced.
@@ -155,7 +155,7 @@ The earlier RobStride 00 wiring drawing is not the power diagram for this neck. 
 
 ## 10. Trace
 
-Software requirements in HR-SRS-SW 0.9, the architecture in HR-SAD 0.9, the design in HR-SDD 0.5, the interfaces in HR-ICD 0.7, the tests in HR-TEST-SW 0.8, and the safety controls in HR-SAFE 0.7 all use the ids in this document. Parts and sellers are HR-BOM 0.5 and HR-SUP 0.5.
+Software requirements in HR-SRS-SW 0.10, the architecture in HR-SAD 0.10, the design in HR-SDD 0.6, the interfaces in HR-ICD 0.8, the tests in HR-TEST-SW 0.9, and the safety controls in HR-SAFE 0.8 all use the ids in this document. Parts and sellers are HR-BOM 0.6 and HR-SUP 0.6.
 
 Other documents, outside this requirement set: the simulation setup guide HR-SIM-SETUP v0.1, and the vendor link map HR-COMPONENT-SOURCES.
 
@@ -171,3 +171,4 @@ Other documents, outside this requirement set: the simulation setup guide HR-SIM
 | 0.4 | 2026-12-06 | Meeting: Orin Nano Super tests the head. AGX Thor is the whole-robot computer. Arms and hands are OpenArm 2.0 |
 | 0.5 | 2026-12-06 | Phase 1 adds the OpenArm arms and hands. Phase 2 is the lower body and torso. Neck motors are two RobStride 01 only |
 | 0.6 | 2026-12-06 | The Jetson AGX Thor runs the OpenArm arms and hands in Phase 1. The Orin Nano Super remains the head-only bench |
+| 0.7 | 2026-12-30 | The Orin Nano Super runs everything in Phase 1: head, neck, arms and hands. In Phase 2 the AGX Thor replaces it for everything |

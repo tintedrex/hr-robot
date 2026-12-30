@@ -1,6 +1,6 @@
 # hr-robot
 
-Humanoid Robot (HR) software workspace — ROS 2 **Jazzy** (Ubuntu 24.04) with MoveIt 2 and RViz. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. In Phase 2 the Thor replaces the Nano: it runs the head, the arms and the new lower body.
+Humanoid Robot (HR) software workspace — ROS 2 **Jazzy** (Ubuntu 24.04) with MoveIt 2 and RViz. Phase 1 is the head, two RobStride 01 neck motors, and two OpenArm 2.0 arms with their hands, all on a Jetson Orin Nano Super. Phase 2 adds the lower body, and a Jetson AGX Thor replaces the Nano for everything.
 
 ## Quick start: AVAYO robot in simulation
 
@@ -269,15 +269,15 @@ Current engineering set follows that head sheet. The earlier Rev 1 purchase list
 
 | Doc | Markdown |
 | --- | --- |
-| System requirements | [`docs/HR-SRS-SYS-v0.6.md`](docs/HR-SRS-SYS-v0.6.md) |
-| Software requirements | [`docs/HR-SRS-SW-v0.9.md`](docs/HR-SRS-SW-v0.9.md) |
-| Architecture | [`docs/HR-SAD-v0.9.md`](docs/HR-SAD-v0.9.md) |
-| Software design | [`docs/HR-SDD-v0.5.md`](docs/HR-SDD-v0.5.md) |
-| Interfaces | [`docs/HR-ICD-v0.7.md`](docs/HR-ICD-v0.7.md) |
-| Test plan | [`docs/HR-TEST-SW-v0.8.md`](docs/HR-TEST-SW-v0.8.md) |
-| Safety | [`docs/HR-SAFE-v0.7.md`](docs/HR-SAFE-v0.7.md) |
-| Bill of materials | [`docs/HR-BOM-v0.5.md`](docs/HR-BOM-v0.5.md) |
-| Supplier register | [`docs/HR-SUP-v0.5.md`](docs/HR-SUP-v0.5.md) |
+| System requirements | [`docs/HR-SRS-SYS-v0.7.md`](docs/HR-SRS-SYS-v0.7.md) |
+| Software requirements | [`docs/HR-SRS-SW-v0.10.md`](docs/HR-SRS-SW-v0.10.md) |
+| Architecture | [`docs/HR-SAD-v0.10.md`](docs/HR-SAD-v0.10.md) |
+| Software design | [`docs/HR-SDD-v0.6.md`](docs/HR-SDD-v0.6.md) |
+| Interfaces | [`docs/HR-ICD-v0.8.md`](docs/HR-ICD-v0.8.md) |
+| Test plan | [`docs/HR-TEST-SW-v0.9.md`](docs/HR-TEST-SW-v0.9.md) |
+| Safety | [`docs/HR-SAFE-v0.8.md`](docs/HR-SAFE-v0.8.md) |
+| Bill of materials | [`docs/HR-BOM-v0.6.md`](docs/HR-BOM-v0.6.md) |
+| Supplier register | [`docs/HR-SUP-v0.6.md`](docs/HR-SUP-v0.6.md) |
 
 ## Other documents
 
@@ -380,15 +380,15 @@ hr-robot/
     Dockerfile
     docker-compose.yml
   docs/
-    HR-SRS-SYS-v0.6.md
-    HR-SRS-SW-v0.9.md
-    HR-SAD-v0.9.md
-    HR-SDD-v0.5.md
-    HR-ICD-v0.7.md
-    HR-TEST-SW-v0.8.md
-    HR-SAFE-v0.7.md
-    HR-BOM-v0.5.md
-    HR-SUP-v0.5.md
+    HR-SRS-SYS-v0.7.md
+    HR-SRS-SW-v0.10.md
+    HR-SAD-v0.10.md
+    HR-SDD-v0.6.md
+    HR-ICD-v0.8.md
+    HR-TEST-SW-v0.9.md
+    HR-SAFE-v0.8.md
+    HR-BOM-v0.6.md
+    HR-SUP-v0.6.md
     BRANCH_RULES.md
     HR-SIM-SETUP-v0.1.md       # other: simulation guide
     HR-COMPONENT-SOURCES.md    # other: vendor links, CAD, URDF
@@ -415,11 +415,11 @@ hr-robot/
 
 | Package | Control level | Notes |
 | --- | --- | --- |
-| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v0.9 |
+| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v0.10 |
 | `hr_bringup` | System | Launch entrypoint |
 | `hr_balance_jetson` | Jetson | Earlier balance stub. Not part of the Phase 1 head launch |
 
-In Phase 1 the head runs on the Jetson Orin Nano Super and the OpenArm arms run on the AGX Thor. In Phase 2 the Thor replaces the Nano and runs the head, the arms and the lower body. The neck is two RobStride 01 motors on the CAN interface in HR-ICD v0.7. OpenArm 2.0 uses CAN-FD.
+The Jetson Orin Nano Super runs everything in Phase 1: the head, the neck and the OpenArm arms. In Phase 2 the AGX Thor replaces it for everything, and the lower body is added. The neck is two RobStride 01 motors on the CAN interface in HR-ICD v0.8. OpenArm 2.0 uses CAN-FD.
 
 ## Create / connect GitHub remote
 

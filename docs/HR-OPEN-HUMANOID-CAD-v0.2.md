@@ -6,11 +6,11 @@
 | Version | 0.2 |
 | Status | Reference. Not a requirement and not a lower-body selection |
 | Date | 2026-12-07 |
-| Parent | HR-COMPONENT-SOURCES, HR-SRS-SYS v0.6 |
+| Parent | HR-COMPONENT-SOURCES, HR-SRS-SYS v0.7 |
 | Checked | Public GitHub trees and the linked docs pages, 7 Dec 2026 |
 | Classification | Internal. For Phase 2 mechanical scouting |
 
-Phase 2 is the lower body and the torso. This file records where other humanoids publish mechanical files, and what those files actually contain. It does not choose a leg, a motor, or a payload. SYS-P2-003 puts the lower body on the same Jetson AGX Thor that runs the OpenArm arms. It does not state a kilogram rating for the legs. OpenArm’s 4.1 kg nominal and 6.0 kg peak figures are arm payload, including the hand. They are not a leg payload.
+Phase 2 is the lower body and the torso. This file records where other humanoids publish mechanical files, and what those files actually contain. It does not choose a leg, a motor, or a payload. SYS-P2-003 puts the whole Phase 2 robot, lower body included, on the Jetson AGX Thor. It does not state a kilogram rating for the legs. OpenArm’s 4.1 kg nominal and 6.0 kg peak figures are arm payload, including the hand. They are not a leg payload.
 
 File types, in the order a mechanical design needs them:
 
