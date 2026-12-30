@@ -1,6 +1,6 @@
 # hr-robot
 
-Humanoid Robot (HR) software workspace — ROS 2 **Jazzy** (Ubuntu 24.04) with MoveIt 2 and RViz. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body on that same Thor.
+Humanoid Robot (HR) software workspace — ROS 2 **Jazzy** (Ubuntu 24.04) with MoveIt 2 and RViz. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. In Phase 2 the Thor replaces the Nano: it runs the head, the arms and the new lower body.
 
 ## Quick start: AVAYO robot in simulation
 
@@ -419,7 +419,7 @@ hr-robot/
 | `hr_bringup` | System | Launch entrypoint |
 | `hr_balance_jetson` | Jetson | Earlier balance stub. Not part of the Phase 1 head launch |
 
-The head runs on the Jetson Orin Nano Super. The OpenArm arms run on the AGX Thor in Phase 1. Phase 2, the lower body, stays on that Thor. The neck is two RobStride 01 motors on the CAN interface in HR-ICD v0.7. OpenArm 2.0 uses CAN-FD.
+In Phase 1 the head runs on the Jetson Orin Nano Super and the OpenArm arms run on the AGX Thor. In Phase 2 the Thor replaces the Nano and runs the head, the arms and the lower body. The neck is two RobStride 01 motors on the CAN interface in HR-ICD v0.7. OpenArm 2.0 uses CAN-FD.
 
 ## Create / connect GitHub remote
 
