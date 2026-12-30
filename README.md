@@ -53,14 +53,14 @@ OpenArm 2.0 scripts, in [`snippets/openarm/`](snippets/openarm/). **Simulation o
 | [`avayo_direction_dashboard_7dof.py`](snippets/openarm/avayo_direction_dashboard_7dof.py) | Dashboard for hand direction and 7 joints (PyQt5) |
 | [`openarm_arm_sim.py`](snippets/openarm/openarm_arm_sim.py) | Arm simulator, no RViz needed |
 
-## OpenArm zip packages
+## OpenArm packages
 
 OpenArm 2.0 programs with more than one file, also in [`snippets/openarm/`](snippets/openarm/). **Simulation only. Do not use them on real arms.**
 
-| Zip | What it does |
+| Folder | What it does |
 | --- | --- |
-| [`avayo_pick_place.zip`](snippets/openarm/avayo_pick_place.zip) | Pick and place ROS 2 package. Unzip into `~/openarm2_ws/src` |
-| [`avayo_dashboard_v3.zip`](snippets/openarm/avayo_dashboard_v3.zip) | Camera and voice dashboard. Unzip into your home folder |
+| [`avayo_pick_place/`](snippets/openarm/avayo_pick_place/) | Pick and place ROS 2 package. Copy it into `~/openarm2_ws/src` |
+| [`avayo_dashboard_v3/`](snippets/openarm/avayo_dashboard_v3/) | Camera and voice dashboard. Copy it to `~/avayo_dashboard` |
 
 ## What you get
 
@@ -133,7 +133,7 @@ hr-robot/
     HR-OPENARM-GESTURE-SIM-v0.1.md  # openarm: OpenArm 2.0 arm gesture simulation
     HR-AVAYO-OPENARM-PROGRAMS-v0.1.md  # openarm: OpenArm programs and commands
   snippets/
-    openarm/          # OpenArm scripts and zips
+    openarm/          # OpenArm scripts and packages
 ```
 
 ## Branch rules (summary)
