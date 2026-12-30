@@ -2,6 +2,29 @@
 
 Humanoid Robot (HR) software workspace — ROS 2 **Jazzy** (Ubuntu 24.04) with MoveIt 2. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body on that same Thor.
 
+## Quick start: AVAYO robot in simulation
+
+On a computer with Ubuntu 24.04, open a terminal and run:
+
+```bash
+sudo apt install -y git
+git clone https://github.com/tintedrex/hr-robot.git ~/hr-robot
+bash ~/hr-robot/setup.sh
+```
+
+This installs ROS 2 Jazzy, MoveIt 2 and the camera and voice libraries, and builds the robot in `~/avayo_ws`. It needs internet and asks for your password. Then start the robot:
+
+```bash
+source ~/avayo_ws/install/setup.bash
+ros2 launch avayo_dashboard torso_mimic.launch.py
+```
+
+The robot opens in RViz and copies your arms through the webcam. Its motors are simulated. Without a camera and microphone, add `mimic:=false assistant:=false simulate_voice:=true`.
+
+If you already have ROS 2 Jazzy and all the libraries, run only `bash ~/hr-robot/scripts/avayo_all_in_one.sh`. It installs or updates the robot packages. Older copies of them are moved to `~/avayo_backup`.
+
+## Requirement documents
+
 Current engineering set follows that head sheet. The earlier Rev 1 purchase list stays in the BOM as the previous quote.
 
 | Doc | Markdown |
@@ -69,6 +92,8 @@ OpenArm 2.0 programs with more than one file, also in [`snippets/openarm/`](snip
 | `src/` | ROS 2 Jazzy colcon workspace |
 | `docker/` | Dev container image (Jazzy, MoveIt 2 and build tools) |
 | `docs/` | SRS and branch rules |
+| `setup.sh` | Sets up a new Ubuntu 24.04 computer with one command |
+| `scripts/` | `avayo_all_in_one.sh`: the AVAYO robot packages and meshes in one installer |
 | `snippets/` | Standalone OpenArm scripts and packages |
 | `.github/` | PR template + CI build workflow |
 
@@ -136,6 +161,9 @@ hr-robot/
     HR-OPENARM-DASHBOARD-RVIZ-v0.1.md  # openarm: OpenArm dashboard and RViz commands
     HR-OPENARM-GESTURE-SIM-v0.1.md  # openarm: OpenArm 2.0 arm gesture simulation
     HR-AVAYO-OPENARM-PROGRAMS-v0.1.md  # openarm: OpenArm programs and commands
+  setup.sh            # one-command setup for a new computer
+  scripts/
+    avayo_all_in_one.sh  # AVAYO robot packages and meshes
   snippets/
     openarm/          # OpenArm scripts and packages
 ```

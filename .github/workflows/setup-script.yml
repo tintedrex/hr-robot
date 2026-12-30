@@ -1,0 +1,50 @@
+name: One-command setup
+
+# Runs setup.sh on a fresh Ubuntu 24.04, the way a new user does
+on:
+  push:
+    branches: [main, "feature/**", "fix/**"]
+    paths: ["setup.sh", "scripts/**", ".github/workflows/setup-script.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["setup.sh", "scripts/**", ".github/workflows/setup-script.yml"]
+
+jobs:
+  fresh-ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run setup.sh
+        run: bash setup.sh
+
+      - name: Import the camera and voice libraries
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          /usr/bin/python3 -c "import cv2, faster_whisper, mediapipe, numpy, sounddevice, vosk, PyQt5.QtWidgets; print('numpy', numpy.__version__, 'mediapipe', mediapipe.__version__)"
+          /usr/bin/python3 -c "from mediapipe.tasks.python import vision; print('ok')"
+
+      - name: Unit tests
+        shell: bash
+        run: |
+          source ~/avayo_ws/install/setup.bash
+          cd ~/avayo_ws/src/avayo_dashboard
+          /usr/bin/python3 -m pytest -q test
+
+      - name: Start the simulated robot without a screen
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          source ~/avayo_ws/install/setup.bash
+          ros2 launch avayo_dashboard torso_mimic.launch.py use_rviz:=false mimic:=false assistant:=false simulate_voice:=true > launch.log 2>&1 &
+          for i in $(seq 30); do
+            sleep 3
+            active=$(ros2 control list_controllers 2>/dev/null | grep -cw active || true)
+            if [ "$active" = 6 ]; then break; fi
+          done
+          ros2 control list_controllers || true
+          if [ "$active" != 6 ]; then cat launch.log; exit 1; fi
