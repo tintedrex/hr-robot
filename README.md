@@ -25,6 +25,13 @@ These are not part of the requirement set above.
 | Simulation setup | [`docs/HR-SIM-SETUP-v0.1.md`](docs/HR-SIM-SETUP-v0.1.md) |
 | Component sources | [`docs/HR-COMPONENT-SOURCES.md`](docs/HR-COMPONENT-SOURCES.md) |
 | Open humanoid CAD survey | [`docs/HR-OPEN-HUMANOID-CAD-v0.2.md`](docs/HR-OPEN-HUMANOID-CAD-v0.2.md) |
+
+## OpenArm documents
+
+Guides for the OpenArm 2.0 arms. These are not part of the requirement set above.
+
+| Doc | Markdown |
+| --- | --- |
 | AVAYO OpenArm gesture setup | [`docs/HR-AVAYO-GESTURE-SETUP-v0.1.md`](docs/HR-AVAYO-GESTURE-SETUP-v0.1.md) |
 | OpenArm dashboard and RViz | [`docs/HR-OPENARM-DASHBOARD-RVIZ-v0.1.md`](docs/HR-OPENARM-DASHBOARD-RVIZ-v0.1.md) |
 | OpenArm 2.0 arm gesture simulation | [`docs/HR-OPENARM-GESTURE-SIM-v0.1.md`](docs/HR-OPENARM-GESTURE-SIM-v0.1.md) |
@@ -45,6 +52,13 @@ OpenArm 2.0 scripts, in [`snippets/openarm/`](snippets/openarm/). **Simulation o
 | [`hand_direction_mimic_7dof.py`](snippets/openarm/hand_direction_mimic_7dof.py) | Moves the arms by hand direction (webcam) |
 | [`avayo_direction_dashboard_7dof.py`](snippets/openarm/avayo_direction_dashboard_7dof.py) | Dashboard for hand direction and 7 joints (PyQt5) |
 | [`openarm_arm_sim.py`](snippets/openarm/openarm_arm_sim.py) | Arm simulator, no RViz needed |
+
+## OpenArm zip packages
+
+OpenArm 2.0 programs with more than one file, also in [`snippets/openarm/`](snippets/openarm/). **Simulation only. Do not use them on real arms.**
+
+| Zip | What it does |
+| --- | --- |
 | [`avayo_pick_place.zip`](snippets/openarm/avayo_pick_place.zip) | Pick and place ROS 2 package. Unzip into `~/openarm2_ws/src` |
 | [`avayo_dashboard_v3.zip`](snippets/openarm/avayo_dashboard_v3.zip) | Camera and voice dashboard. Unzip into your home folder |
 
@@ -114,10 +128,10 @@ hr-robot/
     HR-SIM-SETUP-v0.1.md       # other: simulation guide
     HR-COMPONENT-SOURCES.md    # other: vendor links, CAD, URDF
     HR-OPEN-HUMANOID-CAD-v0.2.md  # other: open humanoid CAD and URDF survey
-    HR-AVAYO-GESTURE-SETUP-v0.1.md  # other: AVAYO OpenArm gesture setup
-    HR-OPENARM-DASHBOARD-RVIZ-v0.1.md  # other: OpenArm dashboard and RViz commands
-    HR-OPENARM-GESTURE-SIM-v0.1.md  # other: OpenArm 2.0 arm gesture simulation
-    HR-AVAYO-OPENARM-PROGRAMS-v0.1.md  # other: OpenArm programs and commands
+    HR-AVAYO-GESTURE-SETUP-v0.1.md  # openarm: AVAYO OpenArm gesture setup
+    HR-OPENARM-DASHBOARD-RVIZ-v0.1.md  # openarm: OpenArm dashboard and RViz commands
+    HR-OPENARM-GESTURE-SIM-v0.1.md  # openarm: OpenArm 2.0 arm gesture simulation
+    HR-AVAYO-OPENARM-PROGRAMS-v0.1.md  # openarm: OpenArm programs and commands
   snippets/
     openarm/          # OpenArm scripts and zips
 ```
