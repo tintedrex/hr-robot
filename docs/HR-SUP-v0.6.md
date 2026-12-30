@@ -3,15 +3,15 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SUP |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | Final |
-| Date | 2026-12-06 |
+| Date | 2026-12-30 |
 | Price date | 2 Dec 2026, one piece, USD, excluding shipping and duty |
-| Parent | HR-BOM v0.5, BOM AFAQ-HUM-BOM-P1-001 Rev 1 |
+| Parent | HR-BOM v0.6, BOM AFAQ-HUM-BOM-P1-001 Rev 1 |
 | Google Doc | https://docs.google.com/document/d/1U0KqpMmUFvjpDLCQ1r1dh1Q0a8sKpttU1C75jti2n2U/edit |
 | Classification | Internal. Reconfirm on the order day |
 
-Section 1 is the previous Rev 1 selection. The neck motors are two RobStride 01 units. The Gemini 336 still needs a seller. The arms and hands are OpenArm 2.0, Phase 1, from https://openarm.dev/, and they run on the Jetson AGX Thor, which is also a Phase 1 purchase. A price is still required before the OpenArm purchase order. The Mid-360 package keeps the seller already recorded below. A seller that accepts returns is preferred when prices are equal.
+Section 1 is the previous Rev 1 selection. The neck motors are two RobStride 01 units. The Gemini 336 still needs a seller. The arms and hands are OpenArm 2.0, Phase 1, from https://openarm.dev/ and they run on the Orin Nano Super. The Jetson AGX Thor is a Phase 2 purchase. A price is still required before the OpenArm purchase order. The Mid-360 package keeps the seller already recorded below. A seller that accepts returns is preferred when prices are equal.
 
 ---
 
@@ -111,7 +111,7 @@ OpenArm is the Phase 1 arm and hand supplier. The price is still open. Torso mac
 | --- | --- | --- |
 | Jetson Orin Nano Super | Phase 1. Selected | 389.99 |
 | Jetson Orin NX 16 GB | Not used | 969.99 |
-| Jetson AGX Thor | Phase 1 with the arms. Phase 2 keeps it for the legs | 5,499 |
+| Jetson AGX Thor | Phase 2. Replaces the Nano for everything | 5,499 |
 
 Adding the NX instead of the Nano would put the Phase 1 head at 2,027.29 USD. That option was not selected.
 
@@ -126,3 +126,4 @@ Adding the NX instead of the Nano would put the Phase 1 head at 2,027.29 USD. Th
 | 0.3 | 2026-12-06 | OpenArm is the selected arm and hand supplier. Price still open |
 | 0.4 | 2026-12-06 | Neck supplier path is RobStride 01 only. OpenArm is Phase 1. Thor is Phase 2 |
 | 0.5 | 2026-12-06 | Thor moves into Phase 1 with the OpenArm arms. Nano remains the head computer |
+| 0.6 | 2026-12-30 | The Thor moves back to Phase 2. The Nano is the Phase 1 computer |

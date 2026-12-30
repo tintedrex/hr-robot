@@ -4,10 +4,10 @@
 | --- | --- |
 | Document ID | HR-COMPONENT-SOURCES |
 | Date | 2026-12-08 |
-| Parent | HR-SRS-SYS v0.6, HR-BOM v0.5 |
+| Parent | HR-SRS-SYS v0.7, HR-BOM v0.6 |
 | Purpose | Official docs, GitHub repos, CAD, and URDF for the parts the project has selected |
 
-This file is a map to vendor material. It does not replace the requirements. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body and the torso on that same Thor. Damiao motors appear only inside the OpenArm arms. They are not the neck.
+This file is a map to vendor material. It does not replace the requirements. Phase 1 is the head, two RobStride 01 neck motors, and two OpenArm 2.0 arms with their hands, all on a Jetson Orin Nano Super. Phase 2 adds the lower body and the torso, and a Jetson AGX Thor replaces the Nano for everything. Damiao motors appear only inside the OpenArm arms. They are not the neck.
 
 Clone ROS packages into the `src` folder of a ROS 2 Jazzy workspace, then `colcon build`. Some upstream READMEs still show a Humble command. The package may still build on Jazzy. Read that repo’s README before assuming the distro.
 
@@ -15,7 +15,7 @@ Clone ROS packages into the `src` folder of a ROS 2 Jazzy workspace, then `colco
 
 ## 1. OpenArm 2.0 arms and hands
 
-Selected quantity: two arms and two hands. The published OpenArm 2.0 hand is the compact pinch gripper. OpenArm does not publish a separate multi-finger dexterous hand. Each arm is 7 DOF. Payload, including the hand, is 4.1 kg nominal (held 1 minute in the worst posture) and 6.0 kg peak (3 s move into that posture and 1 s hold). The arm is sized for a person about 160–165 cm. The arm has no onboard computer. The host for the arms is the Jetson AGX Thor, Linux, SocketCAN, CAN-FD.
+Selected quantity: two arms and two hands. The published OpenArm 2.0 hand is the compact pinch gripper. OpenArm does not publish a separate multi-finger dexterous hand. Each arm is 7 DOF. Payload, including the hand, is 4.1 kg nominal (held 1 minute in the worst posture) and 6.0 kg peak (3 s move into that posture and 1 s hold). The arm is sized for a person about 160–165 cm. The arm has no onboard computer. The host for the arms is the Jetson Orin Nano Super in Phase 1 and the Jetson AGX Thor in Phase 2, Linux, SocketCAN, CAN-FD.
 
 The money in this section is Japanese yen (¥) from the published bimanual bill of materials. Each yen amount is followed by a US dollar figure written `(USD …)`. The dollar column uses **150 yen = 1 USD**, rounded to the nearest dollar. A different bank rate changes only the dollar column. The live order file is `OpenArm 2.0 BOM.xlsx` on the Drive linked from the general page. The yen sums below are the public table, not a shop checkout.
 
@@ -307,11 +307,11 @@ No URDF. These are the hosts.
 
 | Computer | Role | Link |
 | --- | --- | --- |
-| Jetson Orin Nano Super Developer Kit, 945-13766-0000-000 | Phase 1 head and neck | https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit |
-| Jetson AGX Thor, T5000 module | Phase 1 OpenArm arms and hands. Phase 2 lower body on the same board | https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/ |
+| Jetson Orin Nano Super Developer Kit, 945-13766-0000-000 | Phase 1: head, neck, arms and hands | https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit |
+| Jetson AGX Thor, T5000 module | Phase 2: replaces the Nano for the whole robot | https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/ |
 | Thor developer kit listing | Purchase reference, 5,499 USD list | https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-thor-developer-kit/ |
 
-The head graph starts on the Nano. The OpenArm CAN-FD arms start on the Thor in Phase 1. In Phase 2 the head topics move onto that Thor and the legs are added. The Nano can still launch the head alone.
+The head graph and the OpenArm CAN-FD arms start on the Nano in Phase 1. In Phase 2 the Thor replaces the Nano, all topics move onto it with the same names, and the legs are added.
 
 ---
 
