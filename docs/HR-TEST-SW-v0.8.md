@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-TEST-SW |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Final |
-| Date | 2026-12-06 |
+| Date | 2026-12-30 |
 | Standard | IEEE 829 |
-| Parent | HR-SRS-SW v0.8, HR-SRS-SYS v0.6 |
+| Parent | HR-SRS-SW v0.9, HR-SRS-SYS v0.6 |
 | Related | HR-SDD v0.5, HR-ICD v0.7, HR-SAFE v0.7 |
 | Google Doc | https://docs.google.com/document/d/1LsWwxxnh3zkzsrSEet2SOepofPLYDHwFdMnZ5n7l0dY/edit |
 | Classification | Internal engineering baseline |
@@ -18,7 +18,7 @@ Version 0.2 tested a balance loop and a generic real-time link. Those tests are 
 
 ## 1. Identifier
 
-HR-TEST-SW-0.7, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 approval gate.
+HR-TEST-SW-0.8, 30 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 approval gate.
 
 ---
 
@@ -26,7 +26,7 @@ HR-TEST-SW-0.7, 5 Dec 2026. The exit test is T-DEMO, which is the Build Plan v5 
 
 Verify that the software on the Jetson Orin Nano Super makes the head see, hear, and face a person, and that a software hang does not prevent the bench e-stop from removing neck-motor power. The OpenArm joint and gripper check runs on the Jetson AGX Thor. The legs are not part of this gate.
 
-**In:** every Must requirement in HR-SRS-SW 0.8, plus the bench inspection the software tests depend on.
+**In:** every Must requirement in HR-SRS-SW 0.9, plus the bench inspection the software tests depend on.
 
 **Out:** Arm, hand, torso, leg, LiDAR, Nav2, MoveIt, and any test that treats the bench e-stop as an ISO 13849 function. The Should requirements are recorded if they are tried, and they do not gate T-DEMO.
 
@@ -36,7 +36,7 @@ Verify that the software on the Jetson Orin Nano Super makes the head see, hear,
 
 | Item | What is on the bench |
 | --- | --- |
-| TI-JET | Jetson Orin Nano Super, Humble, 25 W mode written in the log |
+| TI-JET | Jetson Orin Nano Super, Jazzy, 25 W mode written in the log |
 | TI-USB | Port map A1–A4 and the hub |
 | TI-CAM | Gemini 336 at 30 fps color and depth, field 90° × 65° |
 | TI-AUD | Two Flex boards, two 3968 speakers, limiter, reply wav |
@@ -52,7 +52,7 @@ Verify that the software on the Jetson Orin Nano Super makes the head see, hear,
 
 | Test | Covers | Pass |
 | --- | --- | --- |
-| T-BOOT | SW-PLT-001, SW-PLT-003, SW-PLT-004 | Ubuntu 22.04, Humble, NVMe root, 25 W mode written in the log |
+| T-BOOT | SW-PLT-001, SW-PLT-003, SW-PLT-004 | Ubuntu 24.04, Jazzy, NVMe root, 25 W mode written in the log |
 | T-LAUNCH | SW-PLT-002 | One launch. Nodes in HR-SAD section 4.2 are listed |
 | T-USB | SW-USB-001, SW-USB-002, SW-USB-003 | Pulling A1 kills only the camera. Demo still passes with the hub unplugged. No GPIO claim |
 | T-CAM | SW-CAM-001, SW-CAM-002, SW-CAM-003 | Color and depth ≥ 25 Hz for 60 s. IMU present. Stamps move |
@@ -81,7 +81,7 @@ Verify that the software on the Jetson Orin Nano Super makes the head see, hear,
 | SW-AUD-004, SW-AUD-005 | Should. DOA and a recognizer are logged if present and are not a gate |
 | SW-LOG-002 | Should. A missing 30 s dump does not fail T-DEMO |
 | SW-P2-*, SW-LID-001, SW-P4-* | Later phases. Confirmed only by absence: no Nav2 node, no arm frames |
-| Walking, payload, 60 s stance | Not requirements of HR-SRS-SW 0.8 |
+| Walking, payload, 60 s stance | Not requirements of HR-SRS-SW 0.9 |
 | ISO 13849 performance level | SYS-SAF-002 says this chain is not that function |
 | Shipping, duty, PKR | HR-BOM commercial fields |
 
@@ -118,7 +118,7 @@ Stop the run and open K1 if: a motor fault bit other than the one being injected
 
 | Deliverable | From |
 | --- | --- |
-| This plan | HR-TEST-SW 0.7 |
+| This plan | HR-TEST-SW 0.8 |
 | Bench inspection sheet | T-ESTOP precondition |
 | CAN capture and `ros2` rate notes | T-CAN-RATE, T-CAM |
 | T-DEMO witness line: date, person, result | The Phase 2 gate |
@@ -185,3 +185,4 @@ T-DEMO is accepted when the head and neck lead and the software runner both sign
 | 0.5 | 2026-12-06 | Head gate runs on the Orin Nano Super |
 | 0.6 | 2026-12-06 | Phase 1 includes the OpenArm arms and hands. Phase 2 is the lower body. Neck motors are RobStride 01 |
 | 0.7 | 2026-12-06 | The arm check runs on the Thor. The head check stays on the Nano |
+| 0.8 | 2026-12-30 | T-BOOT checks Ubuntu 24.04 and ROS 2 Jazzy |

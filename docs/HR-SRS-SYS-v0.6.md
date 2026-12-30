@@ -155,7 +155,7 @@ The earlier RobStride 00 wiring drawing is not the power diagram for this neck. 
 
 ## 10. Trace
 
-Software requirements in HR-SRS-SW 0.8, the architecture in HR-SAD 0.8, the design in HR-SDD 0.5, the interfaces in HR-ICD 0.7, the tests in HR-TEST-SW 0.7, and the safety controls in HR-SAFE 0.7 all use the ids in this document. Parts and sellers are HR-BOM 0.5 and HR-SUP 0.5.
+Software requirements in HR-SRS-SW 0.9, the architecture in HR-SAD 0.9, the design in HR-SDD 0.5, the interfaces in HR-ICD 0.7, the tests in HR-TEST-SW 0.8, and the safety controls in HR-SAFE 0.7 all use the ids in this document. Parts and sellers are HR-BOM 0.5 and HR-SUP 0.5.
 
 Other documents, outside this requirement set: the simulation setup guide HR-SIM-SETUP v0.1, and the vendor link map HR-COMPONENT-SOURCES.
 

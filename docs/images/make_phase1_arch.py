@@ -38,7 +38,7 @@ def main():
         "Gemini 336 on USB 3",
         "Mid-360 on Ethernet",
         "audio_dialog, two ear mics",
-        "ROS 2 Humble",
+        "ROS 2 Jazzy",
     ], small, body)
     box(d, (550, 110, 1050, 330), "#FFF0D6", "#C47A00", "Nano  ·  neck and safety", [
         "neck_controller   100 Hz",

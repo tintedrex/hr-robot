@@ -9,7 +9,7 @@
 
 This file is a map to vendor material. It does not replace the requirements. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body and the torso on that same Thor. Damiao motors appear only inside the OpenArm arms. They are not the neck.
 
-Clone ROS packages into the `src` folder of a ROS 2 Humble workspace, then `colcon build`. Several upstream READMEs show a Jazzy command. The package may still build on Humble. Read that repo’s README before assuming the distro.
+Clone ROS packages into the `src` folder of a ROS 2 Jazzy workspace, then `colcon build`. Some upstream READMEs still show a Humble command. The package may still build on Jazzy. Read that repo’s README before assuming the distro.
 
 ---
 
@@ -236,7 +236,7 @@ The lidar is on the same 15° nose-down plate as the Gemini 336. Power is 9–27
 | SDK 2 protocol documents | https://www.livoxtech.com/sdk/downloads |
 | ROS 2 driver | https://github.com/Livox-SDK/livox_ros_driver2 |
 
-The driver README says it is a test tool and should be adapted before production use. Humble build:
+The driver README says it is a test tool and should be adapted before production use. Jazzy build:
 
 ```bash
 git clone https://github.com/Livox-SDK/Livox-SDK2.git
@@ -244,8 +244,8 @@ cd Livox-SDK2 && mkdir build && cd build && cmake .. && make -j && sudo make ins
 
 git clone https://github.com/Livox-SDK/livox_ros_driver2.git ws_livox/src/livox_ros_driver2
 cd ws_livox/src/livox_ros_driver2
-source /opt/ros/humble/setup.bash
-./build.sh humble
+source /opt/ros/jazzy/setup.bash
+./build.sh jazzy
 ```
 
 Mid-360 ROS 2 launch files:

@@ -1,4 +1,4 @@
-name: ROS 2 Humble build
+name: ROS 2 Jazzy build
 
 on:
   push:
@@ -7,10 +7,10 @@ on:
     branches: [main]
 
 jobs:
-  humble-build:
-    runs-on: ubuntu-22.04
+  jazzy-build:
+    runs-on: ubuntu-24.04
     container:
-      image: ros:humble-ros-base
+      image: ros:jazzy-ros-base
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,24 +21,29 @@ jobs:
           apt-get install -y --no-install-recommends \
             python3-colcon-common-extensions \
             python3-rosdep \
-            ros-humble-rosidl-default-generators \
-            ros-humble-rosidl-default-runtime \
-            ros-humble-rclpy \
-            ros-humble-std-msgs \
-            ros-humble-geometry-msgs \
-            ros-humble-builtin-interfaces \
-            ros-humble-ros2launch
+            ros-jazzy-rosidl-default-generators \
+            ros-jazzy-rosidl-default-runtime \
+            ros-jazzy-rclpy \
+            ros-jazzy-std-msgs \
+            ros-jazzy-geometry-msgs \
+            ros-jazzy-builtin-interfaces \
+            ros-jazzy-ros2launch \
+            ros-jazzy-control-msgs \
+            ros-jazzy-ros2-control \
+            ros-jazzy-ros2-controllers \
+            ros-jazzy-moveit
           rm -rf /var/lib/apt/lists/*
 
       - name: Build workspace
         shell: bash
         run: |
-          source /opt/ros/humble/setup.bash
+          source /opt/ros/jazzy/setup.bash
           colcon build --event-handlers console_direct+
 
       - name: Smoke import
         shell: bash
         run: |
-          source /opt/ros/humble/setup.bash
+          source /opt/ros/jazzy/setup.bash
           source install/setup.bash
           python3 -c "from hr_balance_jetson.balance_outer import BalanceOuterNode; print('ok')"
+          python3 -c "from avayo_pick_place.pick_place_node import PickPlace; print('ok')"

@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SRS-SW |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | Final |
-| Date | 2026-12-06 |
+| Date | 2026-12-30 |
 | Standard | ISO/IEC/IEEE 29148 |
 | Parent | HR-SRS-SYS v0.6 |
-| Related | HR-SAD v0.8, HR-SDD v0.5, HR-ICD v0.7, HR-TEST-SW v0.7, HR-SAFE v0.7 |
+| Related | HR-SAD v0.9, HR-SDD v0.5, HR-ICD v0.7, HR-TEST-SW v0.8, HR-SAFE v0.7 |
 | Google Doc | https://docs.google.com/document/d/1VDBB-N281YLjP3jAktAHLgQmf9X7H4A2MYTDn3syy3U/edit |
 | Classification | Internal engineering baseline |
 
@@ -22,7 +22,7 @@ Counts: **33 Must**, **7 Should**, 40 requirements.
 
 Define the software that makes the Phase 1 head pass SYS-HD-006, on the computer and wiring in HR-SRS-SYS, and state what software shall not pretend to do yet.
 
-**In:** Jetson Orin Nano Super for the head and the two RobStride 01 neck motors. Jetson AGX Thor, in the same phase, for the two OpenArm 2.0 arms and hands. ROS 2 Humble, Gemini 336, Mid-360, two ear microphones, and the CANable.
+**In:** Jetson Orin Nano Super for the head and the two RobStride 01 neck motors. Jetson AGX Thor, in the same phase, for the two OpenArm 2.0 arms and hands. ROS 2 Jazzy, MoveIt 2 for the arms, Gemini 336, Mid-360, two ear microphones, and the CANable.
 
 **Phase 2, on the same Thor:** the lower body. The Nano is not the walking computer.
 
@@ -36,7 +36,7 @@ Define the software that makes the Phase 1 head pass SYS-HD-006, on the computer
 
 | ID | Priority | Statement | Test |
 | --- | --- | --- | --- |
-| SW-PLT-001 | Must | The head host shall be the Jetson Orin Nano Super, part 945-13766-0000-000, running Ubuntu 22.04 and ROS 2 Humble. The arm host shall be the Jetson AGX Thor, also on Ubuntu 22.04 and ROS 2 Humble, in Phase 1. | Both boards report 22.04 and Humble. The Nano log names part 945-13766-0000-000. The Thor log names the T5000 module. |
+| SW-PLT-001 | Must | The head host shall be the Jetson Orin Nano Super, part 945-13766-0000-000, running JetPack 7.2 or later with Ubuntu 24.04 and ROS 2 Jazzy. The arm host shall be the Jetson AGX Thor, also on Ubuntu 24.04 and ROS 2 Jazzy, with MoveIt 2, in Phase 1. | Both boards report 24.04 and Jazzy. The Nano log names part 945-13766-0000-000. The Thor log names the T5000 module. |
 | SW-PLT-002 | Must | One launch, `head_bringup`, shall start the camera, the lidar, the ear microphones, `neck_controller`, `safety_supervisor`, `person_tracker`, and `audio_dialog`. | `ros2 node list` shows those nodes after one launch. |
 | SW-PLT-003 | Must | The Nano power mode used for the demo shall be the 25 W Super mode, and it shall be written in the test log. | The log names the mode before T-DEMO. |
 | SW-PLT-004 | Must | The computer running the head shall be the clock for lidar and camera stamps. Software shall attach the yaw and pitch encoder angles to each lidar packet and each depth frame before any mapping step. | One moving-head capture shows both stamps and both angles, and the cloud is already in the base frame. |
@@ -163,3 +163,4 @@ Temperature, mode, and the fault bits inside the type 2 id are decoded as in HR-
 | 0.6 | 2026-12-06 | Head test host is the Orin Nano Super. Whole-robot host is the AGX Thor. Arms and hands are OpenArm 2.0 |
 | 0.7 | 2026-12-06 | Arms and hands move into Phase 1. Phase 2 is the lower body. Neck is two RobStride 01 motors |
 | 0.8 | 2026-12-06 | The Thor is the Phase 1 computer for the OpenArm arms and hands. The Nano stays the head bench |
+| 0.9 | 2026-12-30 | Both computers move from Ubuntu 22.04 and ROS 2 Humble to Ubuntu 24.04 and ROS 2 Jazzy. The Nano needs JetPack 7.2 or later |

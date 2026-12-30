@@ -1,17 +1,17 @@
 # hr-robot
 
-Humanoid Robot (HR) software workspace — ROS 2 **Humble**. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body on that same Thor.
+Humanoid Robot (HR) software workspace — ROS 2 **Jazzy** (Ubuntu 24.04) with MoveIt 2. Phase 1 tests the head and two RobStride 01 neck motors on a Jetson Orin Nano Super, and runs two OpenArm 2.0 arms with their hands on a Jetson AGX Thor. Phase 2 is the lower body on that same Thor.
 
 Current engineering set follows that head sheet. The earlier Rev 1 purchase list stays in the BOM as the previous quote.
 
 | Doc | Markdown |
 | --- | --- |
 | System requirements | [`docs/HR-SRS-SYS-v0.6.md`](docs/HR-SRS-SYS-v0.6.md) |
-| Software requirements | [`docs/HR-SRS-SW-v0.8.md`](docs/HR-SRS-SW-v0.8.md) |
-| Architecture | [`docs/HR-SAD-v0.8.md`](docs/HR-SAD-v0.8.md) |
+| Software requirements | [`docs/HR-SRS-SW-v0.9.md`](docs/HR-SRS-SW-v0.9.md) |
+| Architecture | [`docs/HR-SAD-v0.9.md`](docs/HR-SAD-v0.9.md) |
 | Software design | [`docs/HR-SDD-v0.5.md`](docs/HR-SDD-v0.5.md) |
 | Interfaces | [`docs/HR-ICD-v0.7.md`](docs/HR-ICD-v0.7.md) |
-| Test plan | [`docs/HR-TEST-SW-v0.7.md`](docs/HR-TEST-SW-v0.7.md) |
+| Test plan | [`docs/HR-TEST-SW-v0.8.md`](docs/HR-TEST-SW-v0.8.md) |
 | Safety | [`docs/HR-SAFE-v0.7.md`](docs/HR-SAFE-v0.7.md) |
 | Bill of materials | [`docs/HR-BOM-v0.5.md`](docs/HR-BOM-v0.5.md) |
 | Supplier register | [`docs/HR-SUP-v0.5.md`](docs/HR-SUP-v0.5.md) |
@@ -66,8 +66,8 @@ OpenArm 2.0 programs with more than one file, also in [`snippets/openarm/`](snip
 
 | Piece | Purpose |
 | --- | --- |
-| `src/` | ROS 2 Humble colcon workspace |
-| `docker/` | Dev container image (Humble + build tools) |
+| `src/` | ROS 2 Jazzy colcon workspace |
+| `docker/` | Dev container image (Jazzy, MoveIt 2 and build tools) |
 | `docs/` | SRS and branch rules |
 | `snippets/` | Standalone OpenArm scripts and packages |
 | `.github/` | PR template + CI build workflow |
@@ -86,19 +86,23 @@ Inside the container:
 
 ```bash
 cd /ws
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build --symlink-install
 source install/setup.bash
 ros2 launch hr_bringup bringup.launch.py
 ```
 
-## Native build (Linux / WSL2 with ROS 2 Humble)
+If you built this workspace on Humble before, delete the old `build/`, `install/` and `log/` folders first.
+
+`colcon build` also builds the `avayo_pick_place` package in `snippets/openarm/`. To run it you need the OpenArm packages (`openarm_description` and `openarm_ros2`) as well. They are not in this repository. See [its README](snippets/openarm/avayo_pick_place/README.md).
+
+## Native build (Linux / WSL2 with Ubuntu 24.04 and ROS 2 Jazzy)
 
 ```bash
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 cd /path/to/hr-robot
 rosdep update
-rosdep install --from-paths src -y --ignore-src
+rosdep install --from-paths src snippets/openarm/avayo_pick_place -y --ignore-src
 colcon build --symlink-install
 source install/setup.bash
 ```
@@ -116,11 +120,11 @@ hr-robot/
     docker-compose.yml
   docs/
     HR-SRS-SYS-v0.6.md
-    HR-SRS-SW-v0.8.md
-    HR-SAD-v0.8.md
+    HR-SRS-SW-v0.9.md
+    HR-SAD-v0.9.md
     HR-SDD-v0.5.md
     HR-ICD-v0.7.md
-    HR-TEST-SW-v0.7.md
+    HR-TEST-SW-v0.8.md
     HR-SAFE-v0.7.md
     HR-BOM-v0.5.md
     HR-SUP-v0.5.md
@@ -147,7 +151,7 @@ hr-robot/
 
 | Package | Control level | Notes |
 | --- | --- | --- |
-| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v0.8 |
+| `hr_msgs` | System | Shared messages. Phase 1 adds the head topics in HR-SRS-SW v0.9 |
 | `hr_bringup` | System | Launch entrypoint |
 | `hr_balance_jetson` | Jetson | Earlier balance stub. Not part of the Phase 1 head launch |
 

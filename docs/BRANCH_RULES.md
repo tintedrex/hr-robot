@@ -15,7 +15,7 @@ Do not commit directly to `main`.
 
 1. Branch from latest `main`.
 2. Open a PR into `main` with a short summary and test notes.
-3. CI workflow **ROS 2 Humble build** must pass.
+3. CI workflow **ROS 2 Jazzy build** must pass.
 4. At least one approving review when a second teammate is available (solo: self-check against SRS IDs you touch).
 5. Squash-merge preferred for a clean history.
 
@@ -24,7 +24,7 @@ Do not commit directly to `main`.
 In GitHub → **Settings → Branches → Add rule** for `main`:
 
 - Require a pull request before merging
-- Require status checks to pass: `humble-build`
+- Require status checks to pass: `jazzy-build`
 - Require conversation resolution before merging
 - Do not allow force pushes
 - Do not allow deletions
@@ -38,7 +38,7 @@ gh api repos/{owner}/hr-robot/branches/main/protection \
 {
   "required_status_checks": {
     "strict": true,
-    "contexts": ["humble-build"]
+    "contexts": ["jazzy-build"]
   },
   "enforce_admins": true,
   "required_pull_request_reviews": {

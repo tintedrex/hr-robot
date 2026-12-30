@@ -1,8 +1,8 @@
-# HR robot — ROS 2 Humble development image
-FROM ros:humble-ros-base-jammy
+# HR robot — ROS 2 Jazzy development image
+FROM ros:jazzy-ros-base-noble
 
 ENV DEBIAN_FRONTEND=noninteractive \
-    ROS_DISTRO=humble \
+    ROS_DISTRO=jazzy \
     LANG=C.UTF-8
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -13,12 +13,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-pip \
     python3-rosdep \
     python3-vcstool \
-    ros-humble-rclcpp \
-    ros-humble-rclpy \
-    ros-humble-std-msgs \
-    ros-humble-geometry-msgs \
-    ros-humble-sensor-msgs \
-    ros-humble-diagnostic-msgs \
+    ros-jazzy-rclcpp \
+    ros-jazzy-rclpy \
+    ros-jazzy-std-msgs \
+    ros-jazzy-geometry-msgs \
+    ros-jazzy-sensor-msgs \
+    ros-jazzy-diagnostic-msgs \
+    ros-jazzy-control-msgs \
+    ros-jazzy-ros2-control \
+    ros-jazzy-ros2-controllers \
+    ros-jazzy-moveit \
     && rm -rf /var/lib/apt/lists/*
 
 # rosdep (safe if already initialized)

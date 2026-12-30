@@ -7,7 +7,7 @@
 | Status | Final |
 | Date | 2026-12-06 |
 | Parent | HR-SRS-SYS v0.6 |
-| Related | HR-SAD v0.8, HR-SDD v0.5, HR-BOM v0.5 |
+| Related | HR-SAD v0.9, HR-SDD v0.5, HR-BOM v0.5 |
 | Google Doc | https://docs.google.com/document/d/1-ebccTA3ErIerhoI9qA0i0ZkHVCAOYju8nQHdDmVHtU/edit |
 | Classification | Internal engineering baseline |
 

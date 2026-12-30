@@ -3,11 +3,11 @@
 | Field | Value |
 | --- | --- |
 | Document ID | HR-SAD |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | Final |
-| Date | 2026-12-06 |
+| Date | 2026-12-30 |
 | Standard | ISO/IEC/IEEE 42010 |
-| Parent | HR-SRS-SYS v0.6, HR-SRS-SW v0.8 |
+| Parent | HR-SRS-SYS v0.6, HR-SRS-SW v0.9 |
 | Related | HR-SDD v0.5, HR-ICD v0.7 |
 | Google Doc | https://docs.google.com/document/d/1O3-OsfF2u27Pp6FItUq6Orj_Puhw_cUdam5QgSzka_g/edit |
 | Classification | Internal engineering baseline |
@@ -116,7 +116,7 @@ Shell: two ear microphones
 | --- | --- | --- |
 | Jetson Orin Nano Super, 25 W | Phase 1 head and RobStride neck | The graph in 4.2 |
 | Jetson AGX Thor | Phase 1 arms and hands. Phase 2 adds the lower body | OpenArm bringup, then the head topics and the legs |
-| Development PC | Now | Same Humble workspace, CAN and camera mocked |
+| Development PC | Now | Same Jazzy workspace, CAN and camera mocked |
 
 ### 4.6 Later attachment
 
@@ -203,3 +203,4 @@ There is no 1 kHz loop on this computer. The motors close current and position i
 | 0.6 | 2026-12-06 | Nano tests the head. Thor runs the whole robot. Arms and hands are OpenArm 2.0 |
 | 0.7 | 2026-12-06 | Arms and hands are Phase 1. Phase 2 is the lower body. Neck is two RobStride 01 motors |
 | 0.8 | 2026-12-06 | The Thor hosts the OpenArm arms in Phase 1. The Nano hosts the head |
+| 0.9 | 2026-12-30 | ROS 2 Humble becomes ROS 2 Jazzy on every computer |
